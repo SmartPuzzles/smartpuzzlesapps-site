@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="/apps/assets/site.css">
 <link rel="stylesheet" href="/apps/assets/theme.css">
 <link rel="stylesheet" href="/learn/assets/lessons.css">
+<link rel="stylesheet" href="/learn/assets/beginner-worksheet.css">
 <link rel="icon" href="/apps/assets/studio-icon.svg">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Smart Puzzles">
@@ -37,17 +38,20 @@
 <h2>行・列・ブロックを確認する</h2>
 <p>空いているマスに1から9までの数字を入れます。どの行、どの列、どの3×3ブロックにも、1から9が一度ずつ入ります。最初から入っている数字はそのままにします。</p>
 <h2>D1とD2には何が入る？</h2>
-<figure class="worked-board"><figcaption>解き始める前の盤面。D行の空きマス2つを色で示しています。点は空欄です。</figcaption>
-<table aria-label="この例題の9×9盤面"><tbody><tr><td aria-hidden="true"></td><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr><tr><th scope="row">A</th><td>3</td><td>9</td><td class="box-right" aria-label="空欄">·</td><td>7</td><td aria-label="空欄">·</td><td class="box-right">8</td><td>4</td><td aria-label="空欄">·</td><td>6</td></tr>
-<tr><th scope="row">B</th><td>7</td><td aria-label="空欄">·</td><td class="box-right" aria-label="空欄">·</td><td aria-label="空欄">·</td><td>5</td><td class="box-right">6</td><td>8</td><td>2</td><td>9</td></tr>
-<tr><th scope="row">C</th><td class="box-bottom">6</td><td class="box-bottom">8</td><td class="box-right box-bottom" aria-label="空欄">·</td><td class="box-bottom" aria-label="空欄">·</td><td class="box-bottom">4</td><td class="box-right box-bottom">9</td><td class="box-bottom" aria-label="空欄">·</td><td class="box-bottom">7</td><td class="box-bottom">3</td></tr>
-<tr><th scope="row">D</th><td class="focus-cell" aria-label="空欄">·</td><td class="focus-cell" aria-label="空欄">·</td><td class="box-right">6</td><td>2</td><td>7</td><td class="box-right">1</td><td>3</td><td>9</td><td>4</td></tr>
-<tr><th scope="row">E</th><td>2</td><td>7</td><td class="box-right">4</td><td aria-label="空欄">·</td><td aria-label="空欄">·</td><td class="box-right" aria-label="空欄">·</td><td>1</td><td>6</td><td aria-label="空欄">·</td></tr>
-<tr><th scope="row">F</th><td class="box-bottom" aria-label="空欄">·</td><td class="box-bottom">3</td><td class="box-right box-bottom">9</td><td class="box-bottom" aria-label="空欄">·</td><td class="box-bottom">6</td><td class="box-right box-bottom">5</td><td class="box-bottom" aria-label="空欄">·</td><td class="box-bottom" aria-label="空欄">·</td><td class="box-bottom">7</td></tr>
-<tr><th scope="row">G</th><td>5</td><td>2</td><td class="box-right" aria-label="空欄">·</td><td>6</td><td>8</td><td class="box-right">4</td><td>9</td><td aria-label="空欄">·</td><td>1</td></tr>
-<tr><th scope="row">H</th><td>4</td><td aria-label="空欄">·</td><td class="box-right">3</td><td aria-label="空欄">·</td><td aria-label="空欄">·</td><td class="box-right">2</td><td>7</td><td>5</td><td>8</td></tr>
-<tr><th scope="row">I</th><td aria-label="空欄">·</td><td aria-label="空欄">·</td><td class="box-right">8</td><td aria-label="空欄">·</td><td aria-label="空欄">·</td><td class="box-right">7</td><td>6</td><td>4</td><td>2</td></tr></tbody></table>
+
+<p class="worksheet-hint">紙で解くときは、ブラウザからこのページを印刷してください。</p>
+<figure class="worked-board"><figcaption>解き始める前の盤面。D行の空きマス2つを色で示しています。<span class="worksheet-hint">点は空欄です。</span></figcaption>
+<table aria-label="この例題の9×9盤面"><tbody><tr><td aria-hidden="true"></td><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr><tr><th scope="row">A</th><td>3</td><td>9</td><td class="box-right" aria-label="空欄"><span class="blank-mark" aria-hidden="true">·</span></td><td>7</td><td aria-label="空欄"><span class="blank-mark" aria-hidden="true">·</span></td><td class="box-right">8</td><td>4</td><td aria-label="空欄"><span class="blank-mark" aria-hidden="true">·</span></td><td>6</td></tr>
+<tr><th scope="row">B</th><td>7</td><td aria-label="空欄"><span class="blank-mark" aria-hidden="true">·</span></td><td class="box-right" aria-label="空欄"><span class="blank-mark" aria-hidden="true">·</span></td><td aria-label="空欄"><span class="blank-mark" aria-hidden="true">·</span></td><td>5</td><td class="box-right">6</td><td>8</td><td>2</td><td>9</td></tr>
+<tr><th scope="row">C</th><td class="box-bottom">6</td><td class="box-bottom">8</td><td class="box-right box-bottom" aria-label="空欄"><span class="blank-mark" aria-hidden="true">·</span></td><td class="box-bottom" aria-label="空欄"><span class="blank-mark" aria-hidden="true">·</span></td><td class="box-bottom">4</td><td class="box-right box-bottom">9</td><td class="box-bottom" aria-label="空欄"><span class="blank-mark" aria-hidden="true">·</span></td><td class="box-bottom">7</td><td class="box-bottom">3</td></tr>
+<tr><th scope="row">D</th><td class="focus-cell" aria-label="空欄"><span class="blank-mark" aria-hidden="true">·</span></td><td class="focus-cell" aria-label="空欄"><span class="blank-mark" aria-hidden="true">·</span></td><td class="box-right">6</td><td>2</td><td>7</td><td class="box-right">1</td><td>3</td><td>9</td><td>4</td></tr>
+<tr><th scope="row">E</th><td>2</td><td>7</td><td class="box-right">4</td><td aria-label="空欄"><span class="blank-mark" aria-hidden="true">·</span></td><td aria-label="空欄"><span class="blank-mark" aria-hidden="true">·</span></td><td class="box-right" aria-label="空欄"><span class="blank-mark" aria-hidden="true">·</span></td><td>1</td><td>6</td><td aria-label="空欄"><span class="blank-mark" aria-hidden="true">·</span></td></tr>
+<tr><th scope="row">F</th><td class="box-bottom" aria-label="空欄"><span class="blank-mark" aria-hidden="true">·</span></td><td class="box-bottom">3</td><td class="box-right box-bottom">9</td><td class="box-bottom" aria-label="空欄"><span class="blank-mark" aria-hidden="true">·</span></td><td class="box-bottom">6</td><td class="box-right box-bottom">5</td><td class="box-bottom" aria-label="空欄"><span class="blank-mark" aria-hidden="true">·</span></td><td class="box-bottom" aria-label="空欄"><span class="blank-mark" aria-hidden="true">·</span></td><td class="box-bottom">7</td></tr>
+<tr><th scope="row">G</th><td>5</td><td>2</td><td class="box-right" aria-label="空欄"><span class="blank-mark" aria-hidden="true">·</span></td><td>6</td><td>8</td><td class="box-right">4</td><td>9</td><td aria-label="空欄"><span class="blank-mark" aria-hidden="true">·</span></td><td>1</td></tr>
+<tr><th scope="row">H</th><td>4</td><td aria-label="空欄"><span class="blank-mark" aria-hidden="true">·</span></td><td class="box-right">3</td><td aria-label="空欄"><span class="blank-mark" aria-hidden="true">·</span></td><td aria-label="空欄"><span class="blank-mark" aria-hidden="true">·</span></td><td class="box-right">2</td><td>7</td><td>5</td><td>8</td></tr>
+<tr><th scope="row">I</th><td aria-label="空欄"><span class="blank-mark" aria-hidden="true">·</span></td><td aria-label="空欄"><span class="blank-mark" aria-hidden="true">·</span></td><td class="box-right">8</td><td aria-label="空欄"><span class="blank-mark" aria-hidden="true">·</span></td><td aria-label="空欄"><span class="blank-mark" aria-hidden="true">·</span></td><td class="box-right">7</td><td>6</td><td>4</td><td>2</td></tr></tbody></table>
 </figure>
+<p class="worksheet-source"><a href="https://smartpuzzlesapps.online/learn/sudoku/ja/how-to-play/">解き方と同じ問題をオンラインで開く</a></p>
 <p><a class="button" href="/play/sudoku/ja/?puzzle=sudoku-9x9-AMATEUR-4">同じ9×9の問題を開く</a></p>
 <details><summary>1. D1に入る数字は？</summary><p>D行にないのは5と8です。1列目を見ると、G1にすでに5があります。同じ列に5は入れられないので、D1は8です。</p></details>
 <details><summary>2. D2に入る数字は？</summary><p>D1に8を入れると、D行にない数字は5だけになります。残りのD2に5を入れます。</p></details>

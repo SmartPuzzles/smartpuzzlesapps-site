@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="/apps/assets/site.css">
 <link rel="stylesheet" href="/apps/assets/theme.css">
 <link rel="stylesheet" href="/learn/assets/lessons.css">
+<link rel="stylesheet" href="/learn/assets/beginner-worksheet.css">
 <link rel="icon" href="/apps/assets/studio-icon.svg">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Smart Puzzles">
@@ -37,17 +38,20 @@
 <h2>每个数字要过三关</h2>
 <p>在空格里填入 1 到 9。每一行、每一列、每一个 3×3 宫里，1 到 9 都要各出现一次。题目给出的数字不能改。</p>
 <h2>D1 和 D2 各填什么？</h2>
-<figure class="worked-board"><figcaption>原题盘面。圆点表示空格，D 行的两个空格已标出。</figcaption>
-<table aria-label="这道 9×9 数独题的起始盘面"><tbody><tr><td aria-hidden="true"></td><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr><tr><th scope="row">A</th><td>3</td><td>9</td><td class="box-right" aria-label="空格">·</td><td>7</td><td aria-label="空格">·</td><td class="box-right">8</td><td>4</td><td aria-label="空格">·</td><td>6</td></tr>
-<tr><th scope="row">B</th><td>7</td><td aria-label="空格">·</td><td class="box-right" aria-label="空格">·</td><td aria-label="空格">·</td><td>5</td><td class="box-right">6</td><td>8</td><td>2</td><td>9</td></tr>
-<tr><th scope="row">C</th><td class="box-bottom">6</td><td class="box-bottom">8</td><td class="box-right box-bottom" aria-label="空格">·</td><td class="box-bottom" aria-label="空格">·</td><td class="box-bottom">4</td><td class="box-right box-bottom">9</td><td class="box-bottom" aria-label="空格">·</td><td class="box-bottom">7</td><td class="box-bottom">3</td></tr>
-<tr><th scope="row">D</th><td class="focus-cell" aria-label="空格">·</td><td class="focus-cell" aria-label="空格">·</td><td class="box-right">6</td><td>2</td><td>7</td><td class="box-right">1</td><td>3</td><td>9</td><td>4</td></tr>
-<tr><th scope="row">E</th><td>2</td><td>7</td><td class="box-right">4</td><td aria-label="空格">·</td><td aria-label="空格">·</td><td class="box-right" aria-label="空格">·</td><td>1</td><td>6</td><td aria-label="空格">·</td></tr>
-<tr><th scope="row">F</th><td class="box-bottom" aria-label="空格">·</td><td class="box-bottom">3</td><td class="box-right box-bottom">9</td><td class="box-bottom" aria-label="空格">·</td><td class="box-bottom">6</td><td class="box-right box-bottom">5</td><td class="box-bottom" aria-label="空格">·</td><td class="box-bottom" aria-label="空格">·</td><td class="box-bottom">7</td></tr>
-<tr><th scope="row">G</th><td>5</td><td>2</td><td class="box-right" aria-label="空格">·</td><td>6</td><td>8</td><td class="box-right">4</td><td>9</td><td aria-label="空格">·</td><td>1</td></tr>
-<tr><th scope="row">H</th><td>4</td><td aria-label="空格">·</td><td class="box-right">3</td><td aria-label="空格">·</td><td aria-label="空格">·</td><td class="box-right">2</td><td>7</td><td>5</td><td>8</td></tr>
-<tr><th scope="row">I</th><td aria-label="空格">·</td><td aria-label="空格">·</td><td class="box-right">8</td><td aria-label="空格">·</td><td aria-label="空格">·</td><td class="box-right">7</td><td>6</td><td>4</td><td>2</td></tr></tbody></table>
+
+<p class="worksheet-hint">想用纸笔解题？用浏览器打印这一页。</p>
+<figure class="worked-board"><figcaption>原题盘面。<span class="worksheet-hint">圆点表示空格，</span>D 行的两个空格已标出。</figcaption>
+<table aria-label="这道 9×9 数独题的起始盘面"><tbody><tr><td aria-hidden="true"></td><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr><tr><th scope="row">A</th><td>3</td><td>9</td><td class="box-right" aria-label="空格"><span class="blank-mark" aria-hidden="true">·</span></td><td>7</td><td aria-label="空格"><span class="blank-mark" aria-hidden="true">·</span></td><td class="box-right">8</td><td>4</td><td aria-label="空格"><span class="blank-mark" aria-hidden="true">·</span></td><td>6</td></tr>
+<tr><th scope="row">B</th><td>7</td><td aria-label="空格"><span class="blank-mark" aria-hidden="true">·</span></td><td class="box-right" aria-label="空格"><span class="blank-mark" aria-hidden="true">·</span></td><td aria-label="空格"><span class="blank-mark" aria-hidden="true">·</span></td><td>5</td><td class="box-right">6</td><td>8</td><td>2</td><td>9</td></tr>
+<tr><th scope="row">C</th><td class="box-bottom">6</td><td class="box-bottom">8</td><td class="box-right box-bottom" aria-label="空格"><span class="blank-mark" aria-hidden="true">·</span></td><td class="box-bottom" aria-label="空格"><span class="blank-mark" aria-hidden="true">·</span></td><td class="box-bottom">4</td><td class="box-right box-bottom">9</td><td class="box-bottom" aria-label="空格"><span class="blank-mark" aria-hidden="true">·</span></td><td class="box-bottom">7</td><td class="box-bottom">3</td></tr>
+<tr><th scope="row">D</th><td class="focus-cell" aria-label="空格"><span class="blank-mark" aria-hidden="true">·</span></td><td class="focus-cell" aria-label="空格"><span class="blank-mark" aria-hidden="true">·</span></td><td class="box-right">6</td><td>2</td><td>7</td><td class="box-right">1</td><td>3</td><td>9</td><td>4</td></tr>
+<tr><th scope="row">E</th><td>2</td><td>7</td><td class="box-right">4</td><td aria-label="空格"><span class="blank-mark" aria-hidden="true">·</span></td><td aria-label="空格"><span class="blank-mark" aria-hidden="true">·</span></td><td class="box-right" aria-label="空格"><span class="blank-mark" aria-hidden="true">·</span></td><td>1</td><td>6</td><td aria-label="空格"><span class="blank-mark" aria-hidden="true">·</span></td></tr>
+<tr><th scope="row">F</th><td class="box-bottom" aria-label="空格"><span class="blank-mark" aria-hidden="true">·</span></td><td class="box-bottom">3</td><td class="box-right box-bottom">9</td><td class="box-bottom" aria-label="空格"><span class="blank-mark" aria-hidden="true">·</span></td><td class="box-bottom">6</td><td class="box-right box-bottom">5</td><td class="box-bottom" aria-label="空格"><span class="blank-mark" aria-hidden="true">·</span></td><td class="box-bottom" aria-label="空格"><span class="blank-mark" aria-hidden="true">·</span></td><td class="box-bottom">7</td></tr>
+<tr><th scope="row">G</th><td>5</td><td>2</td><td class="box-right" aria-label="空格"><span class="blank-mark" aria-hidden="true">·</span></td><td>6</td><td>8</td><td class="box-right">4</td><td>9</td><td aria-label="空格"><span class="blank-mark" aria-hidden="true">·</span></td><td>1</td></tr>
+<tr><th scope="row">H</th><td>4</td><td aria-label="空格"><span class="blank-mark" aria-hidden="true">·</span></td><td class="box-right">3</td><td aria-label="空格"><span class="blank-mark" aria-hidden="true">·</span></td><td aria-label="空格"><span class="blank-mark" aria-hidden="true">·</span></td><td class="box-right">2</td><td>7</td><td>5</td><td>8</td></tr>
+<tr><th scope="row">I</th><td aria-label="空格"><span class="blank-mark" aria-hidden="true">·</span></td><td aria-label="空格"><span class="blank-mark" aria-hidden="true">·</span></td><td class="box-right">8</td><td aria-label="空格"><span class="blank-mark" aria-hidden="true">·</span></td><td aria-label="空格"><span class="blank-mark" aria-hidden="true">·</span></td><td class="box-right">7</td><td>6</td><td>4</td><td>2</td></tr></tbody></table>
 </figure>
+<p class="worksheet-source"><a href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/how-to-play/">在线查看解题步骤并打开原题</a></p>
 <p><a class="button" href="/play/sudoku/zh-Hans/?puzzle=sudoku-9x9-AMATEUR-4">打开这道 9×9 原题</a></p>
 <details><summary>1. D1 填几？</summary><p>D 行只缺 5 和 8。顺着第一列往下看，G1 已经有一个 5。第一列不能再填 5，所以 D1 填 8。</p></details>
 <details><summary>2. D2 还缺什么？</summary><p>D1 填好 8 后，D 行只剩 5 没出现。把 5 填进 D2。</p></details>
