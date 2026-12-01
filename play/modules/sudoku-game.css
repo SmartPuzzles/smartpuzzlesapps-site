@@ -46,7 +46,10 @@
     break-inside: avoid;
   }
   .sudoku-print-sheet td { height: 20mm; border: 0.8pt solid #000; font-size: 22pt; }
-  .sudoku-print-sheet td:nth-child(3) { border-inline-end: 2pt solid #000; }
-  .sudoku-print-sheet tr:nth-child(even) td { border-block-end: 2pt solid #000; }
+  .sudoku-print-sheet[data-size="6"] td:nth-child(3),
+  .sudoku-print-sheet[data-size="9"] td:nth-child(3n) { border-inline-end: 2pt solid #000; }
+  .sudoku-print-sheet[data-size="6"] tr:nth-child(even) td,
+  .sudoku-print-sheet[data-size="9"] tr:nth-child(3n) td { border-block-end: 2pt solid #000; }
+  .sudoku-print-sheet[data-size="9"] td { height: min(14mm, 10vw); font-size: 17pt; }
   .sudoku-print-url { font-size: 9pt; overflow-wrap: anywhere; }
 }
