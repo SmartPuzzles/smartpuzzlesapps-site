@@ -2,21 +2,26 @@ const root = document.getElementById('game-root');
 const game = document.body.dataset.game;
 const locale = document.body.dataset.locale || 'en';
 
-if (game === 'sudoku') {
- const language = document.querySelector('[data-sudoku-language]');
- const sharedQuery = new URLSearchParams();
- for (const [name, value] of new URLSearchParams(location.search)) {
-  if (name === 'puzzle' || name === 'daily' || name === 'daily9' || (name === 'qa' && value === '1')) {
-   sharedQuery.append(name, value);
-  }
- }
- const query = sharedQuery.toString();
- if (language && query) {
-  for (const option of language.options) option.value += `?${query}`;
+const sudokuLanguage = game === 'sudoku' ? document.querySelector('[data-sudoku-language]') : null;
+const entryQuery = new URLSearchParams(location.search);
+const qa = entryQuery.getAll('qa').includes('1');
+
+function updateSudokuLanguageLinks(query) {
+ if (!sudokuLanguage) return;
+ const params = new URLSearchParams(query);
+ if (qa) params.set('qa', '1');
+ const suffix = params.size ? `?${params}` : '';
+ for (const option of sudokuLanguage.options) {
+  option.value = option.value.split('?')[0] + suffix;
  }
 }
+
+if (sudokuLanguage) {
+ const entryPuzzle = [...entryQuery].filter(([name]) => ['puzzle', 'daily', 'daily9'].includes(name));
+ updateSudokuLanguageLinks(entryPuzzle);
+}
 const loaders = {
- sudoku: () => import('./modules/sudoku-game.js?v=20261202-sudoku-daily-open').then(m => m.mountSudoku),
+ sudoku: () => import('./modules/sudoku-game.js?v=20261202-sudoku-current-language').then(m => m.mountSudoku),
  binairo: () => import('./modules/numbers.js').then(m => m.mountBinairo),
  crownfall: () => import('./modules/regions.js').then(m => m.mountCrownfall),
  shikaku: () => import('./modules/regions.js').then(m => m.mountShikaku),
@@ -35,7 +40,9 @@ async function start() {
  try {
   const mount = await loaders[game]?.();
   if (!mount || !root) throw new Error('Unknown game');
-  instance = mount(root, {locale, onComplete() {
+  instance = mount(root, {locale, onPuzzleChange(sharedUrl) {
+   updateSudokuLanguageLinks(sharedUrl ? new URL(sharedUrl).searchParams : undefined);
+  }, onComplete() {
    const completed = document.getElementById('completion');
    if (completed) completed.hidden = false;
   }});

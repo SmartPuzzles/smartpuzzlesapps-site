@@ -203,6 +203,7 @@ export function mountSudoku(root,options={}){
   const prior=pool.findIndex(p=>p.key===puzzle?.key);
   puzzle=(saved&&bank.find(p=>p.key===saved.key))||pool[next?(prior+1)%pool.length:0];
   state=createSudokuState(puzzle,saved);shareFallback=false;history=[];future=[];lesson=null;errors=[];elapsed=Number.isFinite(saved?.elapsed)?Math.max(0,saved.elapsed):0;celebrated=Boolean(saved?.celebrated);paused=false;message=t.ready;render();persist();
+  options.onPuzzleChange?.(isSharedPuzzle ? puzzleLink(puzzle.key) : null);
  }
  function showMessage(key){message=t[key]||key;render()}
  function mutate(result){if(!result.changed){showMessage(result.reason||'noChange');return}remember();state=result.state;errors=[];message=t.ready;complete();render();persist()}
