@@ -1,0 +1,20 @@
+Smart Sudoku | Four classic 9x9 puzzles
+Read each line from top left to bottom right; 0 means an empty square.
+https://smartpuzzlesapps.online/learn/sudoku/printable-9x9/
+
+Puzzle 1
+430050872179802365058003491004010538025908047807430926500300000003721654001096283
+https://smartpuzzlesapps.online/play/sudoku/?puzzle=sudoku-9x9-AMATEUR-2
+
+Puzzle 2
+570190602369427010200000479042006598086251347005980120023619754601002000490805061
+https://smartpuzzlesapps.online/play/sudoku/?puzzle=sudoku-9x9-AMATEUR-3
+
+Puzzle 3
+005407602600508094028000170540981703000200040000650901050042000004000200280036457
+https://smartpuzzlesapps.online/play/sudoku/?puzzle=sudoku-9x9-BEGINNER-1
+
+Puzzle 4
+540103000731420000900085031090008127100030809800970300005000984080309000010850760
+https://smartpuzzlesapps.online/play/sudoku/?puzzle=sudoku-9x9-BEGINNER-2
+
