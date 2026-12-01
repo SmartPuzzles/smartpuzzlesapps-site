@@ -48,7 +48,7 @@ export function createWebRewards({storage,day=dateKey,online=freshWebConnection,
   }catch{release();return {status:controller.signal.aborted?'cancelled':'retry'};}
   finally{clearTimeout(timer);}
  }
- return {usage,acquire,cancel,get busy(){return Boolean(active)}};
+ return {usage,acquire,cancel,get adsAvailable(){return Boolean(provider.enabled&&typeof provider.show==='function')},get busy(){return Boolean(active)}};
 }
 
 /* Enable only after the publisher has H5 Games Ads access and a verified web

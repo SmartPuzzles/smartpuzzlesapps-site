@@ -2,7 +2,7 @@ import {validateSudoku} from './numbers.js';
 import {getSudokuCoach,applySudokuCoachAction} from './sudoku-coach.js?v=20261105-reason';
 import {createSudokuState,updateSudokuEntry,eraseSudokuEntry,setSudokuColor,autoPencilState,getSudokuHighlights,SUDOKU_COLOURS} from './sudoku-state.js';
 import {SUDOKU_UI_TEXT} from './sudoku-ui-text.js?v=20261105-notice';
-import {createWebRewards,createGoogleWebRewardProvider} from './web-rewards.js';
+import {createWebRewards,createGoogleWebRewardProvider} from './web-rewards.js?v=20261202-reward-availability';
 const copy=x=>JSON.parse(JSON.stringify(x));
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const colourInk=['#fff','#000','#000','#000','#000','#fff','#fff','#000'];
@@ -255,6 +255,7 @@ export function mountSudoku(root,options={}){
   if(value.status!=='hint'){if(value.status==='solved')showMessage('solved');else openLesson(value);return}
   if(kind==='coach'&&rewards.usage().coach>=3){ad={type:'info',message:t.coachLimit};render();return}
   if(kind==='hint'&&rewards.usage().freeHints<3){void useReward(kind,value);return}
+  if(rewards.adsAvailable===false){ad={type:'info',message:t.adUnavailable};render();return}
   request={kind,value};ad={type:'confirm',kind};render();
  }
  async function sharePuzzle(useNative=false){
