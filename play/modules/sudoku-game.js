@@ -202,7 +202,9 @@ export function mountSudoku(root,options={}){
   const pool=bank.filter(p=>p.size===size&&p.difficulty===difficulty);if(!pool.length)return;
   const prior=pool.findIndex(p=>p.key===puzzle?.key);
   puzzle=(saved&&bank.find(p=>p.key===saved.key))||pool[next?(prior+1)%pool.length:0];
-  state=createSudokuState(puzzle,saved);shareFallback=false;history=[];future=[];lesson=null;errors=[];elapsed=Number.isFinite(saved?.elapsed)?Math.max(0,saved.elapsed):0;celebrated=Boolean(saved?.celebrated);paused=false;message=t.ready;render();persist();
+  const storedProgress=saved??(isSharedPuzzle?read(sharedStorage(puzzle.key)):null);
+  const progress=storedProgress?.key===puzzle.key?storedProgress:null;
+  state=createSudokuState(puzzle,progress);shareFallback=false;history=[];future=[];lesson=null;errors=[];elapsed=Number.isFinite(progress?.elapsed)?Math.max(0,progress.elapsed):0;celebrated=Boolean(progress?.celebrated);paused=false;message=t.ready;render();persist();
   options.onPuzzleChange?.(isSharedPuzzle ? puzzleLink(puzzle.key) : null);
  }
  function showMessage(key){message=t[key]||key;render()}
