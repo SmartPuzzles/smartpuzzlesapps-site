@@ -248,15 +248,18 @@ export function mountSudoku(root,options={}){
   const selectedValue=state.board[sr][sc];const usage=rewards.usage();
   const currentCells=lesson?.steps?.[step]?.cells||[];
   const activeCells=new Set(currentCells.map(c=>c.row*n+c.col));
-  const cells=state.board.map((row,r)=>row.map((value,c)=>{
-   const i=r*n+c,highlight=getSudokuHighlights(state,i),given=Boolean(puzzle.puzzle[r][c]);
-   const classes=['s-cell',given?'given':'',highlight.peer?'peer':'',highlight.identical?'identical':'',highlight.matchingNotes?'matching-notes':'',i===state.selected?'selected':'',errors.includes(i)?'error':'',activeCells.has(i)?'coach-cell':'',c<n-1&&(c+1)%3===0?'box-right':'',r<n-1&&(r+1)%br===0?'box-bottom':''];
-   const corner=state.corner[i].map(v=>`<span class="${v===selectedValue?'matching-digit':''}">${v}</span>`).join('');
-   const center=state.center[i].map(v=>`<span class="${v===selectedValue?'matching-digit':''}">${v}</span>`).join(' ');
-   const style=state.colors[i]===null?'':`--user-colour:${SUDOKU_COLOURS[state.colors[i]]};--annotation-ink:${colourInk[state.colors[i]]};`;
-   const label=`${coordinate(r,c)}: ${value||t.empty}${given?', '+t.given:''}${state.corner[i].length?', '+t.corner+': '+state.corner[i].join(', '):''}${state.center[i].length?', '+t.center+': '+state.center[i].join(', '):''}`;
-   return `<button type="button" role="gridcell" class="${classes.filter(Boolean).join(' ')}" style="${style}" data-cell="${i}" aria-label="${esc(label)}" aria-readonly="${given}" aria-selected="${i===state.selected}" tabindex="${i===state.selected?0:-1}">${value?`<span class="cell-value">${value}</span>`:`<span class="corner-notes" aria-hidden="true">${corner}</span><span class="center-notes" aria-hidden="true">${center}</span>`}</button>`;
-  }).join('')).join('');
+  const cells=state.board.map((row,r)=>{
+   const rowCells=row.map((value,c)=>{
+    const i=r*n+c,highlight=getSudokuHighlights(state,i),given=Boolean(puzzle.puzzle[r][c]);
+    const classes=['s-cell',given?'given':'',highlight.peer?'peer':'',highlight.identical?'identical':'',highlight.matchingNotes?'matching-notes':'',i===state.selected?'selected':'',errors.includes(i)?'error':'',activeCells.has(i)?'coach-cell':'',c<n-1&&(c+1)%3===0?'box-right':'',r<n-1&&(r+1)%br===0?'box-bottom':''];
+    const corner=state.corner[i].map(v=>`<span class="${v===selectedValue?'matching-digit':''}">${v}</span>`).join('');
+    const center=state.center[i].map(v=>`<span class="${v===selectedValue?'matching-digit':''}">${v}</span>`).join(' ');
+    const style=state.colors[i]===null?'':`--user-colour:${SUDOKU_COLOURS[state.colors[i]]};--annotation-ink:${colourInk[state.colors[i]]};`;
+    const label=`${coordinate(r,c)}: ${value||t.empty}${given?', '+t.given:''}${state.corner[i].length?', '+t.corner+': '+state.corner[i].join(', '):''}${state.center[i].length?', '+t.center+': '+state.center[i].join(', '):''}`;
+    return `<button type="button" role="gridcell" class="${classes.filter(Boolean).join(' ')}" style="${style}" data-cell="${i}" aria-label="${esc(label)}" aria-readonly="${given}" aria-selected="${i===state.selected}" tabindex="${i===state.selected?0:-1}">${value?`<span class="cell-value">${value}</span>`:`<span class="corner-notes" aria-hidden="true">${corner}</span><span class="center-notes" aria-hidden="true">${center}</span>`}</button>`;
+   }).join('');
+   return `<div class="sudoku-row" role="row">${rowCells}</div>`;
+  }).join('');
   const optionsHTML=['autoCancel','coordinates','highlightAreas','highlightIdentical','highlightNotes'].map(k=>`<label><input type="checkbox" data-setting="${k}" ${state.settings[k]?'checked':''}>${esc(t[k])}</label>`).join('');
   const numberPad=state.mode==='color'?SUDOKU_COLOURS.map((color,i)=>`<button type="button" class="colour-choice" data-colour="${i}" ${disabled()?'disabled':''} style="--choice:${color}" aria-label="${esc(t.color)} ${i+1}"><span>${i+1}</span></button>`).join(''):Array.from({length:n},(_,i)=>`<button type="button" data-digit="${i+1}" ${disabled()?'disabled':''}>${i+1}</button>`).join('');
   const day=dailyFromKey(puzzle.key)?.day;
@@ -387,7 +390,7 @@ export function mountSudoku(root,options={}){
  }
  function onKey(event){
   if(ad){if(event.key==='Tab'){const buttons=[...root.querySelectorAll('.reward-dialog button:not([disabled])')],first=buttons[0],last=buttons.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus()}}return}
-  if(!state||paused||event.ctrlKey||event.metaKey||event.altKey||['INPUT','SELECT','TEXTAREA','A'].includes(event.target.tagName))return;
+  if(!state||paused||event.ctrlKey||event.metaKey||event.altKey||event.target.dataset?.cell===undefined)return;
   const n=puzzle.size,r=Math.floor(state.selected/n),c=state.selected%n,arrows={ArrowLeft:[r,Math.max(0,c-1)],ArrowRight:[r,Math.min(n-1,c+1)],ArrowUp:[Math.max(0,r-1),c],ArrowDown:[Math.min(n-1,r+1),c]};
   if(arrows[event.key]){event.preventDefault();const [rr,cc]=arrows[event.key];state.selected=rr*n+cc;render(true);persist();return}
   if(disabled())return;
