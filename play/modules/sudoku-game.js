@@ -364,21 +364,20 @@ export function mountSudoku(root,options={}){
  const interval=setInterval(()=>{if(dead||!state||paused||lesson||ad||document.hidden)return;elapsed++;const timerNode=root.querySelector('[data-timer]');if(timerNode)timerNode.textContent=timer();if(elapsed%10===0)persist()},1000);
  root.textContent=t.loading;
  const timeout=setTimeout(()=>abort.abort(),12000);
- const ready=fetch(new URL('../data/numbers/starter.json',import.meta.url),{signal:abort.signal}).then(r=>{if(!r.ok)throw Error('load');return r.json()}).then(async data=>{
+ const today=localPuzzleDay();
+ const dailyRequest=requestedDaily(today);
+ const starter=fetch(new URL('../data/numbers/starter.json',import.meta.url),{signal:abort.signal}).then(response=>{
+  if(!response.ok)throw Error('load');
+  return response.json();
+ });
+ const dailyBank=dailyRequest?loadDaily(dailyRequest,today,abort.signal).catch(()=>null):null;
+ const ready=Promise.all([starter,dailyBank]).then(([data,loaded])=>{
   if(dead)return;
   bank=data.sudoku;
-  const today=localPuzzleDay();
-  const dailyRequest=requestedDaily(today);
-  let daily=null;
-  if(dailyRequest){
-   let loaded;
-   try{loaded=await loadDaily(dailyRequest,today,abort.signal)}catch{}
-   if(dead)return;
-   if(loaded){
-    daily=loaded.puzzle;
-    recentDaily=loaded.recent;
-    bank=[...bank,daily];
-   }
+  const daily=loaded?.puzzle;
+  if(loaded){
+   recentDaily=loaded.recent;
+   bank=[...bank,daily];
   }
   const shared=daily||requestedPuzzle(bank);
   if(shared){
@@ -391,6 +390,6 @@ export function mountSudoku(root,options={}){
   const existing=saved&&bank.find(p=>p.key===saved.key);
   choose(existing?.size||9,existing?.difficulty||'easy',false,existing?saved:null);
   if(dailyRequest){message=dailyUnavailable;render()}
- }).catch(()=>{if(!dead){root.innerHTML=`<p>${esc(t.loadError)}</p>${button('reload',t.retry)}`;root.querySelector('button').addEventListener('click',()=>location.reload(),{once:true})}}).finally(()=>clearTimeout(timeout));
+ }).catch(()=>{abort.abort();if(!dead){root.innerHTML=`<p>${esc(t.loadError)}</p>${button('reload',t.retry)}`;root.querySelector('button').addEventListener('click',()=>location.reload(),{once:true})}}).finally(()=>clearTimeout(timeout));
  return {ready,destroy(){dead=true;root.classList.remove('sudoku-expanded');persist();resolvePrompt?.(false);rewards.cancel();abort.abort();clearTimeout(timeout);clearInterval(interval);ownerDocument.removeEventListener('fullscreenchange',onFullscreenChange);root.removeEventListener('click',onClick);root.removeEventListener('change',onChange);root.removeEventListener('keydown',onKey)}};
 }
