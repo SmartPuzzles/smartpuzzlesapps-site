@@ -2,7 +2,7 @@ import {validateSudoku} from './numbers.js';
 import {getSudokuCoach,applySudokuCoachAction} from './sudoku-coach.js?v=20261105-reason';
 import {createSudokuState,updateSudokuEntry,eraseSudokuEntry,setSudokuColor,autoPencilState,getSudokuHighlights,SUDOKU_COLOURS} from './sudoku-state.js';
 import {SUDOKU_UI_TEXT} from './sudoku-ui-text.js?v=20261105-notice';
-import {createWebRewards,createGoogleWebRewardProvider} from './web-rewards.js?v=20261202-reward-availability';
+import {createWebRewards,createGoogleWebRewardProvider} from './web-rewards.js?v=20261202-reward-consent';
 const copy=x=>JSON.parse(JSON.stringify(x));
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const colourInk=['#fff','#000','#000','#000','#000','#fff','#fff','#000'];

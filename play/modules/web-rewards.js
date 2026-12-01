@@ -53,19 +53,59 @@ export function createWebRewards({storage,day=dateKey,online=freshWebConnection,
 
 /* Enable only after the publisher has H5 Games Ads access and a verified web
  * consent flow. iOS AdMob readiness is not H5 Games Ads access. */
-export function createGoogleWebRewardProvider({settings=WEB_REWARD_SETTINGS,consentReady=()=>false,adBreak=globalThis.adBreak}={}){
- return {enabled:Boolean(settings.enabled),async show({onPrompt,signal,n,total}){
-  if(!settings.enabled||!await consentReady()||typeof adBreak!=='function')return {status:'unavailable',attempted:false};
+export function createGoogleWebRewardProvider({settings=WEB_REWARD_SETTINGS,consentReady=()=>false,adBreak}={}){
+ async function hasConsent(){
+  try{return Boolean(await consentReady())}catch{return false}
+ }
+ return {enabled:Boolean(settings.enabled),async show({kind,onPrompt,signal,n,total}){
+  const unavailable={status:'unavailable',attempted:false};
+  if(signal.aborted)return {status:'cancelled'};
+  if(!settings.enabled||!await hasConsent())return unavailable;
+  if(signal.aborted)return {status:'cancelled'};
+  const requestPlacement=adBreak===undefined?globalThis.adBreak:adBreak;
+  if(typeof requestPlacement!=='function')return unavailable;
+  const name=kind==='coach'?'sudoku-coach':'sudoku-extra-hint';
+
   return new Promise(resolve=>{
-   let done=false,viewed=false,dismissed=false;const finish=result=>{if(!done){done=true;resolve(result)}};
-   signal.addEventListener('abort',()=>finish({status:'cancelled'}),{once:true});
-   try{adBreak({type:'reward',name:`sudoku-${Date.now()}-${n}`,beforeReward:show=>{Promise.resolve(onPrompt({n,total})).then(accept=>{if(accept&&!signal.aborted&&!done)show();else finish({status:'cancelled'});}).catch(()=>finish({status:'cancelled'}));},adViewed:()=>{viewed=true},adDismissed:()=>{dismissed=true},adBreakDone:info=>{
-    if(signal.aborted)return finish({status:'cancelled'});
-    if(viewed||info?.breakStatus==='viewed')finish({status:'viewed'});
-    else if(dismissed||['dismissed','ignored'].includes(info?.breakStatus))finish({status:'dismissed'});
-    else if(['noAdPreloaded','timeout','error'].includes(info?.breakStatus))finish({status:'failed',attempted:true});
-    else finish({status:'unavailable',attempted:true});
-   }});}catch{finish({status:'retry',attempted:true});}
+   let done=false,prompted=false,started=false,viewed=false,dismissed=false;
+   const cancel=()=>finish({status:'cancelled'});
+   function finish(result){
+    if(done)return;
+    done=true;
+    signal.removeEventListener('abort',cancel);
+    resolve(result);
+   }
+   signal.addEventListener('abort',cancel,{once:true});
+   try{
+    requestPlacement({
+     type:'reward',
+     name,
+     beforeReward:async show=>{
+      if(done||prompted)return;
+      prompted=true;
+      try{
+       if(!await hasConsent())return finish(unavailable);
+       if(done||signal.aborted)return cancel();
+       if(!await onPrompt({n,total}))return cancel();
+       if(done||signal.aborted)return cancel();
+       if(!await hasConsent())return finish(unavailable);
+       if(done||signal.aborted)return cancel();
+       started=true;
+       show();
+      }catch{finish({status:'retry',attempted:started});}
+     },
+     adViewed:()=>{if(started)viewed=true;},
+     adDismissed:()=>{dismissed=true;},
+     adBreakDone:info=>{
+      if(signal.aborted)return cancel();
+      const status=info?.breakStatus;
+      if(started&&(viewed||status==='viewed'))finish({status:'viewed'});
+      else if(dismissed||['dismissed','ignored'].includes(status))finish({status:'dismissed'});
+      else if(['noAdPreloaded','timeout','error'].includes(status))finish({status:'failed',attempted:true});
+      else finish({status:'unavailable',attempted:true});
+     }
+    });
+   }catch{finish({status:'retry',attempted:true});}
   });
  }};
 }
