@@ -1,9 +1,116 @@
-<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Smart Puzzles</title><meta name="theme-color" content="#080f1a"><link rel="canonical" href="https://smartpuzzlesapps.online/apps/"><script id="locale-router">(() => {
-  const language = (navigator.language || 'en').toLowerCase();
-  let locale = '';
-  if (/^yue(?:-|$)/.test(language)) locale = 'zh-Hant/';
-  else if (/^zh(?:-|$)/.test(language)) locale = /hant|-(hk|tw|mo)(?:-|$)/.test(language) ? 'zh-Hant/' : 'zh-Hans/';
-  else if (/^ja(?:-|$)/.test(language)) locale = 'ja/';
-  else if (/^ko(?:-|$)/.test(language)) locale = 'ko/';
-  location.replace('/apps/' + locale + location.search + location.hash);
-})();</script><noscript><meta http-equiv="refresh" content="0;url=/apps/"></noscript><style>body{background:#080f1a;color:#edf3ff;font:18px system-ui;padding:3rem}a{color:#8fbdff}</style></head><body><h1>Smart Puzzles</h1><p><a href="/apps/">Open Smart Puzzles</a></p><p><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Use</a></p></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Smart Puzzles | Play Sudoku and logic puzzles online</title>
+  <meta name="description" content="Play 6×6 or 9×9 Sudoku in your browser. Try a worked 6×6 example, learn Sudoku techniques, or play Binairo, Shikaku and other logic puzzles.">
+  <meta name="theme-color" content="#080f1a">
+  <link rel="canonical" href="https://smartpuzzlesapps.online/">
+  <link rel="icon" href="/apps/assets/studio-icon.svg" type="image/svg+xml">
+  <style>
+    :root{color-scheme:light dark;--ink:#edf3ff;--muted:#a8b8d0;--bg:#080f1a;--panel:#132035;--line:#435874;--accent:#a9dcff;--target:#295170}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+    a{color:var(--accent);text-underline-offset:.19em}
+    a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+    header,main,footer{width:min(100% - 2rem,66rem);margin-inline:auto}
+    header,footer{padding-block:1rem}
+    header nav,footer nav,.actions,.language{display:flex;gap:.5rem 1.2rem;flex-wrap:wrap;align-items:center}
+    header nav a:first-child{font-weight:750;margin-inline-end:auto}
+    header nav a:not(:first-child),footer a,.language a{font-size:.94rem}
+    .skip{position:absolute;left:-100rem}
+    .skip:focus{left:1rem;top:1rem;background:var(--panel);padding:.5rem}
+    .hero{display:grid;grid-template-columns:1fr minmax(17rem,.9fr);gap:clamp(1rem,5vw,4rem);align-items:start;padding:clamp(1rem,5vw,3rem) 0}
+    h1,h2,h3{line-height:1.15}
+    h1{font-size:clamp(2.5rem,6.5vw,4.6rem);margin:0 0 1rem;letter-spacing:-.06em}
+    h2{font-size:clamp(1.45rem,3vw,2rem);margin-top:0}
+    h3{margin:0 0 .4rem}
+    .lede{font-size:1.16rem;max-width:38ch}
+    .muted{color:var(--muted)}
+    .button{border-radius:.5rem;background:var(--accent);color:#081321;display:inline-block;font-weight:750;padding:.55rem .85rem}
+    .demo,.cards article{background:var(--panel);padding:clamp(.9rem,3vw,1.45rem);border-radius:.75rem}
+    table{width:100%;max-width:20rem;border-collapse:collapse;table-layout:fixed;text-align:center;margin-block:1rem;font-variant-numeric:tabular-nums}
+    td{border:1px solid var(--line);height:clamp(1.7rem,6vw,2.35rem);font-weight:650}
+    td:nth-child(3){border-inline-end:3px solid var(--ink)}
+    tr:nth-child(even):not(:last-child) td{border-block-end:3px solid var(--ink)}
+    .target{background:var(--target);border:2px solid var(--accent);color:#fff}
+    summary{cursor:pointer;color:var(--accent)}
+    .directory{border-top:1px solid var(--line);padding-block:1.6rem}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.6rem}
+    .cards p{margin:0}
+    footer{border-top:1px solid var(--line)}
+    @media (max-width:44rem){.hero{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <nav aria-label="Main navigation">
+      <a href="/">Smart Puzzles</a>
+      <a href="/play/sudoku/">Play Sudoku</a>
+      <a href="/learn/sudoku/">Sudoku lessons</a>
+      <a href="/apps/">Apps and games</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <h1 id="title">Sudoku and logic puzzles online</h1>
+        <p class="lede">Start with a 6×6 Sudoku, or settle into a 9×9. Play in your browser with pencil notes and hints. Your place is saved in this browser.</p>
+        <p class="actions"><a class="button" href="/play/sudoku/">Play Sudoku</a><a href="/learn/sudoku/x-wing/">Try an X-Wing lesson</a></p>
+        <p>Open the game and use the board-size menu to choose 6×6. Each row, column and 2×3 box must contain 1 through 6 once.</p>
+        <nav class="language" aria-label="Play Sudoku in another language">
+          <a lang="zh-Hant" href="/play/sudoku/zh-Hant/">繁體中文</a>
+          <a lang="zh-Hans" href="/play/sudoku/zh-Hans/">简体中文</a>
+          <a lang="ja" href="/play/sudoku/ja/">日本語</a>
+          <a lang="ko" href="/play/sudoku/ko/">한국어</a>
+        </nav>
+      </div>
+      <section class="demo" aria-labelledby="puzzle-title">
+        <h2 id="puzzle-title">What goes in row 1, column 5?</h2>
+        <p class="muted">Try the highlighted square in this 6×6 starter puzzle. Start by reading down its column.</p>
+        <table aria-label="6 by 6 example Sudoku. The question is row 1, column 5.">
+          <tbody>
+            <tr><td>6</td><td aria-label="empty">·</td><td>1</td><td>2</td><td class="target" aria-label="row 1, column 5, highlighted empty square">?</td><td>4</td></tr>
+            <tr><td>4</td><td aria-label="empty">·</td><td>2</td><td>1</td><td>3</td><td aria-label="empty">·</td></tr>
+            <tr><td aria-label="empty">·</td><td>1</td><td aria-label="empty">·</td><td aria-label="empty">·</td><td>6</td><td aria-label="empty">·</td></tr>
+            <tr><td>3</td><td>6</td><td aria-label="empty">·</td><td>4</td><td>1</td><td aria-label="empty">·</td></tr>
+            <tr><td aria-label="empty">·</td><td>4</td><td>6</td><td>5</td><td>2</td><td>3</td></tr>
+            <tr><td>5</td><td>2</td><td>3</td><td>6</td><td>4</td><td>1</td></tr>
+          </tbody>
+        </table>
+        <details>
+          <summary>Reveal the answer</summary>
+          <p><strong>5 goes in row 1, column 5.</strong> That column already contains 3, 6, 1, 2 and 4, so 5 is the only digit left. That leaves 3 as the only missing digit in row 1.</p>
+          <p>Next try row 2, column 6. Its 2×3 box contains 1, 2, 3, 4 and 5, so the square must be 6.</p>
+        </details>
+      </section>
+    </section>
+    <section class="directory" aria-labelledby="learn">
+      <h2 id="learn">Learn the next move</h2>
+      <div class="cards">
+        <article><h3><a href="/learn/sudoku/pencil-marks/">Pencil marks</a></h3><p>Keep track of what can still fit in each square.</p></article>
+        <article><h3><a href="/learn/sudoku/naked-single/">Naked single</a></h3><p>Find the one candidate that survives the row, column and box.</p></article>
+        <article><h3><a href="/learn/sudoku/x-wing/">X-Wing</a></h3><p>Work through a board and see why three candidates can be removed.</p></article>
+      </div>
+    </section>
+    <section class="directory" aria-labelledby="more">
+      <h2 id="more">More browser puzzles</h2>
+      <div class="cards">
+        <article><h3><a href="/play/binairo/">Binairo</a></h3><p>Balance zeros and ones without putting three alike in a row.</p></article>
+        <article><h3><a href="/play/shikaku/">Shikaku</a></h3><p>Divide the board into rectangles that match the numbered clues.</p></article>
+        <article><h3><a href="/apps/">All Smart Puzzles games</a></h3><p>Browse the full collection and find the iPhone and iPad editions.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <nav aria-label="Publisher and policies">
+      <span>Smart Puzzles Apps</span>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="mailto:smartpuzzlesapps@gmail.com">Contact</a>
+    </nav>
+  </footer>
+</body>
+</html>
