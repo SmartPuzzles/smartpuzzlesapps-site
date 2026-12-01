@@ -16,7 +16,7 @@ if (game === 'sudoku') {
  }
 }
 const loaders = {
- sudoku: () => import('./modules/sudoku-game.js?v=20261202-startup-fast').then(m => m.mountSudoku),
+ sudoku: () => import('./modules/sudoku-game.js?v=20261202-sudoku-archive').then(m => m.mountSudoku),
  binairo: () => import('./modules/numbers.js').then(m => m.mountBinairo),
  crownfall: () => import('./modules/regions.js').then(m => m.mountCrownfall),
  shikaku: () => import('./modules/regions.js').then(m => m.mountShikaku),
