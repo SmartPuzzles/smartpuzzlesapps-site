@@ -1,6 +1,20 @@
 const root = document.getElementById('game-root');
 const game = document.body.dataset.game;
 const locale = document.body.dataset.locale || 'en';
+
+if (game === 'sudoku') {
+ const language = document.querySelector('[data-sudoku-language]');
+ const sharedQuery = new URLSearchParams();
+ for (const [name, value] of new URLSearchParams(location.search)) {
+  if (name === 'puzzle' || name === 'daily' || name === 'daily9' || (name === 'qa' && value === '1')) {
+   sharedQuery.append(name, value);
+  }
+ }
+ const query = sharedQuery.toString();
+ if (language && query) {
+  for (const option of language.options) option.value += `?${query}`;
+ }
+}
 const loaders = {
  sudoku: () => import('./modules/sudoku-game.js?v=20261202-startup-fast').then(m => m.mountSudoku),
  binairo: () => import('./modules/numbers.js').then(m => m.mountBinairo),
