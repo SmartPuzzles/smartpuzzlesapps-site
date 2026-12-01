@@ -53,3 +53,16 @@
   .sudoku-print-sheet[data-size="9"] td { height: min(14mm, 10vw); font-size: 17pt; }
   .sudoku-print-url { font-size: 9pt; overflow-wrap: anywhere; }
 }
+
+.sudoku-finish-actions {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:.65rem;
+  margin:.85rem 0;
+  padding:.7rem .85rem;
+  border:1px solid var(--sp-line);
+  border-radius:10px;
+  background:var(--sp-surface);
+}
