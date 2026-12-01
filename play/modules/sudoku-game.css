@@ -5,3 +5,48 @@
 .sudoku-tools.sudoku-expanded{position:fixed;inset:0;z-index:80;background:var(--sp-bg);padding:20px;max-width:none;overflow-y:auto}.sudoku-expanded .sudoku-board-wrap,.sudoku-expanded .sudoku-pad,.sudoku-expanded .sudoku-modes{max-width:620px;margin-left:auto;margin-right:auto}
 
 .sudoku-tools .s-cell.selected .corner-notes,.sudoku-tools .s-cell.selected .center-notes{color:#000}
+
+
+.sudoku-print-sheet { display: none; }
+
+@media print {
+  body[data-game="sudoku"]:has(.sudoku-print-sheet) {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  body[data-game="sudoku"]:has(.sudoku-print-sheet) > :not(main),
+  main:has(.sudoku-print-sheet) > :not(#game-root),
+  #game-root:has(.sudoku-print-sheet) > :not(.sudoku-print-sheet) {
+    display: none !important;
+  }
+  main:has(.sudoku-print-sheet), #game-root:has(.sudoku-print-sheet) {
+    position: static !important;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: visible !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .sudoku-print-sheet {
+    display: block;
+    color: #000;
+    text-align: center;
+    break-inside: avoid;
+  }
+  .sudoku-print-sheet h2 { font-size: 21pt; margin-block: 0 4mm; }
+  .sudoku-print-sheet table {
+    width: min(100%, 126mm);
+    margin: 6mm auto;
+    table-layout: fixed;
+    border-collapse: collapse;
+    border: 2pt solid #000;
+    break-inside: avoid;
+  }
+  .sudoku-print-sheet td { height: 20mm; border: 0.8pt solid #000; font-size: 22pt; }
+  .sudoku-print-sheet td:nth-child(3) { border-inline-end: 2pt solid #000; }
+  .sudoku-print-sheet tr:nth-child(even) td { border-block-end: 2pt solid #000; }
+  .sudoku-print-url { font-size: 9pt; overflow-wrap: anywhere; }
+}
