@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ナンプレのX-Wing｜消せる「6」を3つ探す</title>
+<meta name="description" content="1列目と6列目を見比べると、数字を入れずに消せる候補が見つかります。9×9の盤面で、消せる「6」を3つ選んで確かめましょう。">
+<link rel="canonical" href="https://smartpuzzlesapps.online/learn/sudoku/ja/x-wing/">
+<link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/sudoku/x-wing/">
+<link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/x-wing/">
+<link rel="alternate" hreflang="ja" href="https://smartpuzzlesapps.online/learn/sudoku/ja/x-wing/">
+<link rel="alternate" hreflang="x-default" href="https://smartpuzzlesapps.online/learn/sudoku/x-wing/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ナンプレのX-Wing｜消せる「6」を3つ探す">
+<meta property="og:description" content="1列目と6列目を見比べると、数字を入れずに消せる候補が見つかります。9×9の盤面で、消せる「6」を3つ選んで確かめましょう。">
+<meta property="og:url" content="https://smartpuzzlesapps.online/learn/sudoku/ja/x-wing/">
+<link rel="stylesheet" href="/apps/assets/site.css">
+<link rel="stylesheet" href="/apps/assets/theme.css">
+<link rel="stylesheet" href="/learn/assets/lessons.css">
+<link rel="stylesheet" href="/learn/assets/x-wing-practice.css">
+<script src="/learn/assets/x-wing-practice.js" defer></script>
+</head>
+<body>
+<main class="shell lesson">
+  <p><a href="/learn/sudoku/ja/">ナンプレの解説</a> / X-Wing</p>
+  <article>
+    <header>
+      <h1>ナンプレのX-Wing｜消せる「6」を3つ探す</h1>
+      <p>1列目と6列目を見比べると、数字を入れずに消せる候補が見つかります。9×9の盤面で、消せる「6」を3つ選んで確かめましょう。</p>
+      <p><a href="#practice-xwing">練習を始める</a> · <a href="#why">考え方を先に読む</a></p>
+    </header>
+    <section id="practice-xwing" class="xwing-practice">
+  <h2>盤面でX-Wingを試す</h2>
+  <p>前の手順で消せる候補を除き、残った候補のうち「6」だけを小さく表示しています。このX-Wingで消せる「6」を3つ選んでください。</p>
+  <div hidden data-xwing-board data-answer="A2 A4 I2"
+       data-right="正解です。A行とI行の6は1列目と6列目に入るため、A2・A4・I2から候補の6を消せます。" data-wrong="四隅の候補は残します。A行とI行のほかのマスにある「6」を探してください。" data-count="候補の「6」を3つ選んでください。">
+    <table aria-label="X-Wingの練習盤面">
+      <thead><tr><th scope="col"><span class="sr-only">行</span></th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead>
+      <tbody><tr><th scope="row">A</th><td class=""><label><input type="checkbox" value="A1" aria-label="A1, 候補の6"><span aria-hidden="true">6</span></label></td><td class=""><label><input type="checkbox" value="A2" aria-label="A2, 候補の6"><span aria-hidden="true">6</span></label></td><td class="box-right">5</td><td class=""><label><input type="checkbox" value="A4" aria-label="A4, 候補の6"><span aria-hidden="true">6</span></label></td><td class="">1</td><td class="box-right"><label><input type="checkbox" value="A6" aria-label="A6, 候補の6"><span aria-hidden="true">6</span></label></td><td class="">8</td><td class="">2</td><td class="">3</td></tr><tr><th scope="row">B</th><td class=""><span class="sr-only">空欄</span></td><td class="">1</td><td class="box-right">3</td><td class=""><span class="sr-only">空欄</span></td><td class="">8</td><td class="box-right">2</td><td class="">5</td><td class="">6</td><td class="">9</td></tr><tr><th scope="row">C</th><td class="box-bottom">8</td><td class="box-bottom">2</td><td class="box-right box-bottom"><label><input type="checkbox" value="C3" aria-label="C3, 候補の6"><span aria-hidden="true">6</span></label></td><td class="box-bottom"><label><input type="checkbox" value="C4" aria-label="C4, 候補の6"><span aria-hidden="true">6</span></label></td><td class="box-bottom"><span class="sr-only">空欄</span></td><td class="box-right box-bottom">5</td><td class="box-bottom">1</td><td class="box-bottom">4</td><td class="box-bottom">7</td></tr><tr><th scope="row">D</th><td class="">2</td><td class="">5</td><td class="box-right"><label><input type="checkbox" value="D3" aria-label="D3, 候補の6"><span aria-hidden="true">6</span></label></td><td class="">1</td><td class=""><label><input type="checkbox" value="D5" aria-label="D5, 候補の6"><span aria-hidden="true">6</span></label></td><td class="box-right">8</td><td class="">3</td><td class="">7</td><td class="">4</td></tr><tr><th scope="row">E</th><td class=""><span class="sr-only">空欄</span></td><td class="">3</td><td class="box-right">8</td><td class="">5</td><td class="">7</td><td class="box-right"><span class="sr-only">空欄</span></td><td class="">2</td><td class="">1</td><td class="">6</td></tr><tr><th scope="row">F</th><td class="box-bottom">1</td><td class="box-bottom"><label><input type="checkbox" value="F2" aria-label="F2, 候補の6"><span aria-hidden="true">6</span></label></td><td class="box-right box-bottom">7</td><td class="box-bottom">2</td><td class="box-bottom"><label><input type="checkbox" value="F5" aria-label="F5, 候補の6"><span aria-hidden="true">6</span></label></td><td class="box-right box-bottom">3</td><td class="box-bottom">9</td><td class="box-bottom">5</td><td class="box-bottom">8</td></tr><tr><th scope="row">G</th><td class=""><span class="sr-only">空欄</span></td><td class=""><label><input type="checkbox" value="G2" aria-label="G2, 候補の6"><span aria-hidden="true">6</span></label></td><td class="box-right">4</td><td class=""><label><input type="checkbox" value="G4" aria-label="G4, 候補の6"><span aria-hidden="true">6</span></label></td><td class=""><span class="sr-only">空欄</span></td><td class="box-right">1</td><td class="">7</td><td class="">8</td><td class="">2</td></tr><tr><th scope="row">H</th><td class=""><span class="sr-only">空欄</span></td><td class="">8</td><td class="box-right">2</td><td class=""><span class="sr-only">空欄</span></td><td class=""><span class="sr-only">空欄</span></td><td class="box-right">7</td><td class="">6</td><td class="">9</td><td class="">1</td></tr><tr><th scope="row">I</th><td class=""><label><input type="checkbox" value="I1" aria-label="I1, 候補の6"><span aria-hidden="true">6</span></label></td><td class=""><label><input type="checkbox" value="I2" aria-label="I2, 候補の6"><span aria-hidden="true">6</span></label></td><td class="box-right">1</td><td class="">8</td><td class="">2</td><td class="box-right"><label><input type="checkbox" value="I6" aria-label="I6, 候補の6"><span aria-hidden="true">6</span></label></td><td class="">4</td><td class="">3</td><td class="">5</td></tr></tbody>
+    </table>
+    <p class="xwing-actions"><button type="button" data-xwing-check>答え合わせ</button>
+      <button type="button" data-xwing-clear>選択を解除</button></p>
+    <p data-xwing-result role="status" aria-live="polite"></p>
+  </div>
+  <details><summary>答えと理由を読む</summary><p>1列目と6列目には、それぞれ6が一つ必要です。A行とI行にも6は一つずつなので、6が入るのは対角の2マス。A2・A4・I2にある候補の6は消せます。</p></details>
+  <p><a href="/play/sudoku/ja/?daily9=today">今日の9×9ナンプレを開く</a></p>
+</section>
+    
+<section id="why">
+  <h2>なぜ対角の2マスに入るのか</h2>
+  <ol>
+    <li><strong>A1に6が入る場合。</strong> 1列目のI1には入らず、A行のA6にも入らないので、6列目の6はI6に決まります。</li>
+    <li><strong>I1に6が入る場合。</strong> 同じ考え方でA1とI6には入らず、6列目の6はA6に決まります。</li>
+  </ol>
+  <p>どちらの場合も、1列目と6列目の6がA行とI行を一つずつ使います。だから、その2行のほかのマスにある候補の6を消せます。</p>
+  <p>長方形が見えたら、まず元にする2本の列を確認します。その数字の候補が両方の列でちょうど2マスずつあり、同じ2行にそろっていることが条件です。行と列を入れ替えた形でも使えます。</p>
+</section>
+<section id="earlier-moves">
+  <h2>練習盤面の候補を作る2つの手順</h2>
+  <p>埋まっている数字だけから候補を書き出すと、G1にも6が残ります。この局面では、先に次の2つの絞り込みを行いました。</p>
+  <ol>
+    <li>左下のブロックでは、3も5も入る場所はG1かH1だけです。2マスは3と5で埋まるので、G1の候補から6と9を消せます。</li>
+    <li>中央のブロックで候補の6が残るのはD5とF5だけです。どちらも5列目なので、その列のブロック外にあるC5とG5から候補の6を消せます。</li>
+  </ol>
+  <p><a href="/learn/sudoku/ja/pointing-pairs/">ポインティングペアの例題</a>で、2つ目の手順と同じ考え方を練習できます。</p>
+</section>
+
+    <p>別の言語で読む · <a lang="en" hreflang="en" href="/learn/sudoku/x-wing/">English</a> · <a lang="zh-Hant" hreflang="zh-Hant" href="/learn/sudoku/zh-Hant/x-wing/">繁體中文</a></p>
+  </article>
+</main>
+<footer class="shell footer">
+  <span>© 2026 Smart Puzzles</span>
+  <nav><a href="/play/sudoku/ja/">ナンプレで遊ぶ</a> <a href="/privacy/">プライバシー</a> <a href="/terms/">利用規約</a></nav>
+</footer>
+</body>
+</html>
