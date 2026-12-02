@@ -206,13 +206,19 @@ export function mountSudoku(root,options={}){
  function analyse(){return getSudokuCoach(state.board,{notes:state.center,locale,solution:puzzle.solution,givens:puzzle.puzzle})}
  function boardIsComplete(){return state.board.every(row=>row.every(Boolean))&&validateSudoku(state.board,puzzle.puzzle).complete}
  function complete(){if(boardIsComplete()){message=t.solved;if(!celebrated){celebrated=true;options.onComplete?.({gameId:'sudoku',puzzleId:puzzle.key,size:puzzle.size})}}}
+ function createBoardState(progress=null){
+  if(!progress?.board&&isSharedPuzzle&&Array.isArray(puzzle.practiceCenter)){
+   return createSudokuState(puzzle,{key:puzzle.key,board:puzzle.puzzle,center:puzzle.practiceCenter,mode:'center'});
+  }
+  return createSudokuState(puzzle,progress);
+ }
  function choose(size=9,difficulty='easy',next=false,saved=null){
   const pool=bank.filter(p=>p.size===size&&p.difficulty===difficulty);if(!pool.length)return;
   const prior=pool.findIndex(p=>p.key===puzzle?.key);
   puzzle=(saved&&bank.find(p=>p.key===saved.key))||pool[next?(prior+1)%pool.length:0];
   const storedProgress=saved??(isSharedPuzzle?read(sharedStorage(puzzle.key)):null);
   const progress=storedProgress?.key===puzzle.key?storedProgress:null;
-  state=createSudokuState(puzzle,progress);shareFallback=false;history=[];future=[];lesson=null;errors=[];elapsed=Number.isFinite(progress?.elapsed)?Math.max(0,progress.elapsed):0;celebrated=Boolean(progress?.celebrated);paused=false;message=t.ready;render();persist();
+  state=createBoardState(progress);shareFallback=false;history=[];future=[];lesson=null;errors=[];elapsed=Number.isFinite(progress?.elapsed)?Math.max(0,progress.elapsed):0;celebrated=Boolean(progress?.celebrated);paused=false;message=t.ready;render();persist();
   options.onPuzzleChange?.(isSharedPuzzle ? puzzleLink(puzzle.key) : null);
  }
  function showMessage(key){message=t[key]||key;render()}
@@ -399,7 +405,7 @@ export function mountSudoku(root,options={}){
   if(name==='undo'&&history.length){future.push(copy(state));state=history.pop();errors=[];render();persist();return}
   if(name==='redo'&&future.length){history.push(copy(state));state=future.pop();errors=[];render();persist();return}
   if(name==='new'){if(practiceBank?.length&&confirm(t.newConfirm))choose(puzzle.size,puzzle.difficulty,true);return}
-  if(name==='restart'&&confirm(t.resetConfirm)){remember();state=createSudokuState(puzzle);errors=[];elapsed=0;celebrated=false;render();persist()}
+  if(name==='restart'&&confirm(t.resetConfirm)){remember();state=createBoardState();errors=[];elapsed=0;celebrated=false;render();persist()}
  }
  function onArchiveSubmit(event){
   if(!event.target.matches('form[data-daily-archive]'))return;
@@ -451,7 +457,7 @@ export function mountSudoku(root,options={}){
   choose(shared.size,shared.difficulty,false,saved?.key===shared.key?saved:{key:shared.key});
  }
  let openedDaily=null;
- const starter=fetch(new URL('../data/numbers/starter.json',import.meta.url),{signal:abort.signal})
+ const starter=fetch(new URL('../data/numbers/starter.json?v=20261203-reel-notes',import.meta.url),{signal:abort.signal})
   .then(response=>{
    if(!response.ok)throw Error('load');
    return response.json();
