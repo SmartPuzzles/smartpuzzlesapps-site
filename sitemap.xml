@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://smartpuzzlesapps.online/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://smartpuzzlesapps.online/sudoku/</loc>
@@ -246,23 +246,23 @@
   </url>
   <url>
     <loc>https://smartpuzzlesapps.online/learn/sudoku/pointing-pairs/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/pointing-pairs/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/pointing-pairs/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://smartpuzzlesapps.online/learn/sudoku/ja/pointing-pairs/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://smartpuzzlesapps.online/learn/sudoku/ko/pointing-pairs/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://smartpuzzlesapps.online/learn/sudoku/how-to-play/</loc>
@@ -356,9 +356,9 @@
   <url><loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/swordfish/</loc></url>
   <url><loc>https://smartpuzzlesapps.online/learn/sudoku/ja/swordfish/</loc></url>
   <url><loc>https://smartpuzzlesapps.online/learn/sudoku/ko/swordfish/</loc></url>
-  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/hidden-triple/</loc></url>
-  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/hidden-triple/</loc></url>
-  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/hidden-triple/</loc></url>
-  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/ja/hidden-triple/</loc></url>
-  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/ko/hidden-triple/</loc></url>
+  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/hidden-triple/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/hidden-triple/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/hidden-triple/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/ja/hidden-triple/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/ko/hidden-triple/</loc><lastmod>2026-12-02</lastmod></url>
 </urlset>
