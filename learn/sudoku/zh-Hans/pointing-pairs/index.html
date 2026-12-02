@@ -19,6 +19,17 @@
 <section><h2>怎么找指向数对</h2><p>先选一个数字，检查它在一个 3×3 宫里还能放在哪些格子。如果只剩两个格子，而且在同一行或同一列，就可以划掉这一行或列在宫外的同一候选数。换一个数字再看。本题的 8 也指向同一行。</p><p><a href="https://hodoku.sourceforge.net/en/tech_intersections.php">HoDoKu 的区块排除法指南（英文）</a></p></section>
 <aside class="lesson-cta"><h2>试做 12 月 15 日的原题</h2><p>打开铅笔笔记，试着划掉 G 行里的候选数。即使日期不同，链接也会打开这道题的起始棋盘。</p>
 <a class="button" href="/play/sudoku/zh-Hans/?daily9=2026-12-15">打开这道 9×9 数独</a></aside>
+
+<section id="claiming" aria-labelledby="claiming-title">
+<h2 id="claiming-title">区块排除（Claiming）：D7 为什么能删掉 9？</h2>
+<p>看这道练习题的第 9 列。9 只能填在 D9 或 F9，而这两格都在中右宫。D7 的哪个候选数可以删掉？</p>
+<figure class="worked-board"><figcaption>图中标出了 D9 和 F9，圆点表示空格。</figcaption>
+<table aria-label="9×9 数独区块排除练习"><tbody><tr><td aria-hidden="true"></td><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr><tr><th scope="row">A</th><td>2</td><td>·</td><td class="box-right">6</td><td>·</td><td>1</td><td class="box-right">·</td><td>4</td><td>5</td><td>8</td></tr><tr><th scope="row">B</th><td>4</td><td>9</td><td class="box-right">3</td><td>7</td><td>·</td><td class="box-right">8</td><td>·</td><td>2</td><td>6</td></tr><tr><th scope="row">C</th><td class="box-bottom">1</td><td class="box-bottom">·</td><td class="box-right box-bottom">8</td><td class="box-bottom">6</td><td class="box-bottom">·</td><td class="box-right box-bottom">2</td><td class="box-bottom">·</td><td class="box-bottom">·</td><td class="box-bottom">7</td></tr><tr><th scope="row">D</th><td>·</td><td>2</td><td class="box-right">·</td><td>·</td><td>·</td><td class="box-right">5</td><td>·</td><td>·</td><td class="focus-cell">·</td></tr><tr><th scope="row">E</th><td>·</td><td>·</td><td class="box-right">1</td><td>·</td><td>·</td><td class="box-right">9</td><td>5</td><td>3</td><td>4</td></tr><tr><th scope="row">F</th><td class="box-bottom">·</td><td class="box-bottom">3</td><td class="box-right box-bottom">·</td><td class="box-bottom">·</td><td class="box-bottom">6</td><td class="box-right box-bottom">·</td><td class="box-bottom">·</td><td class="box-bottom">7</td><td class="box-bottom focus-cell">·</td></tr><tr><th scope="row">G</th><td>·</td><td>·</td><td class="box-right">9</td><td>1</td><td>·</td><td class="box-right">·</td><td>·</td><td>·</td><td>2</td></tr><tr><th scope="row">H</th><td>6</td><td>·</td><td class="box-right">2</td><td>5</td><td>9</td><td class="box-right">·</td><td>·</td><td>·</td><td>·</td></tr><tr><th scope="row">I</th><td>3</td><td>·</td><td class="box-right">·</td><td>·</td><td>2</td><td class="box-right">·</td><td>·</td><td>6</td><td>5</td></tr></tbody></table></figure>
+<details><summary>查看推理过程</summary>
+<p>第 9 列的 9 一定在 D9 或 F9。无论填在哪一格，中右宫的 9 都在第 9 列，所以 D7、D8 和 F7 都可以删掉 9。D7 还剩 1、6 和 8。</p><p>上面的指向排除从宫内出发，删去宫外的候选数。这一题从列出发，删去同一宫里其他列的候选数。</p>
+</details>
+<p class="lesson-cta"><a class="button" href="/play/sudoku/zh-Hans/?puzzle=sudoku-9x9-BEGINNER-4">在线解这道 9×9 数独</a></p>
+</section>
 </article></main>
 <footer class="shell footer"><span>© 2026 Smart Puzzles</span><nav><a href="/sudoku/zh-Hans/">Smart Sudoku 应用</a><a href="/play/sudoku/zh-Hans/">在线练习</a><a href="/privacy/">隐私政策</a><a href="/terms/">使用条款</a></nav></footer>
 </body>

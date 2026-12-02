@@ -19,6 +19,17 @@
 <section><h2>ポインティングペアの見つけ方</h2><p>数字を一つ選び、3×3のブロック内でその数字が入るマスを探します。残った2マスが同じ行か列に並ぶなら、その行や列のうち、ブロックの外にある同じ候補を消せます。この問題では8も同じ2マスに絞られます。</p><p><a href="https://hodoku.sourceforge.net/en/tech_intersections.php">HoDoKuのポインティングとクレーミングの解説（英語）</a></p></section>
 <aside class="lesson-cta"><h2>12月15日の盤面で練習する</h2><p>候補メモをオンにして、G行の候補を消してみましょう。別の日にリンクを開いても、この問題の初期盤面が表示されます。</p>
 <a class="button" href="/play/sudoku/ja/?daily9=2026-12-15">同じ9×9の問題を開く</a></aside>
+
+<section id="claiming" aria-labelledby="claiming-title">
+<h2 id="claiming-title">ラインからブロックへ（Claiming）：D7の9を消せる理由</h2>
+<p>この練習問題の9列目を見てください。9が入れるのはD9とF9だけで、どちらも中段右のブロックにあります。D7から消せる候補は何でしょうか？</p>
+<figure class="worked-board"><figcaption>D9とF9を強調しています。点は空きマスです。</figcaption>
+<table aria-label="ラインからブロックへ候補を絞る9×9ナンプレ"><tbody><tr><td aria-hidden="true"></td><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr><tr><th scope="row">A</th><td>2</td><td>·</td><td class="box-right">6</td><td>·</td><td>1</td><td class="box-right">·</td><td>4</td><td>5</td><td>8</td></tr><tr><th scope="row">B</th><td>4</td><td>9</td><td class="box-right">3</td><td>7</td><td>·</td><td class="box-right">8</td><td>·</td><td>2</td><td>6</td></tr><tr><th scope="row">C</th><td class="box-bottom">1</td><td class="box-bottom">·</td><td class="box-right box-bottom">8</td><td class="box-bottom">6</td><td class="box-bottom">·</td><td class="box-right box-bottom">2</td><td class="box-bottom">·</td><td class="box-bottom">·</td><td class="box-bottom">7</td></tr><tr><th scope="row">D</th><td>·</td><td>2</td><td class="box-right">·</td><td>·</td><td>·</td><td class="box-right">5</td><td>·</td><td>·</td><td class="focus-cell">·</td></tr><tr><th scope="row">E</th><td>·</td><td>·</td><td class="box-right">1</td><td>·</td><td>·</td><td class="box-right">9</td><td>5</td><td>3</td><td>4</td></tr><tr><th scope="row">F</th><td class="box-bottom">·</td><td class="box-bottom">3</td><td class="box-right box-bottom">·</td><td class="box-bottom">·</td><td class="box-bottom">6</td><td class="box-right box-bottom">·</td><td class="box-bottom">·</td><td class="box-bottom">7</td><td class="box-bottom focus-cell">·</td></tr><tr><th scope="row">G</th><td>·</td><td>·</td><td class="box-right">9</td><td>1</td><td>·</td><td class="box-right">·</td><td>·</td><td>·</td><td>2</td></tr><tr><th scope="row">H</th><td>6</td><td>·</td><td class="box-right">2</td><td>5</td><td>9</td><td class="box-right">·</td><td>·</td><td>·</td><td>·</td></tr><tr><th scope="row">I</th><td>3</td><td>·</td><td class="box-right">·</td><td>·</td><td>2</td><td class="box-right">·</td><td>·</td><td>6</td><td>5</td></tr></tbody></table></figure>
+<details><summary>理由を見る</summary>
+<p>9列目の9はD9かF9に入ります。どちらでも中段右のブロックの9は9列目に決まるので、D7、D8、F7から9を消せます。D7に残る候補は1、6、8です。</p><p>ポインティングではブロックから見て、その外の候補を消します。この例は列から見て、同じブロック内の候補を消す方法です。</p>
+</details>
+<p class="lesson-cta"><a class="button" href="/play/sudoku/ja/?puzzle=sudoku-9x9-BEGINNER-4">この9×9の問題をブラウザで解く</a></p>
+</section>
 </article></main>
 <footer class="shell footer"><span>© 2026 Smart Puzzles</span><nav><a href="/sudoku/ja/">Smart Sudokuアプリ</a><a href="/play/sudoku/ja/">ブラウザで練習</a><a href="/privacy/">プライバシー</a><a href="/terms/">利用規約</a></nav></footer>
 </body>

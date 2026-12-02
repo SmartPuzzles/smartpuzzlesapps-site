@@ -19,6 +19,17 @@
 <section><h2>포인팅 페어를 찾는 법</h2><p>숫자 하나를 골라 3×3 블록 안에서 그 숫자가 들어갈 수 있는 칸을 확인하세요. 두 칸만 남고 같은 행이나 열에 있다면, 그 줄에서 블록 바깥의 같은 후보를 지울 수 있습니다. 이 퍼즐에서는 8도 같은 두 칸에만 들어갈 수 있어요.</p><p><a href="https://hodoku.sourceforge.net/en/tech_intersections.php">HoDoKu의 포인팅·클레이밍 설명(영어)</a></p></section>
 <aside class="lesson-cta"><h2>12월 15일 퍼즐로 연습하기</h2><p>후보 메모를 켜고 G행의 후보를 직접 지워 보세요. 다른 날에 링크를 열어도 이 퍼즐의 시작 격자가 나옵니다.</p>
 <a class="button" href="/play/sudoku/ko/?daily9=2026-12-15">같은 9×9 퍼즐 열기</a></aside>
+
+<section id="claiming" aria-labelledby="claiming-title">
+<h2 id="claiming-title">박스·라인 제거(Claiming)로 D7의 9 지우기</h2>
+<p>연습 문제의 9열을 보세요. 9가 들어갈 수 있는 칸은 D9와 F9뿐이고, 두 칸 모두 가운데 오른쪽 박스에 있어요. D7에서 어떤 후보를 지울 수 있을까요?</p>
+<figure class="worked-board"><figcaption>D9와 F9를 강조했어요. 점은 빈칸이에요.</figcaption>
+<table aria-label="박스·라인 제거를 연습하는 9×9 스도쿠"><tbody><tr><td aria-hidden="true"></td><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr><tr><th scope="row">A</th><td>2</td><td>·</td><td class="box-right">6</td><td>·</td><td>1</td><td class="box-right">·</td><td>4</td><td>5</td><td>8</td></tr><tr><th scope="row">B</th><td>4</td><td>9</td><td class="box-right">3</td><td>7</td><td>·</td><td class="box-right">8</td><td>·</td><td>2</td><td>6</td></tr><tr><th scope="row">C</th><td class="box-bottom">1</td><td class="box-bottom">·</td><td class="box-right box-bottom">8</td><td class="box-bottom">6</td><td class="box-bottom">·</td><td class="box-right box-bottom">2</td><td class="box-bottom">·</td><td class="box-bottom">·</td><td class="box-bottom">7</td></tr><tr><th scope="row">D</th><td>·</td><td>2</td><td class="box-right">·</td><td>·</td><td>·</td><td class="box-right">5</td><td>·</td><td>·</td><td class="focus-cell">·</td></tr><tr><th scope="row">E</th><td>·</td><td>·</td><td class="box-right">1</td><td>·</td><td>·</td><td class="box-right">9</td><td>5</td><td>3</td><td>4</td></tr><tr><th scope="row">F</th><td class="box-bottom">·</td><td class="box-bottom">3</td><td class="box-right box-bottom">·</td><td class="box-bottom">·</td><td class="box-bottom">6</td><td class="box-right box-bottom">·</td><td class="box-bottom">·</td><td class="box-bottom">7</td><td class="box-bottom focus-cell">·</td></tr><tr><th scope="row">G</th><td>·</td><td>·</td><td class="box-right">9</td><td>1</td><td>·</td><td class="box-right">·</td><td>·</td><td>·</td><td>2</td></tr><tr><th scope="row">H</th><td>6</td><td>·</td><td class="box-right">2</td><td>5</td><td>9</td><td class="box-right">·</td><td>·</td><td>·</td><td>·</td></tr><tr><th scope="row">I</th><td>3</td><td>·</td><td class="box-right">·</td><td>·</td><td>2</td><td class="box-right">·</td><td>·</td><td>6</td><td>5</td></tr></tbody></table></figure>
+<details><summary>풀이 과정 보기</summary>
+<p>9열의 9는 D9 또는 F9에 들어가요. 어느 쪽이든 가운데 오른쪽 박스의 9는 9열에 있으므로 D7, D8, F7에서 9를 지울 수 있어요. D7에는 1, 6, 8이 남아요.</p><p>포인팅은 박스부터 살펴보고 박스 밖의 후보를 지워요. 이 예는 열부터 살펴보고 같은 박스 안의 후보를 지우는 방법이에요.</p>
+</details>
+<p class="lesson-cta"><a class="button" href="/play/sudoku/ko/?puzzle=sudoku-9x9-BEGINNER-4">이 9×9 스도쿠를 브라우저에서 풀기</a></p>
+</section>
 </article></main>
 <footer class="shell footer"><span>© 2026 Smart Puzzles</span><nav><a href="/sudoku/ko/">Smart Sudoku 앱</a><a href="/play/sudoku/ko/">브라우저에서 연습</a><a href="/privacy/">개인정보 처리방침</a><a href="/terms/">이용약관</a></nav></footer>
 </body>

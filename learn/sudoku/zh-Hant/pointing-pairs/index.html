@@ -19,6 +19,17 @@
 <section><h2>點樣搵到指向數對</h2><p>揀一個數字，逐格睇佢喺同一宮可以落喺邊度。如果只剩兩格，而且喺同一行或同一列，就可以擦走嗰行或嗰列喺宮外嘅同一個候選數。想查第二個數字，再由宮內逐格睇。呢題嘅 8 啱啱好都指住同兩格。</p><p><a href="https://hodoku.sourceforge.net/en/tech_intersections.php">HoDoKu 嘅鎖定候選數解說</a></p></section>
 <aside class="lesson-cta"><h2>試玩 12 月 15 日嗰一盤</h2><p>開筆記模式，試下擦走 G 行嗰四個筆記。就算隔日撳入去，開嘅都係同一盤原題。</p>
 <a class="button" href="/play/sudoku/zh-Hant/?daily9=2026-12-15">開啟呢道 9×9 數獨</a></aside>
+
+<section id="claiming" aria-labelledby="claiming-title">
+<h2 id="claiming-title">區塊排除（Claiming）：D7 點解可以刪走 9？</h2>
+<p>睇呢題嘅第 9 直行。9 只可以放喺 D9 或 F9，而兩格都喺中右宮。D7 有邊個候選數可以刪走？</p>
+<figure class="worked-board"><figcaption>D9 同 F9 已標示，圓點代表空格。</figcaption>
+<table aria-label="9×9 數獨區塊排除練習"><tbody><tr><td aria-hidden="true"></td><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr><tr><th scope="row">A</th><td>2</td><td>·</td><td class="box-right">6</td><td>·</td><td>1</td><td class="box-right">·</td><td>4</td><td>5</td><td>8</td></tr><tr><th scope="row">B</th><td>4</td><td>9</td><td class="box-right">3</td><td>7</td><td>·</td><td class="box-right">8</td><td>·</td><td>2</td><td>6</td></tr><tr><th scope="row">C</th><td class="box-bottom">1</td><td class="box-bottom">·</td><td class="box-right box-bottom">8</td><td class="box-bottom">6</td><td class="box-bottom">·</td><td class="box-right box-bottom">2</td><td class="box-bottom">·</td><td class="box-bottom">·</td><td class="box-bottom">7</td></tr><tr><th scope="row">D</th><td>·</td><td>2</td><td class="box-right">·</td><td>·</td><td>·</td><td class="box-right">5</td><td>·</td><td>·</td><td class="focus-cell">·</td></tr><tr><th scope="row">E</th><td>·</td><td>·</td><td class="box-right">1</td><td>·</td><td>·</td><td class="box-right">9</td><td>5</td><td>3</td><td>4</td></tr><tr><th scope="row">F</th><td class="box-bottom">·</td><td class="box-bottom">3</td><td class="box-right box-bottom">·</td><td class="box-bottom">·</td><td class="box-bottom">6</td><td class="box-right box-bottom">·</td><td class="box-bottom">·</td><td class="box-bottom">7</td><td class="box-bottom focus-cell">·</td></tr><tr><th scope="row">G</th><td>·</td><td>·</td><td class="box-right">9</td><td>1</td><td>·</td><td class="box-right">·</td><td>·</td><td>·</td><td>2</td></tr><tr><th scope="row">H</th><td>6</td><td>·</td><td class="box-right">2</td><td>5</td><td>9</td><td class="box-right">·</td><td>·</td><td>·</td><td>·</td></tr><tr><th scope="row">I</th><td>3</td><td>·</td><td class="box-right">·</td><td>·</td><td>2</td><td class="box-right">·</td><td>·</td><td>6</td><td>5</td></tr></tbody></table></figure>
+<details><summary>睇推理過程</summary>
+<p>第 9 直行嘅 9 一定喺 D9 或 F9。無論落邊格，中右宮嘅 9 都喺第 9 直行，所以可以刪走 D7、D8 同 F7 嘅 9。D7 仲有 1、6 同 8。</p><p>上面嘅指向排除由宮內開始，刪宮外候選數。呢題就由直行開始，刪返宮入面嘅候選數。</p>
+</details>
+<p class="lesson-cta"><a class="button" href="/play/sudoku/zh-Hant/?puzzle=sudoku-9x9-BEGINNER-4">喺網頁試解呢題 9×9</a></p>
+</section>
 </article></main>
 <footer class="shell footer"><span>© 2026 Smart Puzzles</span><nav><a href="/sudoku/zh-Hant/">Smart Sudoku App</a><a href="/play/sudoku/zh-Hant/">網頁練習</a><a href="/privacy/">私隱</a><a href="/terms/">條款</a></nav></footer>
 </body>
