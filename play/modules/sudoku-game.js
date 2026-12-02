@@ -431,7 +431,11 @@ export function mountSudoku(root,options={}){
    practiceBank=puzzles;
    if(!openedDaily)return;
    bank=[...practiceBank,openedDaily];
-   render();
+   // Keep the in-progress date selection and focused control on the daily board.
+   const disablePractice=disabled()||!practiceBank.length;
+   for(const control of root.querySelectorAll('[data-option="size"],[data-option="difficulty"],[data-action="new"]')){
+    control.disabled=disablePractice;
+   }
   });
  const dailyBank=dailyRequest?loadDaily(dailyRequest,today,abort.signal).catch(()=>null):Promise.resolve(null);
  const ready=dailyBank.then(async loaded=>{
