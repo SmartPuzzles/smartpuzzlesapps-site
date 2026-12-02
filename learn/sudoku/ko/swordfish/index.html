@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>스도쿠 소드피시 연습 | 지울 수 있는 3 세 개 찾기 | Smart Sudoku</title>
+  <meta name="description" content="A, B, E행에서 소드피시를 찾아보세요. 보드에서 답을 확인하고 C6, C9, F9의 후보 3을 지울 수 있는 이유를 살펴봅니다.">
+  <link rel="canonical" href="https://smartpuzzlesapps.online/learn/sudoku/ko/swordfish/">
+  <link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/sudoku/swordfish/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/swordfish/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/swordfish/">
+  <link rel="alternate" hreflang="ja" href="https://smartpuzzlesapps.online/learn/sudoku/ja/swordfish/">
+  <link rel="alternate" hreflang="ko" href="https://smartpuzzlesapps.online/learn/sudoku/ko/swordfish/">
+  <link rel="alternate" hreflang="x-default" href="https://smartpuzzlesapps.online/learn/sudoku/swordfish/">
+  <meta name="theme-color" content="#080f1a">
+  <link rel="icon" href="/apps/assets/studio-icon.svg">
+  <script src="/apps/assets/theme.js"></script>
+  <link rel="stylesheet" href="/apps/assets/site.css">
+  <link rel="stylesheet" href="/apps/assets/theme.css">
+  <link rel="stylesheet" href="/learn/assets/lessons.css">
+  <link rel="stylesheet" href="/learn/assets/x-wing-practice.css">
+  <script src="/learn/assets/x-wing-practice.js" defer></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Smart Puzzles">
+  <meta property="og:title" content="스도쿠 소드피시 연습 | 지울 수 있는 3 세 개 찾기">
+  <meta property="og:description" content="A, B, E행에서 소드피시를 찾아보세요. 보드에서 답을 확인하고 C6, C9, F9의 후보 3을 지울 수 있는 이유를 살펴봅니다.">
+  <meta property="og:url" content="https://smartpuzzlesapps.online/learn/sudoku/ko/swordfish/">
+  <meta name="google-adsense-account" content="ca-pub-2987859449523053">
+  <meta property="og:image" content="https://smartpuzzlesapps.online/learn/assets/sudoku-swordfish-share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="1200">
+  <meta property="og:image:alt" content="A 9×9 Sudoku board with rows A, B and E highlighted. Gold 3s are candidate marks. The challenge is to choose three to cross out.">
+</head>
+<body>
+<header class="header"><div class="shell nav"><a class="brand" href="/apps/">Smart Puzzles</a><nav class="navlinks" aria-label="주 메뉴"><a href="/learn/sudoku/ko/">스도쿠 풀이 가이드</a><a href="/play/sudoku/ko/">스도쿠 풀기</a></nav></div></header>
+<main class="shell lesson-layout">
+  <article class="lesson-article">
+    <p class="breadcrumbs"><a href="/learn/sudoku/ko/">스도쿠 풀이 가이드</a> / Swordfish</p>
+    <h1>어떤 3을 세 개 지울 수 있을까요?</h1>
+    <p>A, B, E행을 보세요. 각 행에는 3이 하나씩 필요하고, 후보 3은 모두 2, 6, 9열에 있어요. 이 세 행 바깥에서 지울 수 있는 후보 3은 어느 것일까요?</p>
+    <p><a href="#practice-swordfish">보드에서 해 보기</a> · <a href="https://www.youtube.com/shorts/ba6khyioYSk">Smart Sudoku 짧은 영상 보기(영어)</a></p>
+    <section id="practice-swordfish" class="xwing-practice">
+      <h2>소드피시로 후보 지워 보기</h2>
+      <p>작은 숫자는 후보 3이에요. 지울 수 있는 3 세 개를 골라 보세요. 큰 숫자는 이미 채워져 있어요.</p>
+      <div hidden data-xwing-board data-answer="C6 C9 F9"
+           data-right="정답이에요. C6, C9, F9에서 후보 3을 지우고, 그 칸의 다른 후보는 남겨 두세요."
+           data-wrong="A, B, E행의 3은 남겨 두세요. 2, 6, 9열에 있는 다른 행에서 작은 3을 찾아보세요."
+           data-count="후보 3을 세 개 고른 다음 확인해 보세요.">
+        <table aria-label="소드피시 연습 보드">
+          <thead><tr><th scope="col"><span class="sr-only">행</span></th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead>
+          <tbody><tr><th scope="row">A</th><td class="">7</td><td class="">4</td><td class="box-right"><span class="sr-only">빈칸</span></td><td class="">8</td><td class="">2</td><td class="box-right"><label><input type="checkbox" value="A6" aria-label="A6, 후보 숫자 3"><span aria-hidden="true">3</span></label></td><td class="">9</td><td class="">1</td><td class=""><label><input type="checkbox" value="A9" aria-label="A9, 후보 숫자 3"><span aria-hidden="true">3</span></label></td></tr>
+<tr><th scope="row">B</th><td class="">1</td><td class=""><label><input type="checkbox" value="B2" aria-label="B2, 후보 숫자 3"><span aria-hidden="true">3</span></label></td><td class="box-right"><span class="sr-only">빈칸</span></td><td class="">9</td><td class="">4</td><td class="box-right"><label><input type="checkbox" value="B6" aria-label="B6, 후보 숫자 3"><span aria-hidden="true">3</span></label></td><td class="">7</td><td class="">6</td><td class="">8</td></tr>
+<tr><th scope="row">C</th><td class="box-bottom"><label><input type="checkbox" value="C1" aria-label="C1, 후보 숫자 3"><span aria-hidden="true">3</span></label></td><td class="box-bottom">9</td><td class="box-right box-bottom">8</td><td class="box-bottom">7</td><td class="box-bottom">1</td><td class="box-right box-bottom"><label><input type="checkbox" value="C6" aria-label="C6, 후보 숫자 3"><span aria-hidden="true">3</span></label></td><td class="box-bottom">4</td><td class="box-bottom"><label><input type="checkbox" value="C8" aria-label="C8, 후보 숫자 3"><span aria-hidden="true">3</span></label></td><td class="box-bottom"><label><input type="checkbox" value="C9" aria-label="C9, 후보 숫자 3"><span aria-hidden="true">3</span></label></td></tr>
+<tr><th scope="row">D</th><td class="">5</td><td class="">8</td><td class="box-right">1</td><td class=""><label><input type="checkbox" value="D4" aria-label="D4, 후보 숫자 3"><span aria-hidden="true">3</span></label></td><td class="">6</td><td class="box-right">7</td><td class=""><label><input type="checkbox" value="D7" aria-label="D7, 후보 숫자 3"><span aria-hidden="true">3</span></label></td><td class="">9</td><td class="">4</td></tr>
+<tr><th scope="row">E</th><td class="">4</td><td class=""><label><input type="checkbox" value="E2" aria-label="E2, 후보 숫자 3"><span aria-hidden="true">3</span></label></td><td class="box-right"><span class="sr-only">빈칸</span></td><td class="">1</td><td class="">9</td><td class="box-right">8</td><td class="">5</td><td class="">7</td><td class=""><label><input type="checkbox" value="E9" aria-label="E9, 후보 숫자 3"><span aria-hidden="true">3</span></label></td></tr>
+<tr><th scope="row">F</th><td class="box-bottom"><label><input type="checkbox" value="F1" aria-label="F1, 후보 숫자 3"><span aria-hidden="true">3</span></label></td><td class="box-bottom">7</td><td class="box-right box-bottom">9</td><td class="box-bottom"><label><input type="checkbox" value="F4" aria-label="F4, 후보 숫자 3"><span aria-hidden="true">3</span></label></td><td class="box-bottom">5</td><td class="box-right box-bottom">4</td><td class="box-bottom">1</td><td class="box-bottom">8</td><td class="box-bottom"><label><input type="checkbox" value="F9" aria-label="F9, 후보 숫자 3"><span aria-hidden="true">3</span></label></td></tr>
+<tr><th scope="row">G</th><td class="">8</td><td class="">5</td><td class="box-right">4</td><td class="">6</td><td class="">7</td><td class="box-right">9</td><td class=""><label><input type="checkbox" value="G7" aria-label="G7, 후보 숫자 3"><span aria-hidden="true">3</span></label></td><td class=""><label><input type="checkbox" value="G8" aria-label="G8, 후보 숫자 3"><span aria-hidden="true">3</span></label></td><td class="">1</td></tr>
+<tr><th scope="row">H</th><td class="">9</td><td class="">1</td><td class="box-right">3</td><td class="">4</td><td class="">8</td><td class="box-right">2</td><td class="">6</td><td class="">5</td><td class="">7</td></tr>
+<tr><th scope="row">I</th><td class=""><span class="sr-only">빈칸</span></td><td class=""><span class="sr-only">빈칸</span></td><td class="box-right">7</td><td class="">5</td><td class="">3</td><td class="box-right">1</td><td class="">8</td><td class="">4</td><td class="">9</td></tr></tbody>
+        </table>
+        <p class="xwing-actions"><button type="button" data-xwing-check>정답 확인</button>
+          <button type="button" data-xwing-clear>선택 지우기</button></p>
+        <p data-xwing-result role="status" aria-live="polite"></p>
+      </div>
+      <details><summary>정답 보기</summary>
+        <p>C6, C9, F9에서 후보 3을 지울 수 있어요. 이번 단계에서는 후보만 줄입니다.</p>
+      </details>
+      <p><a href="/play/sudoku/ko/?daily9=today">오늘의 9×9 스도쿠 풀기</a></p>
+    </section>
+    <section aria-labelledby="why-swordfish">
+      <h2 id="why-swordfish">왜 이 세 후보를 지울 수 있을까요?</h2>
+      <ul>
+        <li>A행의 3은 A6 또는 A9에 들어가요.</li>
+        <li>B행의 3은 B2 또는 B6에 들어가요.</li>
+        <li>E행의 3은 E2 또는 E9에 들어가요.</li>
+      </ul>
+      <p>A6이 3이면 나머지 3은 B2와 E9에 들어가요. A9가 3이면 B6과 E2에 들어가요. 어느 쪽이든 A, B, E행의 3이 2, 6, 9열을 하나씩 차지합니다.</p>
+      <p>그래서 C6, C9, F9에서 후보 3을 지울 수 있어요. C8은 이 세 열 바깥에 있으니 후보 3을 그대로 두세요.</p>
+      <p>소드피시는 세 행과 세 열을 이용해요. 행과 열을 맞바꿔도 같은 원리가 적용돼요. 후보를 지우기 전에 선택한 세 행에서 후보 3을 모두 확인하세요. 정해진 세 열 밖에도 후보 3이 있으면 이 방법을 적용할 수 없어요.</p>
+    </section>
+    <aside class="lesson-related">
+      <h2>다음 연습</h2>
+      <p><a href="/learn/sudoku/ko/x-wing/#practice-xwing">두 행을 쓰는 X-윙 연습 풀기</a> · <a href="/learn/sudoku/ko/">다른 스도쿠 풀이 보기</a>.</p>
+      <p>다른 언어로 읽기 · <a lang="en" hreflang="en" href="/learn/sudoku/swordfish/">English</a> · <a lang="zh-Hant" hreflang="zh-Hant" href="/learn/sudoku/zh-Hant/swordfish/">繁體中文</a> · <a lang="zh-Hans" hreflang="zh-Hans" href="/learn/sudoku/zh-Hans/swordfish/">简体中文</a> · <a lang="ja" hreflang="ja" href="/learn/sudoku/ja/swordfish/">日本語</a></p>
+    </aside>
+  </article>
+</main>
+<footer class="shell footer"><span>© 2026 Smart Puzzles</span><nav aria-label="하단 메뉴"><a href="/sudoku/ko/">Smart Sudoku 앱</a><a href="/privacy/">개인정보 처리방침</a><a href="/terms/">이용 약관</a></nav></footer>
+</body></html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hans" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>数独剑鱼（Swordfish）练习：哪三个 3 可以删掉？ | Smart Sudoku</title>
+  <meta name="description" content="用 A、B、E 三行找出剑鱼，在棋盘上核对选择，看看为什么可以删掉 C6、C9 和 F9 的候选 3。">
+  <link rel="canonical" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/swordfish/">
+  <link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/sudoku/swordfish/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/swordfish/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/swordfish/">
+  <link rel="alternate" hreflang="ja" href="https://smartpuzzlesapps.online/learn/sudoku/ja/swordfish/">
+  <link rel="alternate" hreflang="ko" href="https://smartpuzzlesapps.online/learn/sudoku/ko/swordfish/">
+  <link rel="alternate" hreflang="x-default" href="https://smartpuzzlesapps.online/learn/sudoku/swordfish/">
+  <meta name="theme-color" content="#080f1a">
+  <link rel="icon" href="/apps/assets/studio-icon.svg">
+  <script src="/apps/assets/theme.js"></script>
+  <link rel="stylesheet" href="/apps/assets/site.css">
+  <link rel="stylesheet" href="/apps/assets/theme.css">
+  <link rel="stylesheet" href="/learn/assets/lessons.css">
+  <link rel="stylesheet" href="/learn/assets/x-wing-practice.css">
+  <script src="/learn/assets/x-wing-practice.js" defer></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Smart Puzzles">
+  <meta property="og:title" content="数独剑鱼（Swordfish）练习：哪三个 3 可以删掉？">
+  <meta property="og:description" content="用 A、B、E 三行找出剑鱼，在棋盘上核对选择，看看为什么可以删掉 C6、C9 和 F9 的候选 3。">
+  <meta property="og:url" content="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/swordfish/">
+  <meta name="google-adsense-account" content="ca-pub-2987859449523053">
+  <meta property="og:image" content="https://smartpuzzlesapps.online/learn/assets/sudoku-swordfish-share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="1200">
+  <meta property="og:image:alt" content="A 9×9 Sudoku board with rows A, B and E highlighted. Gold 3s are candidate marks. The challenge is to choose three to cross out.">
+</head>
+<body>
+<header class="header"><div class="shell nav"><a class="brand" href="/apps/">Smart Puzzles</a><nav class="navlinks" aria-label="主导航"><a href="/learn/sudoku/zh-Hans/">数独教程</a><a href="/play/sudoku/zh-Hans/">玩数独</a></nav></div></header>
+<main class="shell lesson-layout">
+  <article class="lesson-article">
+    <p class="breadcrumbs"><a href="/learn/sudoku/zh-Hans/">数独教程</a> / Swordfish</p>
+    <h1>哪三个 3 可以删掉？</h1>
+    <p>看 A、B、E 三行。每行都需要填一个 3，而这些行的候选 3 全在第 2、6、9 列。这三行之外，哪三个候选 3 可以删掉？</p>
+    <p><a href="#practice-swordfish">在棋盘上试一试</a> · <a href="https://www.youtube.com/shorts/ba6khyioYSk">观看 Smart Sudoku 演示短片（英语）</a></p>
+    <section id="practice-swordfish" class="xwing-practice">
+      <h2>练习剑鱼删数</h2>
+      <p>棋盘只标出候选 3。选出要删掉的三个小号 3。大号数字是已经填好的数。</p>
+      <div hidden data-xwing-board data-answer="C6 C9 F9"
+           data-right="答对了。删掉 C6、C9 和 F9 的候选 3，保留这三格里的其他候选数。"
+           data-wrong="保留 A、B、E 行的候选 3。再看看第 2、6、9 列里其他行的小号 3。"
+           data-count="先选出三个候选 3，再核对。">
+        <table aria-label="剑鱼练习棋盘">
+          <thead><tr><th scope="col"><span class="sr-only">行</span></th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead>
+          <tbody><tr><th scope="row">A</th><td class="">7</td><td class="">4</td><td class="box-right"><span class="sr-only">空格</span></td><td class="">8</td><td class="">2</td><td class="box-right"><label><input type="checkbox" value="A6" aria-label="A6, 候选数 3"><span aria-hidden="true">3</span></label></td><td class="">9</td><td class="">1</td><td class=""><label><input type="checkbox" value="A9" aria-label="A9, 候选数 3"><span aria-hidden="true">3</span></label></td></tr>
+<tr><th scope="row">B</th><td class="">1</td><td class=""><label><input type="checkbox" value="B2" aria-label="B2, 候选数 3"><span aria-hidden="true">3</span></label></td><td class="box-right"><span class="sr-only">空格</span></td><td class="">9</td><td class="">4</td><td class="box-right"><label><input type="checkbox" value="B6" aria-label="B6, 候选数 3"><span aria-hidden="true">3</span></label></td><td class="">7</td><td class="">6</td><td class="">8</td></tr>
+<tr><th scope="row">C</th><td class="box-bottom"><label><input type="checkbox" value="C1" aria-label="C1, 候选数 3"><span aria-hidden="true">3</span></label></td><td class="box-bottom">9</td><td class="box-right box-bottom">8</td><td class="box-bottom">7</td><td class="box-bottom">1</td><td class="box-right box-bottom"><label><input type="checkbox" value="C6" aria-label="C6, 候选数 3"><span aria-hidden="true">3</span></label></td><td class="box-bottom">4</td><td class="box-bottom"><label><input type="checkbox" value="C8" aria-label="C8, 候选数 3"><span aria-hidden="true">3</span></label></td><td class="box-bottom"><label><input type="checkbox" value="C9" aria-label="C9, 候选数 3"><span aria-hidden="true">3</span></label></td></tr>
+<tr><th scope="row">D</th><td class="">5</td><td class="">8</td><td class="box-right">1</td><td class=""><label><input type="checkbox" value="D4" aria-label="D4, 候选数 3"><span aria-hidden="true">3</span></label></td><td class="">6</td><td class="box-right">7</td><td class=""><label><input type="checkbox" value="D7" aria-label="D7, 候选数 3"><span aria-hidden="true">3</span></label></td><td class="">9</td><td class="">4</td></tr>
+<tr><th scope="row">E</th><td class="">4</td><td class=""><label><input type="checkbox" value="E2" aria-label="E2, 候选数 3"><span aria-hidden="true">3</span></label></td><td class="box-right"><span class="sr-only">空格</span></td><td class="">1</td><td class="">9</td><td class="box-right">8</td><td class="">5</td><td class="">7</td><td class=""><label><input type="checkbox" value="E9" aria-label="E9, 候选数 3"><span aria-hidden="true">3</span></label></td></tr>
+<tr><th scope="row">F</th><td class="box-bottom"><label><input type="checkbox" value="F1" aria-label="F1, 候选数 3"><span aria-hidden="true">3</span></label></td><td class="box-bottom">7</td><td class="box-right box-bottom">9</td><td class="box-bottom"><label><input type="checkbox" value="F4" aria-label="F4, 候选数 3"><span aria-hidden="true">3</span></label></td><td class="box-bottom">5</td><td class="box-right box-bottom">4</td><td class="box-bottom">1</td><td class="box-bottom">8</td><td class="box-bottom"><label><input type="checkbox" value="F9" aria-label="F9, 候选数 3"><span aria-hidden="true">3</span></label></td></tr>
+<tr><th scope="row">G</th><td class="">8</td><td class="">5</td><td class="box-right">4</td><td class="">6</td><td class="">7</td><td class="box-right">9</td><td class=""><label><input type="checkbox" value="G7" aria-label="G7, 候选数 3"><span aria-hidden="true">3</span></label></td><td class=""><label><input type="checkbox" value="G8" aria-label="G8, 候选数 3"><span aria-hidden="true">3</span></label></td><td class="">1</td></tr>
+<tr><th scope="row">H</th><td class="">9</td><td class="">1</td><td class="box-right">3</td><td class="">4</td><td class="">8</td><td class="box-right">2</td><td class="">6</td><td class="">5</td><td class="">7</td></tr>
+<tr><th scope="row">I</th><td class=""><span class="sr-only">空格</span></td><td class=""><span class="sr-only">空格</span></td><td class="box-right">7</td><td class="">5</td><td class="">3</td><td class="box-right">1</td><td class="">8</td><td class="">4</td><td class="">9</td></tr></tbody>
+        </table>
+        <p class="xwing-actions"><button type="button" data-xwing-check>核对答案</button>
+          <button type="button" data-xwing-clear>清除选择</button></p>
+        <p data-xwing-result role="status" aria-live="polite"></p>
+      </div>
+      <details><summary>查看答案</summary>
+        <p>删掉 C6、C9 和 F9 的候选 3。这一步只缩小候选范围。</p>
+      </details>
+      <p><a href="/play/sudoku/zh-Hans/?daily9=today">玩今天的 9×9 数独</a></p>
+    </section>
+    <section aria-labelledby="why-swordfish">
+      <h2 id="why-swordfish">为什么能删掉这三个 3？</h2>
+      <ul>
+        <li>A 行的 3 只能填在 A6 或 A9。</li>
+        <li>B 行的 3 只能填在 B2 或 B6。</li>
+        <li>E 行的 3 只能填在 E2 或 E9。</li>
+      </ul>
+      <p>如果 A6 填 3，另外两个就填在 B2 和 E9；如果 A9 填 3，则填在 B6 和 E2。两种情况都会让 A、B、E 三行占满第 2、6、9 列中 3 的位置。</p>
+      <p>因此 C6、C9、F9 的候选 3 可以删掉。C8 不在这三列内，保留它的候选 3。</p>
+      <p>剑鱼用到三行和三列。互换行列时，同样的推理也成立。下手删数之前，先检查所选三行的全部候选 3。如果在指定三列之外还有候选 3，这个条件就不成立。</p>
+    </section>
+    <aside class="lesson-related">
+      <h2>继续练习</h2>
+      <p><a href="/learn/sudoku/zh-Hans/x-wing/#practice-xwing">试试只用两行的 X-Wing 练习</a> · <a href="/learn/sudoku/zh-Hans/">浏览更多数独教程</a>.</p>
+      <p>其他语言 · <a lang="en" hreflang="en" href="/learn/sudoku/swordfish/">English</a> · <a lang="zh-Hant" hreflang="zh-Hant" href="/learn/sudoku/zh-Hant/swordfish/">繁體中文</a> · <a lang="ja" hreflang="ja" href="/learn/sudoku/ja/swordfish/">日本語</a> · <a lang="ko" hreflang="ko" href="/learn/sudoku/ko/swordfish/">한국어</a></p>
+    </aside>
+  </article>
+</main>
+<footer class="shell footer"><span>© 2026 Smart Puzzles</span><nav aria-label="页脚"><a href="/sudoku/zh-Hans/">Smart Sudoku 应用</a><a href="/privacy/">隐私政策</a><a href="/terms/">使用条款</a></nav></footer>
+</body></html>

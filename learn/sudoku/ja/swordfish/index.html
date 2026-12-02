@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ナンプレのソードフィッシュ練習｜消せる「3」を3つ探す | Smart Sudoku</title>
+  <meta name="description" content="A・B・E行からソードフィッシュを見つけましょう。盤面で答えを確かめ、C6・C9・F9の候補の3を消せる理由を読みます。">
+  <link rel="canonical" href="https://smartpuzzlesapps.online/learn/sudoku/ja/swordfish/">
+  <link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/sudoku/swordfish/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/swordfish/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/swordfish/">
+  <link rel="alternate" hreflang="ja" href="https://smartpuzzlesapps.online/learn/sudoku/ja/swordfish/">
+  <link rel="alternate" hreflang="ko" href="https://smartpuzzlesapps.online/learn/sudoku/ko/swordfish/">
+  <link rel="alternate" hreflang="x-default" href="https://smartpuzzlesapps.online/learn/sudoku/swordfish/">
+  <meta name="theme-color" content="#080f1a">
+  <link rel="icon" href="/apps/assets/studio-icon.svg">
+  <script src="/apps/assets/theme.js"></script>
+  <link rel="stylesheet" href="/apps/assets/site.css">
+  <link rel="stylesheet" href="/apps/assets/theme.css">
+  <link rel="stylesheet" href="/learn/assets/lessons.css">
+  <link rel="stylesheet" href="/learn/assets/x-wing-practice.css">
+  <script src="/learn/assets/x-wing-practice.js" defer></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Smart Puzzles">
+  <meta property="og:title" content="ナンプレのソードフィッシュ練習｜消せる「3」を3つ探す">
+  <meta property="og:description" content="A・B・E行からソードフィッシュを見つけましょう。盤面で答えを確かめ、C6・C9・F9の候補の3を消せる理由を読みます。">
+  <meta property="og:url" content="https://smartpuzzlesapps.online/learn/sudoku/ja/swordfish/">
+  <meta name="google-adsense-account" content="ca-pub-2987859449523053">
+  <meta property="og:image" content="https://smartpuzzlesapps.online/learn/assets/sudoku-swordfish-share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="1200">
+  <meta property="og:image:alt" content="A 9×9 Sudoku board with rows A, B and E highlighted. Gold 3s are candidate marks. The challenge is to choose three to cross out.">
+</head>
+<body>
+<header class="header"><div class="shell nav"><a class="brand" href="/apps/">Smart Puzzles</a><nav class="navlinks" aria-label="メインナビゲーション"><a href="/learn/sudoku/ja/">ナンプレの解説</a><a href="/play/sudoku/ja/">ナンプレで遊ぶ</a></nav></div></header>
+<main class="shell lesson-layout">
+  <article class="lesson-article">
+    <p class="breadcrumbs"><a href="/learn/sudoku/ja/">ナンプレの解説</a> / Swordfish</p>
+    <h1>どの「3」を3つ消せる？</h1>
+    <p>A・B・E行を見てください。どの行にも3が一つ必要で、候補の3は2・6・9列目にしかありません。この3行の外で消せる候補はどれでしょうか。</p>
+    <p><a href="#practice-swordfish">盤面で試す</a> · <a href="https://www.youtube.com/shorts/ba6khyioYSk">Smart Sudokuの短い解説動画を見る（英語）</a></p>
+    <section id="practice-swordfish" class="xwing-practice">
+      <h2>ソードフィッシュを試す</h2>
+      <p>小さな数字は候補の3です。消せるものを3つ選んでください。大きな数字は入力済みです。</p>
+      <div hidden data-xwing-board data-answer="C6 C9 F9"
+           data-right="正解です。C6・C9・F9から候補の3を消します。そのマスのほかの候補は残してください。"
+           data-wrong="A・B・E行の候補は残します。2・6・9列目の別の行にある小さな3を探してみましょう。"
+           data-count="候補の3をちょうど3つ選んでから、答えを確認してください。">
+        <table aria-label="ソードフィッシュの練習盤">
+          <thead><tr><th scope="col"><span class="sr-only">行</span></th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead>
+          <tbody><tr><th scope="row">A</th><td class="">7</td><td class="">4</td><td class="box-right"><span class="sr-only">空きマス</span></td><td class="">8</td><td class="">2</td><td class="box-right"><label><input type="checkbox" value="A6" aria-label="A6, 候補の3"><span aria-hidden="true">3</span></label></td><td class="">9</td><td class="">1</td><td class=""><label><input type="checkbox" value="A9" aria-label="A9, 候補の3"><span aria-hidden="true">3</span></label></td></tr>
+<tr><th scope="row">B</th><td class="">1</td><td class=""><label><input type="checkbox" value="B2" aria-label="B2, 候補の3"><span aria-hidden="true">3</span></label></td><td class="box-right"><span class="sr-only">空きマス</span></td><td class="">9</td><td class="">4</td><td class="box-right"><label><input type="checkbox" value="B6" aria-label="B6, 候補の3"><span aria-hidden="true">3</span></label></td><td class="">7</td><td class="">6</td><td class="">8</td></tr>
+<tr><th scope="row">C</th><td class="box-bottom"><label><input type="checkbox" value="C1" aria-label="C1, 候補の3"><span aria-hidden="true">3</span></label></td><td class="box-bottom">9</td><td class="box-right box-bottom">8</td><td class="box-bottom">7</td><td class="box-bottom">1</td><td class="box-right box-bottom"><label><input type="checkbox" value="C6" aria-label="C6, 候補の3"><span aria-hidden="true">3</span></label></td><td class="box-bottom">4</td><td class="box-bottom"><label><input type="checkbox" value="C8" aria-label="C8, 候補の3"><span aria-hidden="true">3</span></label></td><td class="box-bottom"><label><input type="checkbox" value="C9" aria-label="C9, 候補の3"><span aria-hidden="true">3</span></label></td></tr>
+<tr><th scope="row">D</th><td class="">5</td><td class="">8</td><td class="box-right">1</td><td class=""><label><input type="checkbox" value="D4" aria-label="D4, 候補の3"><span aria-hidden="true">3</span></label></td><td class="">6</td><td class="box-right">7</td><td class=""><label><input type="checkbox" value="D7" aria-label="D7, 候補の3"><span aria-hidden="true">3</span></label></td><td class="">9</td><td class="">4</td></tr>
+<tr><th scope="row">E</th><td class="">4</td><td class=""><label><input type="checkbox" value="E2" aria-label="E2, 候補の3"><span aria-hidden="true">3</span></label></td><td class="box-right"><span class="sr-only">空きマス</span></td><td class="">1</td><td class="">9</td><td class="box-right">8</td><td class="">5</td><td class="">7</td><td class=""><label><input type="checkbox" value="E9" aria-label="E9, 候補の3"><span aria-hidden="true">3</span></label></td></tr>
+<tr><th scope="row">F</th><td class="box-bottom"><label><input type="checkbox" value="F1" aria-label="F1, 候補の3"><span aria-hidden="true">3</span></label></td><td class="box-bottom">7</td><td class="box-right box-bottom">9</td><td class="box-bottom"><label><input type="checkbox" value="F4" aria-label="F4, 候補の3"><span aria-hidden="true">3</span></label></td><td class="box-bottom">5</td><td class="box-right box-bottom">4</td><td class="box-bottom">1</td><td class="box-bottom">8</td><td class="box-bottom"><label><input type="checkbox" value="F9" aria-label="F9, 候補の3"><span aria-hidden="true">3</span></label></td></tr>
+<tr><th scope="row">G</th><td class="">8</td><td class="">5</td><td class="box-right">4</td><td class="">6</td><td class="">7</td><td class="box-right">9</td><td class=""><label><input type="checkbox" value="G7" aria-label="G7, 候補の3"><span aria-hidden="true">3</span></label></td><td class=""><label><input type="checkbox" value="G8" aria-label="G8, 候補の3"><span aria-hidden="true">3</span></label></td><td class="">1</td></tr>
+<tr><th scope="row">H</th><td class="">9</td><td class="">1</td><td class="box-right">3</td><td class="">4</td><td class="">8</td><td class="box-right">2</td><td class="">6</td><td class="">5</td><td class="">7</td></tr>
+<tr><th scope="row">I</th><td class=""><span class="sr-only">空きマス</span></td><td class=""><span class="sr-only">空きマス</span></td><td class="box-right">7</td><td class="">5</td><td class="">3</td><td class="box-right">1</td><td class="">8</td><td class="">4</td><td class="">9</td></tr></tbody>
+        </table>
+        <p class="xwing-actions"><button type="button" data-xwing-check>答えを確認</button>
+          <button type="button" data-xwing-clear>選択をクリア</button></p>
+        <p data-xwing-result role="status" aria-live="polite"></p>
+      </div>
+      <details><summary>答えを見る</summary>
+        <p>C6・C9・F9から候補の3を消せます。この手順では数字を入力せず、候補を絞ります。</p>
+      </details>
+      <p><a href="/play/sudoku/ja/?daily9=today">今日の9×9ナンプレを解く</a></p>
+    </section>
+    <section aria-labelledby="why-swordfish">
+      <h2 id="why-swordfish">なぜ3つの候補を消せるのか</h2>
+      <ul>
+        <li>A行の3はA6かA9に入ります。</li>
+        <li>B行の3はB2かB6に入ります。</li>
+        <li>E行の3はE2かE9に入ります。</li>
+      </ul>
+      <p>A6が3なら、残りはB2とE9。A9が3なら、B6とE2です。どちらの場合も、2・6・9列目にはA・B・E行の3が一つずつ入ります。</p>
+      <p>そのため、C6・C9・F9の候補の3は消せます。C8は対象の3列に含まれないので、候補を残します。</p>
+      <p>ソードフィッシュは3行と3列を使います。行と列を入れ替えても考え方は同じです。消す前に、選んだ3行にある候補の3をすべて確認します。2・6・9列目の外にも候補があれば、この形は成り立ちません。</p>
+    </section>
+    <aside class="lesson-related">
+      <h2>次の練習</h2>
+      <p><a href="/learn/sudoku/ja/x-wing/#practice-xwing">2行を使うX-Wingの練習を試す</a> · <a href="/learn/sudoku/ja/">ほかのナンプレ解説を見る</a>.</p>
+      <p>別の言語で読む · <a lang="en" hreflang="en" href="/learn/sudoku/swordfish/">English</a> · <a lang="zh-Hant" hreflang="zh-Hant" href="/learn/sudoku/zh-Hant/swordfish/">繁體中文</a> · <a lang="zh-Hans" hreflang="zh-Hans" href="/learn/sudoku/zh-Hans/swordfish/">简体中文</a> · <a lang="ko" hreflang="ko" href="/learn/sudoku/ko/swordfish/">한국어</a></p>
+    </aside>
+  </article>
+</main>
+<footer class="shell footer"><span>© 2026 Smart Puzzles</span><nav aria-label="フッター"><a href="/sudoku/ja/">Smart Sudokuアプリ</a><a href="/privacy/">プライバシー</a><a href="/terms/">利用規約</a></nav></footer>
+</body></html>
