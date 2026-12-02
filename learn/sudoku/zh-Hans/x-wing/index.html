@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hans" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数独 X-Wing（X 翼）｜找出能删掉的三个 6</title>
+<meta name="description" content="第 1 列和第 6 列的候选 6 都只剩两格。观察它们所在的行，在 9×9 棋盘上找出可以删掉的三个 6。">
+<link rel="canonical" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/x-wing/">
+<link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/sudoku/x-wing/">
+<link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/x-wing/">
+<link rel="alternate" hreflang="zh-Hans" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/x-wing/">
+<link rel="alternate" hreflang="ja" href="https://smartpuzzlesapps.online/learn/sudoku/ja/x-wing/">
+<link rel="alternate" hreflang="ko" href="https://smartpuzzlesapps.online/learn/sudoku/ko/x-wing/">
+<link rel="alternate" hreflang="x-default" href="https://smartpuzzlesapps.online/learn/sudoku/x-wing/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="数独 X-Wing（X 翼）｜找出能删掉的三个 6">
+<meta property="og:description" content="第 1 列和第 6 列的候选 6 都只剩两格。观察它们所在的行，在 9×9 棋盘上找出可以删掉的三个 6。">
+<meta property="og:url" content="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/x-wing/">
+<link rel="stylesheet" href="/apps/assets/site.css">
+<link rel="stylesheet" href="/apps/assets/theme.css">
+<link rel="stylesheet" href="/learn/assets/lessons.css">
+<link rel="stylesheet" href="/learn/assets/x-wing-practice.css">
+<script src="/learn/assets/x-wing-practice.js" defer></script>
+</head>
+<body>
+<main class="shell lesson">
+  <p><a href="/learn/sudoku/zh-Hans/">数独教程</a> / X-Wing</p>
+  <article>
+    <header>
+      <h1>数独 X-Wing（X 翼）｜找出能删掉的三个 6</h1>
+      <p>第 1 列和第 6 列的候选 6 都只剩两格。观察它们所在的行，在 9×9 棋盘上找出可以删掉的三个 6。</p>
+      <p><a href="#practice-xwing">开始练习</a> · <a href="#why">先看推理</a></p>
+    </header>
+    <section id="practice-xwing" class="xwing-practice">
+  <h2>在棋盘上练习 X-Wing</h2>
+  <p>棋盘已经完成前两步排除，小号数字只显示候选 6。选出用 X-Wing 可以删掉的三个 6。</p>
+  <div hidden data-xwing-board data-answer="A2 A4 I2"
+       data-right="答对了。A 行和 I 行的 6 得填在第 1 列和第 6 列，所以 A2、A4 和 I2 的候选 6 都可以删除。" data-wrong="保留四个角上的候选。再看看 A 行和 I 行的其他格子里还有哪些 6。" data-count="请先选择三个候选 6。">
+    <table aria-label="X-Wing 练习棋盘">
+      <thead><tr><th scope="col"><span class="sr-only">行</span></th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead>
+      <tbody><tr><th scope="row">A</th><td class=""><label><input type="checkbox" value="A1" aria-label="A1, 候选 6"><span aria-hidden="true">6</span></label></td><td class=""><label><input type="checkbox" value="A2" aria-label="A2, 候选 6"><span aria-hidden="true">6</span></label></td><td class="box-right">5</td><td class=""><label><input type="checkbox" value="A4" aria-label="A4, 候选 6"><span aria-hidden="true">6</span></label></td><td class="">1</td><td class="box-right"><label><input type="checkbox" value="A6" aria-label="A6, 候选 6"><span aria-hidden="true">6</span></label></td><td class="">8</td><td class="">2</td><td class="">3</td></tr><tr><th scope="row">B</th><td class=""><span class="sr-only">空格</span></td><td class="">1</td><td class="box-right">3</td><td class=""><span class="sr-only">空格</span></td><td class="">8</td><td class="box-right">2</td><td class="">5</td><td class="">6</td><td class="">9</td></tr><tr><th scope="row">C</th><td class="box-bottom">8</td><td class="box-bottom">2</td><td class="box-right box-bottom"><label><input type="checkbox" value="C3" aria-label="C3, 候选 6"><span aria-hidden="true">6</span></label></td><td class="box-bottom"><label><input type="checkbox" value="C4" aria-label="C4, 候选 6"><span aria-hidden="true">6</span></label></td><td class="box-bottom"><span class="sr-only">空格</span></td><td class="box-right box-bottom">5</td><td class="box-bottom">1</td><td class="box-bottom">4</td><td class="box-bottom">7</td></tr><tr><th scope="row">D</th><td class="">2</td><td class="">5</td><td class="box-right"><label><input type="checkbox" value="D3" aria-label="D3, 候选 6"><span aria-hidden="true">6</span></label></td><td class="">1</td><td class=""><label><input type="checkbox" value="D5" aria-label="D5, 候选 6"><span aria-hidden="true">6</span></label></td><td class="box-right">8</td><td class="">3</td><td class="">7</td><td class="">4</td></tr><tr><th scope="row">E</th><td class=""><span class="sr-only">空格</span></td><td class="">3</td><td class="box-right">8</td><td class="">5</td><td class="">7</td><td class="box-right"><span class="sr-only">空格</span></td><td class="">2</td><td class="">1</td><td class="">6</td></tr><tr><th scope="row">F</th><td class="box-bottom">1</td><td class="box-bottom"><label><input type="checkbox" value="F2" aria-label="F2, 候选 6"><span aria-hidden="true">6</span></label></td><td class="box-right box-bottom">7</td><td class="box-bottom">2</td><td class="box-bottom"><label><input type="checkbox" value="F5" aria-label="F5, 候选 6"><span aria-hidden="true">6</span></label></td><td class="box-right box-bottom">3</td><td class="box-bottom">9</td><td class="box-bottom">5</td><td class="box-bottom">8</td></tr><tr><th scope="row">G</th><td class=""><span class="sr-only">空格</span></td><td class=""><label><input type="checkbox" value="G2" aria-label="G2, 候选 6"><span aria-hidden="true">6</span></label></td><td class="box-right">4</td><td class=""><label><input type="checkbox" value="G4" aria-label="G4, 候选 6"><span aria-hidden="true">6</span></label></td><td class=""><span class="sr-only">空格</span></td><td class="box-right">1</td><td class="">7</td><td class="">8</td><td class="">2</td></tr><tr><th scope="row">H</th><td class=""><span class="sr-only">空格</span></td><td class="">8</td><td class="box-right">2</td><td class=""><span class="sr-only">空格</span></td><td class=""><span class="sr-only">空格</span></td><td class="box-right">7</td><td class="">6</td><td class="">9</td><td class="">1</td></tr><tr><th scope="row">I</th><td class=""><label><input type="checkbox" value="I1" aria-label="I1, 候选 6"><span aria-hidden="true">6</span></label></td><td class=""><label><input type="checkbox" value="I2" aria-label="I2, 候选 6"><span aria-hidden="true">6</span></label></td><td class="box-right">1</td><td class="">8</td><td class="">2</td><td class="box-right"><label><input type="checkbox" value="I6" aria-label="I6, 候选 6"><span aria-hidden="true">6</span></label></td><td class="">4</td><td class="">3</td><td class="">5</td></tr></tbody>
+    </table>
+    <p class="xwing-actions"><button type="button" data-xwing-check>核对答案</button>
+      <button type="button" data-xwing-clear>清除选择</button></p>
+    <p data-xwing-result role="status" aria-live="polite"></p>
+  </div>
+  <details><summary>查看答案和推理</summary><p>第 1 列和第 6 列各需要一个 6，并且都只能放在 A 行或 I 行。两个 6 必须占据对角，因此可以删掉 A2、A4 和 I2 的候选 6。</p></details>
+  <p><a href="/play/sudoku/zh-Hans/?daily9=today">打开今天的 9×9 数独</a></p>
+</section>
+    
+<section id="why">
+  <h2>为什么两个 6 一定在对角？</h2>
+  <ol>
+    <li><strong>如果 A1 填 6。</strong> 第 1 列的 I1 不能再填 6，A 行的 A6 也不能填 6。因此第 6 列的 6 只能放在 I6。</li>
+    <li><strong>如果 I1 填 6。</strong> 同理，A1 和 I6 都不能填 6，第 6 列的 6 只能放在 A6。</li>
+  </ol>
+  <p>无论是哪种情况，第 1 列和第 6 列的 6 都正好各占 A 行和 I 行中的一格。这两行剩下的候选 6 都可以删掉。</p>
+  <p>长方形的四个角刚好有同一个候选数，还不足以使用 X-Wing。要先确认两条基准列中，这个候选数各只剩两个位置，而且位置在相同的两行。把行和列对调，推理也一样。</p>
+</section>
+<section id="earlier-moves">
+  <h2>这张棋盘为什么先删了几个 6？</h2>
+  <p>只根据已填数字列出候选时，G1 仍然有 6。这个练习先做了两步排除。</p>
+  <ol>
+    <li>左下角的宫里，3 和 5 都只可能出现在 G1、H1。这两格要留给 3 和 5，可以删掉 G1 的 6 和 9。</li>
+    <li>中间的宫里，6 只可能在 D5 或 F5。两格同在第 5 列，所以可以删掉这列宫外 C5 和 G5 的候选 6。</li>
+  </ol>
+  <p><a href="/learn/sudoku/zh-Hans/pointing-pairs/">用另一道例题练习第二步的区块排除</a>。</p>
+</section>
+
+    <p>切换语言 · <a lang="en" hreflang="en" href="/learn/sudoku/x-wing/">English</a> · <a lang="zh-Hant" hreflang="zh-Hant" href="/learn/sudoku/zh-Hant/x-wing/">繁體中文</a> · <a lang="ja" hreflang="ja" href="/learn/sudoku/ja/x-wing/">日本語</a> · <a lang="ko" hreflang="ko" href="/learn/sudoku/ko/x-wing/">한국어</a></p>
+  </article>
+</main>
+<footer class="shell footer"><span>© 2026 Smart Puzzles</span>
+  <nav><a href="/play/sudoku/zh-Hans/">在线玩数独</a> <a href="/privacy/">隐私政策</a>
+    <a href="/terms/">使用条款</a></nav>
+</footer>
+</body>
+</html>
