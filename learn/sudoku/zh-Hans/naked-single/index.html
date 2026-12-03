@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-Hans" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数独唯一候选数怎么找？用 A7 练习</title>
+<meta name="description" content="A7 只剩一个候选数。先看 A 行缺哪个数字，再用第 7 列和右上角的宫检查。可以打开同一盘 9×9 数独继续解。">
+<link rel="canonical" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/naked-single/">
+<link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/sudoku/naked-single/">
+<link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/naked-single/">
+<link rel="alternate" hreflang="zh-Hans" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/naked-single/">
+<link rel="alternate" hreflang="x-default" href="https://smartpuzzlesapps.online/learn/sudoku/naked-single/">
+<meta name="theme-color" content="#080f1a">
+<link rel="stylesheet" href="/apps/assets/site.css">
+<link rel="stylesheet" href="/apps/assets/theme.css">
+<link rel="stylesheet" href="/learn/assets/lessons.css">
+<link rel="icon" href="/apps/assets/studio-icon.svg">
+<script src="/apps/assets/theme.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="数独唯一候选数怎么找？用 A7 练习">
+<meta property="og:description" content="A7 只剩一个候选数。先看 A 行缺哪个数字，再用第 7 列和右上角的宫检查。可以打开同一盘 9×9 数独继续解。">
+<meta property="og:url" content="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/naked-single/">
+<meta property="og:image" content="https://smartpuzzlesapps.online/sudoku/assets/share.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "数独唯一候选数怎么找？用 A7 练习", "description": "A7 只剩一个候选数。先看 A 行缺哪个数字，再用第 7 列和右上角的宫检查。可以打开同一盘 9×9 数独继续解。", "url": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/naked-single/", "mainEntityOfPage": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/naked-single/", "inLanguage": "zh-Hans", "datePublished": "2026-12-04", "author": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/zh-Hans/"}, "publisher": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/zh-Hans/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "数独教室", "item": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/"}, {"@type": "ListItem", "position": 2, "name": "数独唯一候选数怎么找？用 A7 练习", "item": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/naked-single/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#content">跳到例题</a>
+<header class="header"><div class="shell nav">
+<a class="brand" href="/apps/zh-Hans/">Smart Puzzles</a>
+<nav class="navlinks" aria-label="Smart Puzzles">
+<a href="/apps/zh-Hans/">六款游戏</a>
+<a href="/learn/sudoku/zh-Hans/">数独教室</a>
+<button type="button" class="theme-toggle" data-theme-toggle aria-label="切换浅色主题"><svg class="theme-icon-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/></svg><span data-theme-label>浅色</span></button>
+<label class="lang"><span class="sr-only">语言</span>
+<select aria-label="语言" onchange="location.href=this.value"><option value="/learn/sudoku/naked-single/">English</option><option value="/learn/sudoku/zh-Hant/naked-single/">繁體中文</option><option value="/learn/sudoku/zh-Hans/naked-single/" selected>简体中文</option></select></label>
+</nav>
+</div></header>
+<main id="content" class="shell lesson-layout">
+<nav class="breadcrumbs" aria-label="当前位置"><a href="/learn/sudoku/zh-Hans/">数独教室</a> / 唯一候选数</nav>
+<article class="lesson-article">
+<header>
+<h1>数独唯一候选数怎么找？用 A7 练习</h1>
+<p>A 行只空了 A7。先看这一行少了哪个数字，再确认第 7 列和右上角的 3×3 宫有没有这个数。一格只剩一个候选数，就是唯一候选数，也叫显性单数（Naked Single）。</p>
+<p><a class="button" href="/play/sudoku/zh-Hans/?puzzle=sudoku-9x9-AMATEUR-1">打开同一盘 9×9 数独</a></p>
+</header>
+<div class="worked-board"><table aria-label="9×9 数独原题，A7 已标出"><caption>圆点表示空格。A7 在第一行、第七列。</caption><thead><tr><td aria-hidden="true"></td><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead><tbody><tr><th scope="row">A</th><td>1</td><td>6</td><td class="box-right">3</td><td>2</td><td>5</td><td class="box-right">4</td><td class="focus-cell" aria-label="A7，空格">·</td><td>8</td><td>9</td></tr><tr><th scope="row">B</th><td aria-label="空格">·</td><td>5</td><td class="box-right" aria-label="空格">·</td><td aria-label="空格">·</td><td aria-label="空格">·</td><td class="box-right">9</td><td>4</td><td>6</td><td aria-label="空格">·</td></tr><tr><th scope="row">C</th><td class="box-bottom" aria-label="空格">·</td><td class="box-bottom" aria-label="空格">·</td><td class="box-right box-bottom">9</td><td class="box-bottom">7</td><td class="box-bottom" aria-label="空格">·</td><td class="box-right box-bottom" aria-label="空格">·</td><td class="box-bottom">3</td><td class="box-bottom">5</td><td class="box-bottom">2</td></tr><tr><th scope="row">D</th><td>7</td><td>3</td><td class="box-right">1</td><td aria-label="空格">·</td><td aria-label="空格">·</td><td class="box-right">8</td><td>9</td><td aria-label="空格">·</td><td>5</td></tr><tr><th scope="row">E</th><td aria-label="空格">·</td><td aria-label="空格">·</td><td class="box-right">6</td><td>1</td><td>2</td><td class="box-right" aria-label="空格">·</td><td>8</td><td>7</td><td aria-label="空格">·</td></tr><tr><th scope="row">F</th><td class="box-bottom">5</td><td class="box-bottom">2</td><td class="box-right box-bottom">8</td><td class="box-bottom">9</td><td class="box-bottom">7</td><td class="box-right box-bottom">3</td><td class="box-bottom">1</td><td class="box-bottom">4</td><td class="box-bottom">6</td></tr><tr><th scope="row">G</th><td aria-label="空格">·</td><td>1</td><td class="box-right" aria-label="空格">·</td><td aria-label="空格">·</td><td>9</td><td class="box-right" aria-label="空格">·</td><td>2</td><td aria-label="空格">·</td><td aria-label="空格">·</td></tr><tr><th scope="row">H</th><td>9</td><td>7</td><td class="box-right" aria-label="空格">·</td><td>8</td><td>3</td><td class="box-right" aria-label="空格">·</td><td>5</td><td>1</td><td>4</td></tr><tr><th scope="row">I</th><td aria-label="空格">·</td><td>8</td><td class="box-right" aria-label="空格">·</td><td>4</td><td>1</td><td class="box-right">2</td><td>6</td><td aria-label="空格">·</td><td>7</td></tr></tbody></table></div>
+<section aria-labelledby="a7-reason">
+<h2 id="a7-reason">A7 能填哪个数？</h2>
+<details>
+<summary>查看 A7 的三步检查</summary>
+<ol>
+<li>看 A 行。已经填了 1、2、3、4、5、6、8、9，只缺 7。</li>
+<li>看第 7 列。从上往下，下面八格是 4、3、9、8、1、2、5、6，里面没有 7。</li>
+<li>看右上角的宫。这个宫还缺 1 和 7。A 行的 A1 已经是 1，所以在 A7 填 7。</li>
+</ol>
+<p>打开棋盘后，选第一行从左数第七格，把 7 填进格子。这个例题的进度保存在当前浏览器里。如果之前已经解过，可以点「重新开始」回到开局。</p>
+</details>
+</section>
+<section aria-labelledby="a7-b3">
+<h2 id="a7-b3">同一盘的 B3 为什么还写着两个候选数？</h2>
+<p>B3 单看这一格，可以填 2 或 7。把视线移到整条 B 行，其他空格所在的列已经有 7，所以这一行的 7 只能放在 B3。这个位置就是隐藏单数。</p>
+<p><a href="/learn/sudoku/zh-Hans/hidden-single/">看 B 行的完整检查</a> · <a href="/learn/sudoku/zh-Hans/pencil-marks/">练习先排除候选数</a></p>
+</section>
+</article>
+</main>
+<footer class="shell footer"><span>© 2026 Smart Puzzles</span><nav><a href="/learn/sudoku/zh-Hans/">数独教室</a><a href="/play/sudoku/zh-Hans/">在线数独</a><a href="/privacy/">隐私政策</a></nav></footer>
+</body>
+</html>
