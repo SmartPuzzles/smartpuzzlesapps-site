@@ -214,14 +214,15 @@ export function mountSudoku(root,options={}){
   }
   return createSudokuState(puzzle,progress);
  }
- function choose(size=9,difficulty='easy',next=false,saved=null){
+ function choose(size=9,difficulty='easy',next=false,saved=null,updateAddress=false){
+  const previousKey=puzzle?.key;
   const pool=bank.filter(p=>p.size===size&&p.difficulty===difficulty);if(!pool.length)return;
   const prior=pool.findIndex(p=>p.key===puzzle?.key);
   puzzle=(saved&&bank.find(p=>p.key===saved.key))||pool[next?(prior+1)%pool.length:0];
   const storedProgress=saved??(isSharedPuzzle?read(sharedStorage(puzzle.key)):null);
   const progress=storedProgress?.key===puzzle.key?storedProgress:null;
   state=createBoardState(progress);shareFallback=false;history=[];future=[];lesson=null;errors=[];elapsed=Number.isFinite(progress?.elapsed)?Math.max(0,progress.elapsed):0;celebrated=Boolean(progress?.celebrated);paused=false;message=t.ready;render();persist();
-  options.onPuzzleChange?.(isSharedPuzzle ? puzzleLink(puzzle.key) : null);
+  options.onPuzzleChange?.(isSharedPuzzle ? puzzleLink(puzzle.key) : null, updateAddress && previousKey!==puzzle.key);
  }
  function showMessage(key){message=t[key]||key;render()}
  function mutate(result){if(!result.changed){showMessage(result.reason||'noChange');return}remember();state=result.state;errors=[];message=t.ready;complete();render();persist()}
@@ -406,7 +407,7 @@ export function mountSudoku(root,options={}){
   if(name==='check'){errors=wrong();message=errors.length?t.wrong:t.correct;complete();render();return}
   if(name==='undo'&&history.length){future.push(copy(state));state=history.pop();errors=[];render();persist();return}
   if(name==='redo'&&future.length){history.push(copy(state));state=future.pop();errors=[];render();persist();return}
-  if(name==='new'){if(practiceBank?.length&&confirm(t.newConfirm))choose(puzzle.size,puzzle.difficulty,true);return}
+  if(name==='new'){if(practiceBank?.length&&confirm(t.newConfirm))choose(puzzle.size,puzzle.difficulty,true,null,true);return}
   if(name==='restart'&&confirm(t.resetConfirm)){remember();state=createBoardState();errors=[];elapsed=0;celebrated=false;render();persist()}
  }
  function onArchiveSubmit(event){
@@ -430,8 +431,8 @@ export function mountSudoku(root,options={}){
   if(!state||ad)return;const setting=event.target.dataset.setting;
   if(setting){state.settings[setting]=event.target.checked;render();persist();return}
   if(disabled()||!practiceBank?.length)return;
-  if(event.target.dataset.option==='size')choose(Number(event.target.value),puzzle.difficulty);
-  if(event.target.dataset.option==='difficulty')choose(puzzle.size,event.target.value);
+  if(event.target.dataset.option==='size')choose(Number(event.target.value),puzzle.difficulty,false,null,true);
+  if(event.target.dataset.option==='difficulty')choose(puzzle.size,event.target.value,false,null,true);
  }
  function onKey(event){
   if(ad){if(event.key==='Tab'){const buttons=[...root.querySelectorAll('.reward-dialog button:not([disabled])')],first=buttons[0],last=buttons.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus()}}return}

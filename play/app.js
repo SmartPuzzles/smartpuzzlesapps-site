@@ -21,7 +21,7 @@ if (sudokuLanguage) {
  updateSudokuLanguageLinks(entryPuzzle);
 }
 const loaders = {
- sudoku: () => import('./modules/sudoku-game.js?v=20261203-share-qa').then(m => m.mountSudoku),
+ sudoku: () => import('./modules/sudoku-game.js?v=20261204-resume-address').then(m => m.mountSudoku),
  binairo: () => import('./modules/numbers.js').then(m => m.mountBinairo),
  crownfall: () => import('./modules/regions.js').then(m => m.mountCrownfall),
  shikaku: () => import('./modules/regions.js').then(m => m.mountShikaku),
@@ -40,8 +40,15 @@ async function start() {
  try {
   const mount = await loaders[game]?.();
   if (!mount || !root) throw new Error('Unknown game');
-  instance = mount(root, {locale, onPuzzleChange(sharedUrl) {
-   updateSudokuLanguageLinks(sharedUrl ? new URL(sharedUrl).searchParams : undefined);
+  instance = mount(root, {locale, onPuzzleChange(sharedUrl, updateAddress) {
+   const puzzleParams = sharedUrl ? new URL(sharedUrl).searchParams : undefined;
+   if (puzzleParams && updateAddress) {
+    const current = new URL(location.href);
+    for (const name of ['puzzle', 'daily', 'daily9']) current.searchParams.delete(name);
+    for (const [name, value] of puzzleParams) current.searchParams.set(name, value);
+    history.replaceState(history.state, '', current);
+   }
+   updateSudokuLanguageLinks(puzzleParams);
   }, onComplete() {
    const completed = document.getElementById('completion');
    if (completed) completed.hidden = false;
