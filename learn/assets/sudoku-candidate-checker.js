@@ -7,7 +7,9 @@ const output = document.querySelector('[data-candidate-result]');
 const table = document.querySelector('[data-candidate-grid]');
 const detail = document.querySelector('[data-candidate-detail]');
 const words = JSON.parse(document.querySelector('[data-candidate-words]').textContent);
-const sample = '163254089\n050009460\n009700352\n731008905\n006120870\n528973146\n010090200\n970830514\n080412607';
+const sampleNine = '163254089\n050009460\n009700352\n731008905\n006120870\n528973146\n010090200\n970830514\n080412607';
+
+const sampleSix = "134062\n625031\n403010\n051643\n006320\n342100";
 
 let selected = null;
 
@@ -146,9 +148,17 @@ input.addEventListener('input', () => {
  input.removeAttribute('aria-invalid');
  reset();
 });
-form.querySelector('[data-candidate-sample]').addEventListener('click', () => {
- input.value = sample;
+function showSample(board) {
+ input.value = board;
  analyze();
-});
+}
+
+for (const button of form.querySelectorAll('[data-candidate-sample]')) {
+ button.addEventListener('click', () => {
+  showSample(button.dataset.candidateSample === '6x6' ? sampleSix : sampleNine);
+ });
+}
 
 form.querySelector('fieldset').disabled = false;
+const requestedSamples = new URLSearchParams(location.search).getAll('sample');
+if (requestedSamples.length === 1 && requestedSamples[0] === '6x6') showSample(sampleSix);
