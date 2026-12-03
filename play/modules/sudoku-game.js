@@ -389,11 +389,13 @@ export function mountSudoku(root,options={}){
   }
   ad=result.fallback?{type:'info',fallback:true,message:t.adFailed}:null;render();
  }
+ let rewardInvoker = null;
  function requestHelp(kind){
   errors=wrong();if(errors.length){showMessage('wrong');return}
   const value=analyse();
   if(value.status==='needs-notes'){openLesson(value);return}
   if(value.status!=='hint'){if(value.status==='solved')showMessage('solved');else openLesson(value);return}
+  rewardInvoker = kind;
   if(kind==='coach'&&rewards.usage().coach>=3){ad={type:'info',message:t.coachLimit};render();return}
   if(kind==='hint'&&rewards.usage().freeHints<3){void useReward(kind,value);return}
   if(rewards.adsAvailable===false){ad={type:'info',message:t.adUnavailable,helpGuide:true};render();return}
@@ -426,9 +428,24 @@ export function mountSudoku(root,options={}){
    input?.select();
   }
  }
+ function dismissReward() {
+  if (!ad) return;
+  const wasInfo = ad.type === 'info';
+  const invoker = rewardInvoker;
+  rewardInvoker = null;
+  rewardGeneration++;
+  resolvePrompt?.(false);
+  resolvePrompt = null;
+  rewards.cancel();
+  ad = null;
+  request = null;
+  if (!wasInfo) message = t.adCancelled;
+  render();
+  if (invoker) root.querySelector(`[data-action="${invoker}"]:not([disabled])`)?.focus({preventScroll:true});
+ }
  async function onClick(event){
   const target=event.target.closest('button');if(!target||!root.contains(target)||!state)return;
-  if(target.dataset.action==='cancel-reward'){const wasInfo=ad?.type==='info';rewardGeneration++;resolvePrompt?.(false);resolvePrompt=null;rewards.cancel();ad=null;request=null;if(!wasInfo)message=t.adCancelled;render();return}
+  if (target.dataset.action === 'cancel-reward') { dismissReward(); return; }
   if(target.dataset.action==='show-reward'){const resolve=resolvePrompt;resolvePrompt=null;ad={type:'loading'};render();resolve?.(true);return}
   if(target.dataset.action==='begin-reward'){const next=request;request=null;if(next)void useReward(next.kind,next.value);return}
   if(ad||rewards.busy)return;
@@ -481,7 +498,23 @@ export function mountSudoku(root,options={}){
   if(event.target.dataset.option==='difficulty')choose(puzzle.size,event.target.value,false,null,true);
  }
  function onKey(event){
-  if(ad){if(event.key==='Tab'){const buttons=[...root.querySelectorAll('.reward-dialog button:not([disabled])')],first=buttons[0],last=buttons.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus()}}return}
+  if (ad) {
+   if (event.key === 'Escape') {
+    event.preventDefault();
+    dismissReward();
+   } else if (event.key === 'Tab') {
+    const dialog = root.querySelector('.reward-dialog');
+    const controls = [...dialog.querySelectorAll('a[href], button:not([disabled])')];
+    const nextBoundary = event.shiftKey ? controls.at(-1) : controls[0];
+    const currentBoundary = event.shiftKey ? controls[0] : controls.at(-1);
+    const active = dialog.ownerDocument.activeElement;
+    if (active === currentBoundary || !dialog.contains(active)) {
+     event.preventDefault();
+     nextBoundary?.focus();
+    }
+   }
+   return;
+  }
   if(!state||paused||event.ctrlKey||event.metaKey||event.altKey||event.target.dataset?.cell===undefined)return;
   const n=puzzle.size,r=Math.floor(state.selected/n),c=state.selected%n,arrows={ArrowLeft:[r,Math.max(0,c-1)],ArrowRight:[r,Math.min(n-1,c+1)],ArrowUp:[Math.max(0,r-1),c],ArrowDown:[Math.min(n-1,r+1),c]};
   if(arrows[event.key]){event.preventDefault();const [rr,cc]=arrows[event.key];state.selected=rr*n+cc;render(true);persist();return}
