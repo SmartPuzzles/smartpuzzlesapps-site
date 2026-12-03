@@ -173,11 +173,13 @@ function requestedPuzzle(bank) {
 
 function puzzleLink(key) {
  const url=new URL(location.href);
+ const qa=url.searchParams.getAll('qa').includes('1');
  url.search='';
  url.hash='';
  const daily=dailyFromKey(key);
  if(daily)url.searchParams.set(daily.size===9?'daily9':'daily',daily.day);
  else url.searchParams.set('puzzle',key);
+ if(qa)url.searchParams.set('qa','1');
  return url.href;
 }
 
@@ -418,9 +420,7 @@ export function mountSudoku(root,options={}){
    field.reportValidity();
    return;
   }
-  const target=new URL(puzzleLink(keyForDay(day,puzzle.size)));
-  if(new URL(location.href).searchParams.get('qa')==='1')target.searchParams.set('qa','1');
-  location.assign(target.href);
+  location.assign(puzzleLink(keyForDay(day,puzzle.size)));
  }
  function onChange(event){
   if(event.target.name==='puzzleDate'&&event.target.form?.matches('form[data-daily-archive]')){
