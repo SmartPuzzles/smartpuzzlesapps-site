@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ナンプレの候補数字チェッカー｜自分の数独を貼り付けて確認</title>
-<meta name="description" content="6×6か9×9の問題を貼り付けると、空欄に入る候補数字が分かります。マスを選ぶと、同じ行・列・ブロックにある数字を確認できます。">
+<title>ナンプレ・数独の次の一手ヒントと候補数字チェック</title>
+<meta name="description" content="6×6や9×9の数独を貼り付けて、各マスの候補数字を確認。候補が1つに絞れるときは、次の一手を理由付きで表示できます。">
 <link rel="canonical" href="https://smartpuzzlesapps.online/learn/sudoku/ja/candidate-checker/">
 <link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/sudoku/candidate-checker/">
 <link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/candidate-checker/">
@@ -18,21 +18,21 @@
 <link rel="icon" href="/sudoku/assets/icon.webp">
 <script src="/apps/assets/theme.js"></script>
 <meta property="og:type" content="website">
-<meta property="og:title" content="ナンプレの候補数字チェッカー｜自分の数独を貼り付けて確認">
-<meta property="og:description" content="6×6か9×9の問題を貼り付けると、空欄に入る候補数字が分かります。マスを選ぶと、同じ行・列・ブロックにある数字を確認できます。">
+<meta property="og:title" content="ナンプレ・数独の次の一手ヒントと候補数字チェック">
+<meta property="og:description" content="6×6や9×9の数独を貼り付けて、各マスの候補数字を確認。候補が1つに絞れるときは、次の一手を理由付きで表示できます。">
 <meta property="og:url" content="https://smartpuzzlesapps.online/learn/sudoku/ja/candidate-checker/">
 <meta property="og:image" content="https://smartpuzzlesapps.online/sudoku/assets/share.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ナンプレの候補数字チェッカー", "url": "https://smartpuzzlesapps.online/learn/sudoku/ja/candidate-checker/", "description": "6×6か9×9の問題を貼り付けると、空欄に入る候補数字が分かります。マスを選ぶと、同じ行・列・ブロックにある数字を確認できます。", "inLanguage": "ja", "applicationCategory": "EducationalApplication", "operatingSystem": "Web browser", "isAccessibleForFree": true}</script>
-<script type="application/json" data-candidate-words>{"invalid": "数字、ピリオドと、上に示した区切り文字だけを使ってください。", "length": "6×6は36マス、9×9は81マスを入力してください。", "range": "6×6のマスに入れられる数字は1から6です。", "none": "なし", "candidates": "候補", "row": "同じ行にある数字", "column": "同じ列にある数字", "box": "同じブロックにある数字", "conflictCell": "数字が重複", "conflicts": "同じ行・列・ブロックで数字が重複しています。入力を確認してください：", "complete": "すべてのマスが埋まり、行・列・ブロックのルールを満たしています。", "blocked": "！のマスに入る候補がありません。入力した数字を確認してください。", "ready": "空欄を選ぶと、候補数字を確認できます。", "tap": "小さな数字は、今の行・列・ブロックから求めた候補です。", "shareCopied": "盤面のリンクをコピーしました。", "shareFallback": "選択したリンクをコピーすると、この盤面を共有できます。"}</script>
-<script type="module" src="/learn/assets/sudoku-candidate-checker.js?v=20261204-share"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ナンプレの候補数字と次の一手ヒント", "url": "https://smartpuzzlesapps.online/learn/sudoku/ja/candidate-checker/", "description": "6×6や9×9の数独を貼り付けて、各マスの候補数字を確認。候補が1つに絞れるときは、次の一手を理由付きで表示できます。", "inLanguage": "ja", "applicationCategory": "EducationalApplication", "operatingSystem": "Web browser", "isAccessibleForFree": true}</script>
+<script type="application/json" data-candidate-words>{"invalid": "数字、ピリオドと、上に示した区切り文字だけを使ってください。", "length": "6×6は36マス、9×9は81マスを入力してください。", "range": "6×6のマスに入れられる数字は1から6です。", "none": "なし", "candidates": "候補", "row": "同じ行にある数字", "column": "同じ列にある数字", "box": "同じブロックにある数字", "conflictCell": "数字が重複", "conflicts": "同じ行・列・ブロックで数字が重複しています。入力を確認してください：", "complete": "すべてのマスが埋まり、行・列・ブロックのルールを満たしています。", "blocked": "！のマスに入る候補がありません。入力した数字を確認してください。", "ready": "空欄を選ぶと、候補数字を確認できます。", "tap": "小さな数字は、今の行・列・ブロックから求めた候補です。", "shareCopied": "盤面のリンクをコピーしました。", "shareFallback": "選択したリンクをコピーすると、この盤面を共有できます。", "hint": {"single": "{cell} に入るのは {number} だけです。他の数字は同じ行・列・ブロックにあります。", "hidden": "{unit}で {number} を置けるのは {cell} だけです。", "units": {"row": "{index} 行", "column": "第 {index} 列", "box": "第 {index} ブロック"}, "none": "候補が1つのマスも、数字の置き場所が1つに決まる場所も見つかりませんでした。マスを選ぶと候補を確認できます。"}}</script>
+<script type="module" src="/learn/assets/sudoku-candidate-checker.js?v=20261204-next-move"></script>
 </head>
 <body>
 <a class="skip" href="#content">チェック欄へ移動</a>
 <header class="header"><div class="shell nav"><a class="brand" href="/apps/ja/">Smart Puzzles</a>
 <nav class="navlinks"><a href="/learn/sudoku/ja/">ナンプレの解説</a></nav></div></header>
 <main id="content" class="shell candidate-page">
-<h1>ナンプレの候補数字チェッカー</h1>
-<p class="candidate-intro">6×6か9×9の問題を貼り付けると、空欄に入る候補数字が分かります。マスを選ぶと、同じ行・列・ブロックにある数字を確認できます。</p>
+<h1>ナンプレの候補数字と次の一手ヒント</h1>
+<p class="candidate-intro">6×6や9×9の数独を貼り付けて、各マスの候補数字を確認。候補が1つに絞れるときは、次の一手を理由付きで表示できます。</p>
 <div class="candidate-workspace">
 <form class="candidate-panel" data-candidate-form novalidate>
 <fieldset disabled>
@@ -49,7 +49,7 @@
 </form>
 <section class="candidate-panel candidate-result" hidden aria-labelledby="candidate-result-title" data-candidate-result>
 <h2 id="candidate-result-title">候補数字の盤面</h2>
-<table class="candidate-grid" data-candidate-grid aria-labelledby="candidate-result-title"></table>
+<div class="candidate-actions"><button class="button light" type="button" data-candidate-hint disabled>次の一手のヒントを見る</button></div><p class="candidate-detail" data-candidate-hint-status role="status" hidden></p><p>入力された数字をもとに、一手ずつヒントを表示します。盤面全体に解が1つだけあるかどうかは判定しません。</p><table class="candidate-grid" data-candidate-grid aria-labelledby="candidate-result-title"></table>
 <p class="candidate-detail" data-candidate-detail role="status"></p>
 <div class="candidate-actions"><button class="button light" type="button" data-candidate-share disabled aria-describedby="candidate-share-info">盤面のリンクをコピー</button></div>
 <p id="candidate-share-info" class="small">リンクを知っている人は、この盤面を開けます。</p>

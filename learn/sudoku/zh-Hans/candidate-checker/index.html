@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>数独候选数检查器｜粘贴题目，查看铅笔笔记</title>
-<meta name="description" content="粘贴 6×6 或 9×9 数独，查看每个空格可以填哪些数字。选择一格，看看同一行、列和宫里已经有哪些数。">
+<title>数独下一步提示和候选数检查｜6×6、9×9</title>
+<meta name="description" content="粘贴你的 6×6 或 9×9 数独，查看每个空格的候选数。找到唯一候选数或唯一位置时，可以查看下一步和推理过程。">
 <link rel="canonical" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/candidate-checker/">
 <link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/sudoku/candidate-checker/">
 <link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/candidate-checker/">
@@ -18,21 +18,21 @@
 <link rel="icon" href="/sudoku/assets/icon.webp">
 <script src="/apps/assets/theme.js"></script>
 <meta property="og:type" content="website">
-<meta property="og:title" content="数独候选数检查器｜粘贴题目，查看铅笔笔记">
-<meta property="og:description" content="粘贴 6×6 或 9×9 数独，查看每个空格可以填哪些数字。选择一格，看看同一行、列和宫里已经有哪些数。">
+<meta property="og:title" content="数独下一步提示和候选数检查｜6×6、9×9">
+<meta property="og:description" content="粘贴你的 6×6 或 9×9 数独，查看每个空格的候选数。找到唯一候选数或唯一位置时，可以查看下一步和推理过程。">
 <meta property="og:url" content="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/candidate-checker/">
 <meta property="og:image" content="https://smartpuzzlesapps.online/sudoku/assets/share.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "数独候选数检查器", "url": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/candidate-checker/", "description": "粘贴 6×6 或 9×9 数独，查看每个空格可以填哪些数字。选择一格，看看同一行、列和宫里已经有哪些数。", "inLanguage": "zh-Hans", "applicationCategory": "EducationalApplication", "operatingSystem": "Web browser", "isAccessibleForFree": true}</script>
-<script type="application/json" data-candidate-words>{"invalid": "请只用数字、点号和上面列出的分隔符。", "length": "6×6 输入 36 格，9×9 输入 81 格。", "range": "6×6 的已填数字只能是 1 到 6。", "none": "无", "candidates": "候选数", "row": "同行已有", "column": "同列已有", "box": "同宫已有", "conflictCell": "数字重复", "conflicts": "这些格子在同一行、列或宫里出现重复数字，请检查输入：", "complete": "棋盘已填满，行、列和宫都符合规则。", "blocked": "标有 ! 的格子没有合法候选数，请检查已填数字。", "ready": "选择一个空格，查看它的候选数。", "tap": "小数字是根据当前同行、同列和同宫的数字算出的。", "shareCopied": "已复制棋盘链接。", "shareFallback": "复制选中的链接即可分享棋盘。"}</script>
-<script type="module" src="/learn/assets/sudoku-candidate-checker.js?v=20261204-share"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "数独候选数检查和下一步提示", "url": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/candidate-checker/", "description": "粘贴你的 6×6 或 9×9 数独，查看每个空格的候选数。找到唯一候选数或唯一位置时，可以查看下一步和推理过程。", "inLanguage": "zh-Hans", "applicationCategory": "EducationalApplication", "operatingSystem": "Web browser", "isAccessibleForFree": true}</script>
+<script type="application/json" data-candidate-words>{"invalid": "请只用数字、点号和上面列出的分隔符。", "length": "6×6 输入 36 格，9×9 输入 81 格。", "range": "6×6 的已填数字只能是 1 到 6。", "none": "无", "candidates": "候选数", "row": "同行已有", "column": "同列已有", "box": "同宫已有", "conflictCell": "数字重复", "conflicts": "这些格子在同一行、列或宫里出现重复数字，请检查输入：", "complete": "棋盘已填满，行、列和宫都符合规则。", "blocked": "标有 ! 的格子没有合法候选数，请检查已填数字。", "ready": "选择一个空格，查看它的候选数。", "tap": "小数字是根据当前同行、同列和同宫的数字算出的。", "shareCopied": "已复制棋盘链接。", "shareFallback": "复制选中的链接即可分享棋盘。", "hint": {"single": "{cell} 只能填 {number}，因为其他数字已经出现在同行、同列或同宫。", "hidden": "{unit}里的 {number} 只能填在 {cell}。", "units": {"row": "{index} 行", "column": "第 {index} 列", "box": "第 {index} 宫"}, "none": "目前找不到唯一候选数或唯一位置。选中一个空格，可以查看它的候选数。"}}</script>
+<script type="module" src="/learn/assets/sudoku-candidate-checker.js?v=20261204-next-move"></script>
 </head>
 <body>
 <a class="skip" href="#content">跳到检查工具</a>
 <header class="header"><div class="shell nav"><a class="brand" href="/apps/zh-Hans/">Smart Puzzles</a>
 <nav class="navlinks"><a href="/learn/sudoku/zh-Hans/">数独教室</a></nav></div></header>
 <main id="content" class="shell candidate-page">
-<h1>数独候选数检查器</h1>
-<p class="candidate-intro">粘贴 6×6 或 9×9 数独，查看每个空格可以填哪些数字。选择一格，看看同一行、列和宫里已经有哪些数。</p>
+<h1>数独候选数检查和下一步提示</h1>
+<p class="candidate-intro">粘贴你的 6×6 或 9×9 数独，查看每个空格的候选数。找到唯一候选数或唯一位置时，可以查看下一步和推理过程。</p>
 <div class="candidate-workspace">
 <form class="candidate-panel" data-candidate-form novalidate>
 <fieldset disabled>
@@ -49,7 +49,7 @@
 </form>
 <section class="candidate-panel candidate-result" hidden aria-labelledby="candidate-result-title" data-candidate-result>
 <h2 id="candidate-result-title">候选数棋盘</h2>
-<table class="candidate-grid" data-candidate-grid aria-labelledby="candidate-result-title"></table>
+<div class="candidate-actions"><button class="button light" type="button" data-candidate-hint disabled>给我一个下一步提示</button></div><p class="candidate-detail" data-candidate-hint-status role="status" hidden></p><p>提示基于你输入的数字，每次只给一步，无法判断整盘是否只有一个解。</p><table class="candidate-grid" data-candidate-grid aria-labelledby="candidate-result-title"></table>
 <p class="candidate-detail" data-candidate-detail role="status"></p>
 <div class="candidate-actions"><button class="button light" type="button" data-candidate-share disabled aria-describedby="candidate-share-info">复制棋盘链接</button></div>
 <p id="candidate-share-info" class="small">拿到链接的人都能打开这个棋盘。</p>

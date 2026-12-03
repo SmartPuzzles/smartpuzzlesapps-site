@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>스도쿠 후보 숫자 확인기 | 내 퍼즐에서 메모 확인</title>
-<meta name="description" content="6×6 또는 9×9 스도쿠를 붙여 넣으면 빈칸마다 들어갈 수 있는 숫자가 표시됩니다. 칸을 선택해 같은 행, 열, 구역에 이미 있는 숫자를 확인하세요.">
+<title>스도쿠 다음 수 힌트와 후보 숫자 확인 | 6×6·9×9</title>
+<meta name="description" content="6×6 또는 9×9 스도쿠를 붙여넣고 빈칸의 후보 숫자를 확인하세요. 후보가 하나뿐이거나 숫자를 넣을 자리가 하나면 다음 수와 이유를 보여 드려요.">
 <link rel="canonical" href="https://smartpuzzlesapps.online/learn/sudoku/ko/candidate-checker/">
 <link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/sudoku/candidate-checker/">
 <link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/candidate-checker/">
@@ -18,21 +18,21 @@
 <link rel="icon" href="/sudoku/assets/icon.webp">
 <script src="/apps/assets/theme.js"></script>
 <meta property="og:type" content="website">
-<meta property="og:title" content="스도쿠 후보 숫자 확인기 | 내 퍼즐에서 메모 확인">
-<meta property="og:description" content="6×6 또는 9×9 스도쿠를 붙여 넣으면 빈칸마다 들어갈 수 있는 숫자가 표시됩니다. 칸을 선택해 같은 행, 열, 구역에 이미 있는 숫자를 확인하세요.">
+<meta property="og:title" content="스도쿠 다음 수 힌트와 후보 숫자 확인 | 6×6·9×9">
+<meta property="og:description" content="6×6 또는 9×9 스도쿠를 붙여넣고 빈칸의 후보 숫자를 확인하세요. 후보가 하나뿐이거나 숫자를 넣을 자리가 하나면 다음 수와 이유를 보여 드려요.">
 <meta property="og:url" content="https://smartpuzzlesapps.online/learn/sudoku/ko/candidate-checker/">
 <meta property="og:image" content="https://smartpuzzlesapps.online/sudoku/assets/share.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "스도쿠 후보 숫자 확인기", "url": "https://smartpuzzlesapps.online/learn/sudoku/ko/candidate-checker/", "description": "6×6 또는 9×9 스도쿠를 붙여 넣으면 빈칸마다 들어갈 수 있는 숫자가 표시됩니다. 칸을 선택해 같은 행, 열, 구역에 이미 있는 숫자를 확인하세요.", "inLanguage": "ko", "applicationCategory": "EducationalApplication", "operatingSystem": "Web browser", "isAccessibleForFree": true}</script>
-<script type="application/json" data-candidate-words>{"invalid": "숫자, 점 또는 안내에 나온 구분 기호만 사용하세요.", "length": "6×6은 36칸, 9×9는 81칸을 입력하세요.", "range": "6×6에서 채운 칸은 1부터 6까지만 사용할 수 있습니다.", "none": "없음", "candidates": "후보", "row": "같은 행에 있는 숫자", "column": "같은 열에 있는 숫자", "box": "같은 구역에 있는 숫자", "conflictCell": "중복된 숫자", "conflicts": "같은 행, 열 또는 구역에 중복된 숫자가 있습니다. 다음 칸을 확인하세요:", "complete": "모든 칸이 채워져 있고 행, 열, 구역의 규칙을 충족합니다.", "blocked": "! 표시가 있는 칸에는 후보가 없습니다. 입력한 숫자를 확인하세요.", "ready": "빈칸을 선택하면 후보 숫자를 확인할 수 있습니다.", "tap": "작은 숫자는 현재 행, 열, 구역을 기준으로 계산한 후보입니다.", "shareCopied": "퍼즐 링크를 복사했어요.", "shareFallback": "선택된 링크를 복사해 이 퍼즐을 공유할 수 있어요."}</script>
-<script type="module" src="/learn/assets/sudoku-candidate-checker.js?v=20261204-share"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "스도쿠 후보 숫자 확인과 다음 수 힌트", "url": "https://smartpuzzlesapps.online/learn/sudoku/ko/candidate-checker/", "description": "6×6 또는 9×9 스도쿠를 붙여넣고 빈칸의 후보 숫자를 확인하세요. 후보가 하나뿐이거나 숫자를 넣을 자리가 하나면 다음 수와 이유를 보여 드려요.", "inLanguage": "ko", "applicationCategory": "EducationalApplication", "operatingSystem": "Web browser", "isAccessibleForFree": true}</script>
+<script type="application/json" data-candidate-words>{"invalid": "숫자, 점 또는 안내에 나온 구분 기호만 사용하세요.", "length": "6×6은 36칸, 9×9는 81칸을 입력하세요.", "range": "6×6에서 채운 칸은 1부터 6까지만 사용할 수 있습니다.", "none": "없음", "candidates": "후보", "row": "같은 행에 있는 숫자", "column": "같은 열에 있는 숫자", "box": "같은 구역에 있는 숫자", "conflictCell": "중복된 숫자", "conflicts": "같은 행, 열 또는 구역에 중복된 숫자가 있습니다. 다음 칸을 확인하세요:", "complete": "모든 칸이 채워져 있고 행, 열, 구역의 규칙을 충족합니다.", "blocked": "! 표시가 있는 칸에는 후보가 없습니다. 입력한 숫자를 확인하세요.", "ready": "빈칸을 선택하면 후보 숫자를 확인할 수 있습니다.", "tap": "작은 숫자는 현재 행, 열, 구역을 기준으로 계산한 후보입니다.", "shareCopied": "퍼즐 링크를 복사했어요.", "shareFallback": "선택된 링크를 복사해 이 퍼즐을 공유할 수 있어요.", "hint": {"single": "{cell}에는 {number}만 들어갈 수 있어요. 다른 숫자는 같은 행, 열 또는 구역에 이미 있어요.", "hidden": "{unit}에서 {number}를 넣을 수 있는 칸은 {cell}뿐이에요.", "units": {"row": "{index}행", "column": "{index}열", "box": "{index}번 구역"}, "none": "후보가 하나인 칸이나 숫자가 들어갈 자리가 하나뿐인 곳을 찾지 못했어요. 빈칸을 선택하면 후보 숫자를 확인할 수 있어요."}}</script>
+<script type="module" src="/learn/assets/sudoku-candidate-checker.js?v=20261204-next-move"></script>
 </head>
 <body>
 <a class="skip" href="#content">확인기로 이동</a>
 <header class="header"><div class="shell nav"><a class="brand" href="/apps/ko/">Smart Puzzles</a>
 <nav class="navlinks"><a href="/learn/sudoku/ko/">스도쿠 풀이</a></nav></div></header>
 <main id="content" class="shell candidate-page">
-<h1>스도쿠 후보 숫자 확인기</h1>
-<p class="candidate-intro">6×6 또는 9×9 스도쿠를 붙여 넣으면 빈칸마다 들어갈 수 있는 숫자가 표시됩니다. 칸을 선택해 같은 행, 열, 구역에 이미 있는 숫자를 확인하세요.</p>
+<h1>스도쿠 후보 숫자 확인과 다음 수 힌트</h1>
+<p class="candidate-intro">6×6 또는 9×9 스도쿠를 붙여넣고 빈칸의 후보 숫자를 확인하세요. 후보가 하나뿐이거나 숫자를 넣을 자리가 하나면 다음 수와 이유를 보여 드려요.</p>
 <div class="candidate-workspace">
 <form class="candidate-panel" data-candidate-form novalidate>
 <fieldset disabled>
@@ -49,7 +49,7 @@
 </form>
 <section class="candidate-panel candidate-result" hidden aria-labelledby="candidate-result-title" data-candidate-result>
 <h2 id="candidate-result-title">후보 숫자 표</h2>
-<table class="candidate-grid" data-candidate-grid aria-labelledby="candidate-result-title"></table>
+<div class="candidate-actions"><button class="button light" type="button" data-candidate-hint disabled>다음 수 힌트 보기</button></div><p class="candidate-detail" data-candidate-hint-status role="status" hidden></p><p>입력한 숫자를 기준으로 한 번에 한 수만 알려 드려요. 전체 퍼즐의 해가 하나뿐인지 확인하는 기능은 아니에요.</p><table class="candidate-grid" data-candidate-grid aria-labelledby="candidate-result-title"></table>
 <p class="candidate-detail" data-candidate-detail role="status"></p>
 <div class="candidate-actions"><button class="button light" type="button" data-candidate-share disabled aria-describedby="candidate-share-info">퍼즐 링크 복사</button></div>
 <p id="candidate-share-info" class="small">링크가 있는 사람은 이 퍼즐을 열 수 있어요.</p>

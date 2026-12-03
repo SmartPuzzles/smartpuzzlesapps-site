@@ -1,4 +1,4 @@
-import { getSudokuCandidates, validateSudoku } from '/play/modules/numbers.js';
+import { findSudokuHint, getSudokuCandidates, validateSudoku } from '/play/modules/numbers.js';
 
 const form = document.querySelector('[data-candidate-form]');
 const input = form.querySelector('textarea');
@@ -6,6 +6,9 @@ const status = document.querySelector('[data-candidate-status]');
 const output = document.querySelector('[data-candidate-result]');
 const table = document.querySelector('[data-candidate-grid]');
 const detail = document.querySelector('[data-candidate-detail]');
+const hintButton = document.querySelector('[data-candidate-hint]');
+const hintStatus = document.querySelector('[data-candidate-hint-status]');
+let hintBoard = null;
 const shareButton = document.querySelector('[data-candidate-share]');
 const shareField = document.querySelector('[data-candidate-share-url]');
 const shareStatus = document.querySelector('[data-candidate-share-status]');
@@ -120,12 +123,20 @@ function render(board) {
  if (result.valid && !result.complete) detail.textContent = words.tap;
  shareGrid = result.valid ? board.flat().join('') : '';
  shareButton.disabled = !shareGrid;
+ hintBoard = result.valid && !result.complete && !blocked ? board : null;
+ if (hintButton) hintButton.disabled = !hintBoard;
  output.hidden = false;
 }
 
 function reset() {
  table.replaceChildren();
  detail.textContent = '';
+ hintBoard = null;
+ if (hintButton) hintButton.disabled = true;
+ if (hintStatus) {
+  hintStatus.hidden = true;
+  hintStatus.textContent = '';
+ }
  status.textContent = '';
  output.hidden = true;
  selected = null;
@@ -151,6 +162,26 @@ function analyze() {
  input.removeAttribute('aria-invalid');
  render(board);
 }
+
+hintButton?.addEventListener('click', () => {
+ if (!hintBoard || !hintStatus || !words.hint) return;
+ const hint = findSudokuHint(hintBoard);
+ hintStatus.hidden = false;
+ if (!hint) {
+  hintStatus.textContent = words.hint.none;
+  return;
+ }
+ const cell = coordinate(hint.row, hint.col);
+ const target = table.querySelector(`[data-candidate-cell="${cell}"]`);
+ target?.click();
+ let explanation = words.hint.single;
+ if (hint.rule === 'hidden') {
+  const index = hint.unit === 'row' ? String.fromCharCode(65 + hint.index) : hint.index + 1;
+  const unit = words.hint.units[hint.unit].replace('{index}', index);
+  explanation = words.hint.hidden.replace('{unit}', unit);
+ }
+ hintStatus.textContent = explanation.replace('{cell}', cell).replace('{number}', hint.value);
+});
 
 shareButton.addEventListener('click', async () => {
  if (!shareGrid) return;
