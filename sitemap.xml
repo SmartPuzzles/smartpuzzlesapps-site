@@ -170,7 +170,7 @@
   </url>
   <url>
     <loc>https://smartpuzzlesapps.online/learn/sudoku/pencil-marks/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://smartpuzzlesapps.online/learn/sudoku/naked-single/</loc>
@@ -182,7 +182,7 @@
   </url>
   <url>
     <loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/pencil-marks/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/naked-single/</loc>
@@ -364,4 +364,7 @@
   <url><loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/hidden-triple/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://smartpuzzlesapps.online/learn/sudoku/ja/hidden-triple/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://smartpuzzlesapps.online/learn/sudoku/ko/hidden-triple/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/pencil-marks/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/ja/pencil-marks/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/ko/pencil-marks/</loc><lastmod>2026-12-03</lastmod></url>
 </urlset>
