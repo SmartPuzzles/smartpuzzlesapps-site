@@ -1,0 +1,30 @@
+.candidate-page{max-width:68rem;margin-inline:auto;padding-block:28px 48px}
+.candidate-page h1{margin-block:0 12px}
+.candidate-intro{max-width:65ch;margin-block:0 24px}
+.candidate-workspace{display:grid;grid-template-columns:minmax(16rem,24rem) minmax(0,1fr);align-items:start;gap:24px}
+.candidate-panel{padding:16px;border:1px solid currentColor;border-radius:12px;margin:0;min-width:0}
+.candidate-panel label{display:block;font-weight:700}
+.candidate-panel textarea{box-sizing:border-box;width:100%;min-height:12ch;margin-block:8px;background:transparent;color:inherit;font:1rem ui-monospace,monospace;border:1px solid currentColor;border-radius:8px;padding:8px;resize:vertical}
+.candidate-panel textarea[aria-invalid=true]{outline:2px solid #ba2a3c}
+.candidate-actions{display:flex;gap:8px;flex-wrap:wrap;margin-block:12px}
+.candidate-actions .button{cursor:pointer}
+.candidate-status,.candidate-detail{min-height:1lh;margin-block:8px;overflow-wrap:anywhere}
+.candidate-result[hidden]{display:none}
+.candidate-grid{width:100%;table-layout:fixed;border-collapse:collapse;text-align:center;line-height:1}
+.candidate-grid :is(th,td){box-sizing:border-box;padding:0;border:1px solid currentColor;vertical-align:middle}
+.candidate-grid th,.candidate-grid td:first-child{font-size:.72rem;font-weight:500}
+.candidate-grid thead{height:1.35rem}
+.candidate-grid :is(th,td):first-child{width:1.35rem}
+.candidate-grid tbody td{height:clamp(28px,6vw,43px);font-weight:700}
+.candidate-grid .candidate-box-bottom{border-bottom-width:2px}
+.candidate-grid .candidate-box-right{border-right-width:2px}
+.candidate-grid .candidate-conflict{background:#851c33;color:#fff}
+.candidate-notes{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);place-items:center;width:100%;height:clamp(28px,6vw,43px);box-sizing:border-box;padding:0;border:0;background:transparent;color:inherit;cursor:pointer;font-size:clamp(.46rem,1.6vw,.72rem);line-height:1}
+.candidate-notes[aria-pressed=true]{background:#45559c;color:#fff}
+.candidate-notes:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.candidate-notes.candidate-zero{display:block;background:#851c33;color:#fff;font-size:.8rem}
+.candidate-next{max-width:67ch;margin-block:28px 0}
+@media(max-width:730px){.candidate-workspace{grid-template-columns:minmax(0,1fr);gap:14px}.candidate-panel{padding:10px}}
+@media(max-width:360px){.candidate-result{padding:5px}}
+
+.candidate-panel fieldset{border:0;padding:0;margin:0;min-width:0}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>數獨候選數檢查｜貼入題目睇鉛筆筆記</title>
+<meta name="description" content="貼入 6×6 或 9×9 題目，即刻睇到每個空格可以填邊啲數。撳一格，就見到佢所在嘅行、列同宮已經有邊啲數。">
+<link rel="canonical" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/candidate-checker/">
+<link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/sudoku/candidate-checker/">
+<link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/candidate-checker/">
+<link rel="alternate" hreflang="zh-Hans" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/candidate-checker/">
+<link rel="alternate" hreflang="ja" href="https://smartpuzzlesapps.online/learn/sudoku/ja/candidate-checker/">
+<link rel="alternate" hreflang="ko" href="https://smartpuzzlesapps.online/learn/sudoku/ko/candidate-checker/">
+<link rel="alternate" hreflang="x-default" href="https://smartpuzzlesapps.online/learn/sudoku/candidate-checker/">
+<link rel="stylesheet" href="/apps/assets/site.css">
+<link rel="stylesheet" href="/apps/assets/theme.css">
+<link rel="stylesheet" href="/learn/assets/sudoku-candidate-checker.css">
+<link rel="icon" href="/sudoku/assets/icon.webp">
+<script src="/apps/assets/theme.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="數獨候選數檢查｜貼入題目睇鉛筆筆記">
+<meta property="og:description" content="貼入 6×6 或 9×9 題目，即刻睇到每個空格可以填邊啲數。撳一格，就見到佢所在嘅行、列同宮已經有邊啲數。">
+<meta property="og:url" content="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/candidate-checker/">
+<meta property="og:image" content="https://smartpuzzlesapps.online/sudoku/assets/share.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "數獨候選數檢查", "url": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/candidate-checker/", "description": "貼入 6×6 或 9×9 題目，即刻睇到每個空格可以填邊啲數。撳一格，就見到佢所在嘅行、列同宮已經有邊啲數。", "inLanguage": "zh-Hant", "applicationCategory": "EducationalApplication", "operatingSystem": "Web browser", "isAccessibleForFree": true}</script>
+<script type="application/json" data-candidate-words>{"invalid": "請只用數字、點號同上面列出嘅分隔符。", "length": "6×6 請輸入 36 格，9×9 請輸入 81 格。", "range": "6×6 嘅已填數字只可以係 1 至 6。", "none": "冇", "candidates": "候選數", "row": "同行已有", "column": "同列已有", "box": "同宮已有", "conflictCell": "重複數字", "conflicts": "呢幾格喺同行、同列或者同宮有重複。請檢查輸入：", "complete": "棋盤已填滿，行、列同宮都符合規則。", "blocked": "有 ! 嘅格冇合法候選數。請檢查已輸入嘅數字。", "ready": "揀一個空格，睇佢嘅候選數。", "tap": "細字係按目前同行、同列同宮嘅數字計出嚟。"}</script>
+<script type="module" src="/learn/assets/sudoku-candidate-checker.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">跳到檢查工具</a>
+<header class="header"><div class="shell nav"><a class="brand" href="/apps/zh-Hant/">Smart Puzzles</a>
+<nav class="navlinks"><a href="/learn/sudoku/zh-Hant/">數獨教學</a></nav></div></header>
+<main id="content" class="shell candidate-page">
+<h1>數獨候選數檢查</h1>
+<p class="candidate-intro">貼入 6×6 或 9×9 題目，即刻睇到每個空格可以填邊啲數。撳一格，就見到佢所在嘅行、列同宮已經有邊啲數。</p>
+<div class="candidate-workspace">
+<form class="candidate-panel" data-candidate-form novalidate>
+<fieldset disabled>
+<label for="candidate-board">貼入數獨棋盤</label>
+<textarea id="candidate-board" rows="9" cols="18" maxlength="512" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="candidate-help candidate-status"></textarea>
+<p id="candidate-help">空格用 0 或者點號。6×6 要有 36 格，9×9 要有 81 格。可以用空格、逗號、直線或者換行分隔。</p>
+<div class="candidate-actions"><button class="button" type="submit">顯示候選數</button>
+<button class="button light" type="button" data-candidate-sample>試用例題</button></div>
+<p id="candidate-status" class="candidate-status" data-candidate-status role="status"></p>
+<p class="small">題目只喺你嘅瀏覽器處理，呢個工具唔會傳送或者儲存棋盤。</p>
+</fieldset>
+<noscript><p>開啟 JavaScript 就可以檢查題目。</p></noscript>
+</form>
+<section class="candidate-panel candidate-result" hidden aria-labelledby="candidate-result-title" data-candidate-result>
+<h2 id="candidate-result-title">候選數棋盤</h2>
+<table class="candidate-grid" data-candidate-grid aria-labelledby="candidate-result-title"></table>
+<p class="candidate-detail" data-candidate-detail role="status"></p>
+</section>
+</div>
+<section class="candidate-next">
+<h2>喺棋盤試填下一格</h2><p>例題嘅 A7 仲未填。先睇 A 行缺邊個數，再核對同列同宮。打開同一盤，試下搵下一格。</p>
+<p><a data-play-example href="/play/sudoku/zh-Hant/?puzzle=sudoku-9x9-AMATEUR-1">玩同一盤例題</a> · <a href="/learn/sudoku/zh-Hant/pencil-marks/">學鉛筆筆記</a></p>
+</section>
+</main>
+<footer class="shell footer"><nav aria-label="語言"><a href="/learn/sudoku/candidate-checker/" hreflang="en" lang="en">English</a> <a href="/learn/sudoku/zh-Hant/candidate-checker/" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">繁體中文</a> <a href="/learn/sudoku/zh-Hans/candidate-checker/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> <a href="/learn/sudoku/ja/candidate-checker/" hreflang="ja" lang="ja">日本語</a> <a href="/learn/sudoku/ko/candidate-checker/" hreflang="ko" lang="ko">한국어</a></nav></footer>
+</body>
+</html>
