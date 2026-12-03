@@ -3,6 +3,7 @@ const game = document.body.dataset.game;
 const locale = document.body.dataset.locale || 'en';
 
 const sudokuLanguage = game === 'sudoku' ? document.querySelector('[data-sudoku-language]') : null;
+const sudokuFooterLinks = sudokuLanguage ? document.querySelectorAll('[data-sudoku-footer-languages] a') : [];
 const entryQuery = new URLSearchParams(location.search);
 const qa = entryQuery.getAll('qa').includes('1');
 
@@ -13,6 +14,9 @@ function updateSudokuLanguageLinks(query) {
  const suffix = params.size ? `?${params}` : '';
  for (const option of sudokuLanguage.options) {
   option.value = option.value.split('?')[0] + suffix;
+ }
+ for (const link of sudokuFooterLinks) {
+  link.setAttribute('href', link.getAttribute('href').split('?')[0] + suffix);
  }
 }
 
