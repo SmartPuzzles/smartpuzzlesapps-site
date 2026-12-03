@@ -23,8 +23,8 @@
 <meta property="og:url" content="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/candidate-checker/">
 <meta property="og:image" content="https://smartpuzzlesapps.online/sudoku/assets/share.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "数独候选数检查器", "url": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/candidate-checker/", "description": "粘贴 6×6 或 9×9 数独，查看每个空格可以填哪些数字。选择一格，看看同一行、列和宫里已经有哪些数。", "inLanguage": "zh-Hans", "applicationCategory": "EducationalApplication", "operatingSystem": "Web browser", "isAccessibleForFree": true}</script>
-<script type="application/json" data-candidate-words>{"invalid": "请只用数字、点号和上面列出的分隔符。", "length": "6×6 输入 36 格，9×9 输入 81 格。", "range": "6×6 的已填数字只能是 1 到 6。", "none": "无", "candidates": "候选数", "row": "同行已有", "column": "同列已有", "box": "同宫已有", "conflictCell": "数字重复", "conflicts": "这些格子在同一行、列或宫里出现重复数字，请检查输入：", "complete": "棋盘已填满，行、列和宫都符合规则。", "blocked": "标有 ! 的格子没有合法候选数，请检查已填数字。", "ready": "选择一个空格，查看它的候选数。", "tap": "小数字是根据当前同行、同列和同宫的数字算出的。"}</script>
-<script type="module" src="/learn/assets/sudoku-candidate-checker.js?v=20261204-worksheet6"></script>
+<script type="application/json" data-candidate-words>{"invalid": "请只用数字、点号和上面列出的分隔符。", "length": "6×6 输入 36 格，9×9 输入 81 格。", "range": "6×6 的已填数字只能是 1 到 6。", "none": "无", "candidates": "候选数", "row": "同行已有", "column": "同列已有", "box": "同宫已有", "conflictCell": "数字重复", "conflicts": "这些格子在同一行、列或宫里出现重复数字，请检查输入：", "complete": "棋盘已填满，行、列和宫都符合规则。", "blocked": "标有 ! 的格子没有合法候选数，请检查已填数字。", "ready": "选择一个空格，查看它的候选数。", "tap": "小数字是根据当前同行、同列和同宫的数字算出的。", "shareCopied": "已复制棋盘链接。", "shareFallback": "复制选中的链接即可分享棋盘。"}</script>
+<script type="module" src="/learn/assets/sudoku-candidate-checker.js?v=20261204-share"></script>
 </head>
 <body>
 <a class="skip" href="#content">跳到检查工具</a>
@@ -51,6 +51,10 @@
 <h2 id="candidate-result-title">候选数棋盘</h2>
 <table class="candidate-grid" data-candidate-grid aria-labelledby="candidate-result-title"></table>
 <p class="candidate-detail" data-candidate-detail role="status"></p>
+<div class="candidate-actions"><button class="button light" type="button" data-candidate-share disabled aria-describedby="candidate-share-info">复制棋盘链接</button></div>
+<p id="candidate-share-info" class="small">拿到链接的人都能打开这个棋盘。</p>
+<input type="text" readonly hidden size="18" data-candidate-share-url aria-label="复制棋盘链接">
+<p class="candidate-status" data-candidate-share-status role="status" hidden></p>
 </section>
 </div>
 <section class="candidate-next">

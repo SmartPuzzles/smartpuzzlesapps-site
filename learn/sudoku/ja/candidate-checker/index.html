@@ -23,8 +23,8 @@
 <meta property="og:url" content="https://smartpuzzlesapps.online/learn/sudoku/ja/candidate-checker/">
 <meta property="og:image" content="https://smartpuzzlesapps.online/sudoku/assets/share.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ナンプレの候補数字チェッカー", "url": "https://smartpuzzlesapps.online/learn/sudoku/ja/candidate-checker/", "description": "6×6か9×9の問題を貼り付けると、空欄に入る候補数字が分かります。マスを選ぶと、同じ行・列・ブロックにある数字を確認できます。", "inLanguage": "ja", "applicationCategory": "EducationalApplication", "operatingSystem": "Web browser", "isAccessibleForFree": true}</script>
-<script type="application/json" data-candidate-words>{"invalid": "数字、ピリオドと、上に示した区切り文字だけを使ってください。", "length": "6×6は36マス、9×9は81マスを入力してください。", "range": "6×6のマスに入れられる数字は1から6です。", "none": "なし", "candidates": "候補", "row": "同じ行にある数字", "column": "同じ列にある数字", "box": "同じブロックにある数字", "conflictCell": "数字が重複", "conflicts": "同じ行・列・ブロックで数字が重複しています。入力を確認してください：", "complete": "すべてのマスが埋まり、行・列・ブロックのルールを満たしています。", "blocked": "！のマスに入る候補がありません。入力した数字を確認してください。", "ready": "空欄を選ぶと、候補数字を確認できます。", "tap": "小さな数字は、今の行・列・ブロックから求めた候補です。"}</script>
-<script type="module" src="/learn/assets/sudoku-candidate-checker.js?v=20261204-worksheet6"></script>
+<script type="application/json" data-candidate-words>{"invalid": "数字、ピリオドと、上に示した区切り文字だけを使ってください。", "length": "6×6は36マス、9×9は81マスを入力してください。", "range": "6×6のマスに入れられる数字は1から6です。", "none": "なし", "candidates": "候補", "row": "同じ行にある数字", "column": "同じ列にある数字", "box": "同じブロックにある数字", "conflictCell": "数字が重複", "conflicts": "同じ行・列・ブロックで数字が重複しています。入力を確認してください：", "complete": "すべてのマスが埋まり、行・列・ブロックのルールを満たしています。", "blocked": "！のマスに入る候補がありません。入力した数字を確認してください。", "ready": "空欄を選ぶと、候補数字を確認できます。", "tap": "小さな数字は、今の行・列・ブロックから求めた候補です。", "shareCopied": "盤面のリンクをコピーしました。", "shareFallback": "選択したリンクをコピーすると、この盤面を共有できます。"}</script>
+<script type="module" src="/learn/assets/sudoku-candidate-checker.js?v=20261204-share"></script>
 </head>
 <body>
 <a class="skip" href="#content">チェック欄へ移動</a>
@@ -51,6 +51,10 @@
 <h2 id="candidate-result-title">候補数字の盤面</h2>
 <table class="candidate-grid" data-candidate-grid aria-labelledby="candidate-result-title"></table>
 <p class="candidate-detail" data-candidate-detail role="status"></p>
+<div class="candidate-actions"><button class="button light" type="button" data-candidate-share disabled aria-describedby="candidate-share-info">盤面のリンクをコピー</button></div>
+<p id="candidate-share-info" class="small">リンクを知っている人は、この盤面を開けます。</p>
+<input type="text" readonly hidden size="18" data-candidate-share-url aria-label="盤面のリンクをコピー">
+<p class="candidate-status" data-candidate-share-status role="status" hidden></p>
 </section>
 </div>
 <section class="candidate-next">

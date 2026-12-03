@@ -23,8 +23,8 @@
 <meta property="og:url" content="https://smartpuzzlesapps.online/learn/sudoku/candidate-checker/">
 <meta property="og:image" content="https://smartpuzzlesapps.online/sudoku/assets/share.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Sudoku candidate checker", "url": "https://smartpuzzlesapps.online/learn/sudoku/candidate-checker/", "description": "Paste a 6×6 or 9×9 puzzle to see which digits fit each empty square. Select a square to see the numbers already in its row, column and box.", "inLanguage": "en", "applicationCategory": "EducationalApplication", "operatingSystem": "Web browser", "isAccessibleForFree": true}</script>
-<script type="application/json" data-candidate-words>{"invalid": "Use only digits, dots and the listed separators.", "length": "Enter 36 cells for 6×6 or 81 for 9×9.", "range": "For 6×6, use only 1 through 6 for filled squares.", "none": "none", "candidates": "Candidates", "row": "Already in the row", "column": "Already in the column", "box": "Already in the box", "conflictCell": "repeated digit", "conflicts": "These squares repeat a digit in a row, column or box. Check your entries:", "complete": "The grid is full and follows all row, column and box rules.", "blocked": "A square marked ! has no legal candidate. Check the numbers you entered.", "ready": "Select an empty square to inspect its candidates.", "tap": "The small digits are allowed by the current row, column and box."}</script>
-<script type="module" src="/learn/assets/sudoku-candidate-checker.js?v=20261204-worksheet6"></script>
+<script type="application/json" data-candidate-words>{"invalid": "Use only digits, dots and the listed separators.", "length": "Enter 36 cells for 6×6 or 81 for 9×9.", "range": "For 6×6, use only 1 through 6 for filled squares.", "none": "none", "candidates": "Candidates", "row": "Already in the row", "column": "Already in the column", "box": "Already in the box", "conflictCell": "repeated digit", "conflicts": "These squares repeat a digit in a row, column or box. Check your entries:", "complete": "The grid is full and follows all row, column and box rules.", "blocked": "A square marked ! has no legal candidate. Check the numbers you entered.", "ready": "Select an empty square to inspect its candidates.", "tap": "The small digits are allowed by the current row, column and box.", "shareCopied": "Puzzle link copied.", "shareFallback": "Copy the selected link to share this grid."}</script>
+<script type="module" src="/learn/assets/sudoku-candidate-checker.js?v=20261204-share"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to the checker</a>
@@ -51,6 +51,10 @@
 <h2 id="candidate-result-title">Candidate grid</h2>
 <table class="candidate-grid" data-candidate-grid aria-labelledby="candidate-result-title"></table>
 <p class="candidate-detail" data-candidate-detail role="status"></p>
+<div class="candidate-actions"><button class="button light" type="button" data-candidate-share disabled aria-describedby="candidate-share-info">Copy puzzle link</button></div>
+<p id="candidate-share-info" class="small">Anyone with the link can open this grid.</p>
+<input type="text" readonly hidden size="18" data-candidate-share-url aria-label="Copy puzzle link">
+<p class="candidate-status" data-candidate-share-status role="status" hidden></p>
 </section>
 </div>
 <section class="candidate-next">

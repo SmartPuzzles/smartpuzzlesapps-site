@@ -6,12 +6,16 @@ const status = document.querySelector('[data-candidate-status]');
 const output = document.querySelector('[data-candidate-result]');
 const table = document.querySelector('[data-candidate-grid]');
 const detail = document.querySelector('[data-candidate-detail]');
+const shareButton = document.querySelector('[data-candidate-share]');
+const shareField = document.querySelector('[data-candidate-share-url]');
+const shareStatus = document.querySelector('[data-candidate-share-status]');
 const words = JSON.parse(document.querySelector('[data-candidate-words]').textContent);
 const sampleNine = '163254089\n050009460\n009700352\n731008905\n006120870\n528973146\n010090200\n970830514\n080412607';
 
 const sampleSix = "134062\n625031\n403010\n051643\n006320\n342100";
 
 let selected = null;
+let shareGrid = '';
 
 function coordinate(row, col) {
  return String.fromCharCode(65 + row) + (col + 1);
@@ -114,6 +118,8 @@ function render(board) {
  else if (blocked) status.textContent = words.blocked;
  else status.textContent = words.ready;
  if (result.valid && !result.complete) detail.textContent = words.tap;
+ shareGrid = result.valid ? board.flat().join('') : '';
+ shareButton.disabled = !shareGrid;
  output.hidden = false;
 }
 
@@ -123,6 +129,12 @@ function reset() {
  status.textContent = '';
  output.hidden = true;
  selected = null;
+ shareGrid = '';
+ shareButton.disabled = true;
+ shareField.value = '';
+ shareField.hidden = true;
+ shareStatus.textContent = '';
+ shareStatus.hidden = true;
 }
 
 function analyze() {
@@ -139,6 +151,29 @@ function analyze() {
  input.removeAttribute('aria-invalid');
  render(board);
 }
+
+shareButton.addEventListener('click', async () => {
+ if (!shareGrid) return;
+ const grid = shareGrid;
+ const url = new URL(location.pathname, location.origin);
+ url.hash = 'grid=' + grid;
+ shareField.value = url.href;
+ let copied = false;
+ try {
+  await navigator.clipboard.writeText(url.href);
+  copied = true;
+ } catch {
+  // Manual copying remains available when clipboard access is denied.
+ }
+ if (grid !== shareGrid || shareField.value !== url.href) return;
+ shareField.hidden = copied;
+ shareStatus.hidden = false;
+ shareStatus.textContent = copied ? words.shareCopied : words.shareFallback;
+ if (!copied) {
+  shareField.focus();
+  shareField.select();
+ }
+});
 
 form.addEventListener('submit', event => {
  event.preventDefault();
@@ -161,4 +196,9 @@ for (const button of form.querySelectorAll('[data-candidate-sample]')) {
 
 form.querySelector('fieldset').disabled = false;
 const requestedSamples = new URLSearchParams(location.search).getAll('sample');
-if (requestedSamples.length === 1 && requestedSamples[0] === '6x6') showSample(sampleSix);
+const sharedCells = /^#grid=([0-6]{36}|[0-9]{81})$/.exec(location.hash)?.[1];
+if (sharedCells) {
+ const size = sharedCells.length === 36 ? 6 : 9;
+ const rows = Array.from({length: size}, (_, row) => sharedCells.slice(row * size, (row + 1) * size));
+ showSample(rows.join('\n'));
+} else if (requestedSamples.length === 1 && requestedSamples[0] === '6x6') showSample(sampleSix);
