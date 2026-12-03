@@ -21,7 +21,7 @@ if (sudokuLanguage) {
  updateSudokuLanguageLinks(entryPuzzle);
 }
 const loaders = {
- sudoku: () => import('./modules/sudoku-game.js?v=20261204-dialog-focus').then(m => m.mountSudoku),
+ sudoku: () => import('./modules/sudoku-game.js?v=20261204-compact-daily-bank').then(m => m.mountSudoku),
  binairo: () => import('./modules/numbers.js').then(m => m.mountBinairo),
  crownfall: () => import('./modules/regions.js').then(m => m.mountCrownfall),
  shikaku: () => import('./modules/regions.js').then(m => m.mountShikaku),

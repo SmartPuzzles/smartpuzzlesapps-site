@@ -151,14 +151,55 @@ function isDailyPuzzle(puzzle,day,size) {
  return puzzle?.key===keyForDay(day,size)&&puzzle.size===size;
 }
 
-async function fetchDailyPuzzles(size,signal) {
- const response=await fetch(new URL(`../data/numbers/daily-sudoku-${size}x${size}-v1.json`,import.meta.url),{signal});
- if(!response.ok)throw new Error('Daily puzzle unavailable');
- const {puzzles}=await response.json();
+function expandDailyPuzzles(bank, size) {
+ if (bank?.version !== 2 || bank.size !== size || !bank.puzzles
+     || Array.isArray(bank.puzzles) || typeof bank.puzzles !== 'object') {
+  throw new Error('Invalid daily puzzle bank');
+ }
+ const rows = Object.entries(bank.puzzles);
+ if (!rows.length) throw new Error('Empty daily puzzle bank');
+ return Object.fromEntries(rows.map(([day, item]) => {
+  const [digits, clues, difficulty] = Array.isArray(item) ? item : [];
+  if (!dateKey.test(day)
+      || typeof digits !== 'string' || digits.length !== size * size
+      || [...digits].some(digit => digit < '1' || digit > String(size))
+      || typeof clues !== 'string' || clues.length !== Math.ceil(size * size / 4) || !/^[0-9a-f]+$/.test(clues)
+      || !['easy', 'medium'].includes(difficulty)) {
+   throw new Error('Invalid daily puzzle');
+  }
+  const solution = [];
+  const puzzle = [];
+  const mask = [...clues].map(value => Number.parseInt(value, 16));
+  for (let row = 0; row < size; row++) {
+   const values = [...digits.slice(row * size, (row + 1) * size)].map(Number);
+   solution.push(values);
+   puzzle.push(values.map((value, column) => {
+    const index = row * size + column;
+    return mask[index >> 2] & (8 >> (index % 4)) ? value : 0;
+   }));
+  }
+  return [day, {key: keyForDay(day, size), size, difficulty, puzzle, solution}];
+ }));
+}
+
+async function fetchDailyPuzzles(size, signal, requiredDay) {
+ const url = version => new URL(`../data/numbers/daily-sudoku-${size}x${size}-v${version}.json`, import.meta.url);
+ try {
+  const compact = await fetch(url(2), {signal});
+  if (!compact.ok) throw new Error('Compact daily puzzle unavailable');
+  const puzzles = expandDailyPuzzles(await compact.json(), size);
+  if (!requiredDay || Object.hasOwn(puzzles, requiredDay)) return puzzles;
+ } catch (error) {
+  if (signal.aborted) throw error;
+ }
+ const response = await fetch(url(1), {signal});
+ if (!response.ok) throw new Error('Daily puzzle unavailable');
+ const {puzzles} = await response.json();
  return puzzles;
 }
+
 async function loadDaily({day,size},today,signal) {
- const puzzles=await fetchDailyPuzzles(size,signal);
+ const puzzles=await fetchDailyPuzzles(size,signal,day);
  const puzzle=puzzles?.[day];
  if(!isDailyPuzzle(puzzle,day,size))return null;
  const weekStart=new Date(`${today}T00:00:00Z`);
@@ -290,7 +331,7 @@ export function mountSudoku(root,options={}){
   const matches=await Promise.all([...datesBySize].map(async ([size,dates])=>{
    if(!dates.length)return null;
    try{
-    const puzzles=await fetchDailyPuzzles(size,abort.signal);
+    const puzzles=await fetchDailyPuzzles(size,abort.signal,dates.reduce((latest,day)=>day>latest?day:latest));
     const day=dates.sort().reverse().find(date=>{
      const entry=puzzles?.[date];
      return isDailyPuzzle(entry,date,size)&&savedDailyProgress(entry)==='in-progress';
