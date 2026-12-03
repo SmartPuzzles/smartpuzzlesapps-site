@@ -151,10 +151,14 @@ function isDailyPuzzle(puzzle,day,size) {
  return puzzle?.key===keyForDay(day,size)&&puzzle.size===size;
 }
 
-async function loadDaily({day,size},today,signal) {
+async function fetchDailyPuzzles(size,signal) {
  const response=await fetch(new URL(`../data/numbers/daily-sudoku-${size}x${size}-v1.json`,import.meta.url),{signal});
  if(!response.ok)throw new Error('Daily puzzle unavailable');
  const {puzzles}=await response.json();
+ return puzzles;
+}
+async function loadDaily({day,size},today,signal) {
+ const puzzles=await fetchDailyPuzzles(size,signal);
  const puzzle=puzzles?.[day];
  if(!isDailyPuzzle(puzzle,day,size))return null;
  const weekStart=new Date(`${today}T00:00:00Z`);
@@ -187,12 +191,14 @@ export function mountSudoku(root,options={}){
  const locale=SUDOKU_UI_TEXT[options.locale]?options.locale:'en',t=SUDOKU_UI_TEXT[locale];
  const text=(key,values={})=>Object.entries(values).reduce((v,[k,x])=>v.replaceAll(`{${k}}`,x),t[key]||key);
  const storageKey='smartpuzzles:web:sudoku:v2';
- const sharedStorage=key=>storageKey+':shared:'+key;
+ const sharedPrefix=storageKey+':shared:';
+ const sharedStorage=key=>sharedPrefix+key;
  const [copyLink,copiedLink,selectLink]=shareLabels[locale]||shareLabels.en;
  const [,dailyTitle,dailyZone,dailyUnavailable]=dailyLabels[locale]||dailyLabels.en;
  const canNativeShare=typeof navigator.share==='function';
  const [nativeShareLabel,challengeText,dailyChallengeText]=nativeShareLabels[locale]||nativeShareLabels.en;
  let isSharedPuzzle=false,shareFallback=false,recentDaily=[],archivedDaily=[];
+ let homeDaily=[];
  let practiceBank=null;
  const [archiveTitle,archiveDate,archiveOpen,archiveUnavailable]=archiveLabels[locale]||archiveLabels.en;
  const rewards=options.rewards||createWebRewards({provider:createGoogleWebRewardProvider()});
@@ -247,18 +253,58 @@ export function mountSudoku(root,options={}){
   const title=`Smart Sudoku · ${esc(dailyTitle)}`;
   return `<section class="sudoku-print-sheet" data-size="${puzzle.size}"><h2>${title}</h2><p><time datetime="${esc(day)}">${esc(day)}</time> · ${puzzle.size}×${puzzle.size}</p><table aria-label="${title}"><tbody>${rows}</tbody></table><p class="sudoku-print-url">${esc(puzzleLink(puzzle.key))}</p></section>`;
  }
+ function dailyProgress(entry,progress) {
+  const filled=progress.board.every(row=>row.every(Boolean));
+  if(filled&&validateSudoku(progress.board,entry.puzzle).complete)return 'solved';
+  const started=progress.board.some((row,r)=>row.some((digit,c)=>digit&&!entry.puzzle[r][c]))
+   ||progress.center.some(notes=>notes.length)||progress.corner.some(notes=>notes.length)
+   ||progress.colors.some(color=>color!==null);
+  return started?'in-progress':'';
+ }
+ function savedDailyProgress(entry) {
+  const saved=read(sharedStorage(entry.key));
+  return saved?.key===entry.key?dailyProgress(entry,createSudokuState(entry,saved)):'';
+ }
  function recentProgress(){
-  return recentDaily.map(({date,puzzle:entry})=>{
-   const saved=entry.key===puzzle.key?state:read(sharedStorage(entry.key));
-   if(saved?.key!==entry.key)return {date,entry,status:''};
-   const progress=entry.key===puzzle.key?state:createSudokuState(entry,saved);
-   const filled=progress.board.every(row=>row.every(Boolean));
-   const solved=filled&&validateSudoku(progress.board,entry.puzzle).complete;
-   const started=progress.board.some((row,r)=>row.some((digit,c)=>digit&&!entry.puzzle[r][c]))
-    ||progress.center.some(notes=>notes.length)||progress.corner.some(notes=>notes.length)
-    ||progress.colors.some(color=>color!==null);
-   return {date,entry,status:solved?'solved':started?'in-progress':''};
-  });
+  return recentDaily.map(({date,puzzle:entry})=>({
+   date,entry,status:entry.key===puzzle.key?dailyProgress(entry,state):savedDailyProgress(entry)
+  }));
+ }
+ function homeResumeLinks(){
+  if(!homeDaily.length)return '';
+  const [label]=progressLabels[locale]||progressLabels.en;
+  return '<p class="small">'+homeDaily.map(({day,size,key})=>
+   `<a data-home-resume-link href="${esc(puzzleLink(key))}">${esc(label.replace('{date}',day))} · ${size}×${size}</a>`
+  ).join(' · ')+'</p>';
+ }
+ async function loadHomeResume(today){
+  const datesBySize=new Map([[6,[]],[9,[]]]);
+  try{
+   for(let i=0;i<localStorage.length;i++){
+    const name=localStorage.key(i);
+    if(!name?.startsWith(sharedPrefix))continue;
+    const saved=dailyFromKey(name.slice(sharedPrefix.length));
+    if(saved&&saved.day<=today)datesBySize.get(saved.size).push(saved.day);
+   }
+  }catch{return}
+  const matches=await Promise.all([...datesBySize].map(async ([size,dates])=>{
+   if(!dates.length)return null;
+   try{
+    const puzzles=await fetchDailyPuzzles(size,abort.signal);
+    const day=dates.sort().reverse().find(date=>{
+     const entry=puzzles?.[date];
+     return isDailyPuzzle(entry,date,size)&&savedDailyProgress(entry)==='in-progress';
+    });
+    return day?{day,size,key:puzzles[day].key}:null;
+   }catch{return null}
+  }));
+  if(dead||isSharedPuzzle)return;
+  homeDaily=matches.filter(Boolean).sort((a,b)=>b.day.localeCompare(a.day)||b.size-a.size);
+  const box=root.querySelector('[data-home-daily-resume]');
+  if(box){
+   box.innerHTML=homeResumeLinks();
+   box.hidden=!homeDaily.length;
+  }
  }
  function continueDailyLink(day,progress){
   const recent=progress.find(item=>item.date!==day&&item.status==='in-progress');
@@ -314,7 +360,7 @@ export function mountSudoku(root,options={}){
   const finishActions=boardIsComplete()
    ?`<div class="sudoku-finish-actions" data-finish-actions><strong>${esc(t.solved)}</strong>${button('share-finished',canNativeShare?nativeShareLabel:copyLink,disabled()?'disabled':'')}</div>`
    :'';
-  root.innerHTML=`${day?`<p class="small" data-daily-puzzle="${esc(day)}">${esc(dailyTitle)} · <time datetime="${esc(day)}">${esc(day)}</time> · ${n}×${n} (${esc(dailyZone)})</p>`:''}${continueDailyLink(day,dailyProgress)}<div class="sudoku-top"><label>${esc(t.board)}<select data-option="size" ${practiceDisabled?'disabled':''}>${[6,9].map(size=>`<option value="${size}" ${n===size?'selected':''}>${size}×${size}</option>`).join('')}</select></label><label>${esc(t.difficulty)}<select data-option="difficulty" ${practiceDisabled?'disabled':''}>${['easy','medium'].map(d=>`<option value="${d}" ${puzzle.difficulty===d?'selected':''}>${esc(t[d])}</option>`).join('')}</select></label><span class="game-timer" aria-label="${esc(t.timer)}" data-timer>${timer()}</span>${button('pause',paused?t.resume:t.pause,lesson?'disabled':'')}${button('fullscreen',document.fullscreenElement||expanded?t.exitFullscreen:t.fullscreen)}</div><p class="selected-label">${esc(t.selected)}: ${coordinate(sr,sc)}</p><div class="sudoku-board-wrap ${state.settings.coordinates?'with-coordinates':''}">${state.settings.coordinates?`<div class="col-labels" aria-hidden="true">${Array.from({length:n},(_,i)=>`<span>${i+1}</span>`).join('')}</div><div class="row-labels" aria-hidden="true">${Array.from({length:n},(_,i)=>`<span>${String.fromCharCode(65+i)}</span>`).join('')}</div>`:''}<div class="sudoku-board ${paused?'paused-board':''}" style="--n:${n};grid-template-columns:minmax(0,1fr)" role="grid" aria-label="Sudoku" aria-rowcount="${n}" aria-colcount="${n}">${cells}</div>${paused?`<div class="pause-cover">${button('pause',t.resume)}</div>`:''}</div>${finishActions}<div class="sudoku-modes" role="group" aria-label="${esc(t.settings)}">${['regular','corner','center','color'].map(mode=>button('mode-'+mode,t[mode],`aria-pressed="${state.mode===mode}" ${disabled()?'disabled':''}`)).join('')}</div><div class="sudoku-pad" aria-label="${esc(state.mode==='color'?t.palette:t.regular)}">${numberPad}</div><div class="sudoku-actions">${button('erase',t.erase,disabled()?'disabled':'')}${button('auto',t.auto,disabled()?'disabled':'')}${button('hint',t.hint,disabled()?'disabled':'')}${button('coach',t.coach,disabled()?'disabled':'')}${button('check',t.check,disabled()?'disabled':'')}</div><div class="sudoku-toolbar">${button('new',t.newGame,practiceDisabled?'disabled':'')}${button('restart',t.reset,disabled()?'disabled':'')}${button('undo',t.undo,!history.length||disabled()?'disabled':'')}${button('redo',t.redo,!future.length||disabled()?'disabled':'')}${button('settings',t.settings,`aria-expanded="${settingsOpen}"`)}${canNativeShare?button('native-share-puzzle',nativeShareLabel,disabled()?'disabled':''):''}${button('share-puzzle',copyLink,disabled()?'disabled':'')}${day&&typeof globalThis.print==='function'?button('print-daily',printLabels[locale]||printLabels.en,disabled()?'disabled':''):''}</div>${shareFallback?`<p><label>${esc(selectLink)} <input data-share-link type="url" readonly value="${esc(puzzleLink(puzzle.key))}"></label></p>`:''}<section class="sudoku-settings" ${settingsOpen?'':'hidden'}>${optionsHTML}</section><p class="sudoku-intro">${esc(t.intro)}</p><p class="usage-line">${esc(text('hintFree',{n:3-usage.freeHints}))} · ${esc(rewards.adsAvailable===false?t.coachUnavailableStatus:text('coachLeft',{n:3-usage.coach}))}</p><p class="sudoku-message" role="status" aria-live="polite">${esc(message)}</p><p class="save-note">${esc(t.saved)}</p>${recentPuzzleLinks(day,dailyProgress)}${renderArchive(day)}${lessonHTML()}${adHTML()}${printSheet(day)}`;
+  root.innerHTML=`${day?`<p class="small" data-daily-puzzle="${esc(day)}">${esc(dailyTitle)} · <time datetime="${esc(day)}">${esc(day)}</time> · ${n}×${n} (${esc(dailyZone)})</p>`:''}${continueDailyLink(day,dailyProgress)}${isSharedPuzzle?'':`<div data-home-daily-resume ${homeDaily.length?'':'hidden'}>${homeResumeLinks()}</div>`}<div class="sudoku-top"><label>${esc(t.board)}<select data-option="size" ${practiceDisabled?'disabled':''}>${[6,9].map(size=>`<option value="${size}" ${n===size?'selected':''}>${size}×${size}</option>`).join('')}</select></label><label>${esc(t.difficulty)}<select data-option="difficulty" ${practiceDisabled?'disabled':''}>${['easy','medium'].map(d=>`<option value="${d}" ${puzzle.difficulty===d?'selected':''}>${esc(t[d])}</option>`).join('')}</select></label><span class="game-timer" aria-label="${esc(t.timer)}" data-timer>${timer()}</span>${button('pause',paused?t.resume:t.pause,lesson?'disabled':'')}${button('fullscreen',document.fullscreenElement||expanded?t.exitFullscreen:t.fullscreen)}</div><p class="selected-label">${esc(t.selected)}: ${coordinate(sr,sc)}</p><div class="sudoku-board-wrap ${state.settings.coordinates?'with-coordinates':''}">${state.settings.coordinates?`<div class="col-labels" aria-hidden="true">${Array.from({length:n},(_,i)=>`<span>${i+1}</span>`).join('')}</div><div class="row-labels" aria-hidden="true">${Array.from({length:n},(_,i)=>`<span>${String.fromCharCode(65+i)}</span>`).join('')}</div>`:''}<div class="sudoku-board ${paused?'paused-board':''}" style="--n:${n};grid-template-columns:minmax(0,1fr)" role="grid" aria-label="Sudoku" aria-rowcount="${n}" aria-colcount="${n}">${cells}</div>${paused?`<div class="pause-cover">${button('pause',t.resume)}</div>`:''}</div>${finishActions}<div class="sudoku-modes" role="group" aria-label="${esc(t.settings)}">${['regular','corner','center','color'].map(mode=>button('mode-'+mode,t[mode],`aria-pressed="${state.mode===mode}" ${disabled()?'disabled':''}`)).join('')}</div><div class="sudoku-pad" aria-label="${esc(state.mode==='color'?t.palette:t.regular)}">${numberPad}</div><div class="sudoku-actions">${button('erase',t.erase,disabled()?'disabled':'')}${button('auto',t.auto,disabled()?'disabled':'')}${button('hint',t.hint,disabled()?'disabled':'')}${button('coach',t.coach,disabled()?'disabled':'')}${button('check',t.check,disabled()?'disabled':'')}</div><div class="sudoku-toolbar">${button('new',t.newGame,practiceDisabled?'disabled':'')}${button('restart',t.reset,disabled()?'disabled':'')}${button('undo',t.undo,!history.length||disabled()?'disabled':'')}${button('redo',t.redo,!future.length||disabled()?'disabled':'')}${button('settings',t.settings,`aria-expanded="${settingsOpen}"`)}${canNativeShare?button('native-share-puzzle',nativeShareLabel,disabled()?'disabled':''):''}${button('share-puzzle',copyLink,disabled()?'disabled':'')}${day&&typeof globalThis.print==='function'?button('print-daily',printLabels[locale]||printLabels.en,disabled()?'disabled':''):''}</div>${shareFallback?`<p><label>${esc(selectLink)} <input data-share-link type="url" readonly value="${esc(puzzleLink(puzzle.key))}"></label></p>`:''}<section class="sudoku-settings" ${settingsOpen?'':'hidden'}>${optionsHTML}</section><p class="sudoku-intro">${esc(t.intro)}</p><p class="usage-line">${esc(text('hintFree',{n:3-usage.freeHints}))} · ${esc(rewards.adsAvailable===false?t.coachUnavailableStatus:text('coachLeft',{n:3-usage.coach}))}</p><p class="sudoku-message" role="status" aria-live="polite">${esc(message)}</p><p class="save-note">${esc(t.saved)}</p>${recentPuzzleLinks(day,dailyProgress)}${renderArchive(day)}${lessonHTML()}${adHTML()}${printSheet(day)}`;
   if(ad)root.querySelector('.reward-dialog [data-sudoku-help-guide], .reward-dialog button')?.focus({preventScroll:true});
   else if(focus)root.querySelector(`[data-cell="${state.selected}"]`)?.focus({preventScroll:true});
   else if(focusWasInside)(focusSelector&&root.querySelector(focusSelector)||root.querySelector(lesson?'[data-action="close-coach"]':`[data-cell="${state.selected}"]`))?.focus({preventScroll:true});
@@ -497,6 +543,7 @@ export function mountSudoku(root,options={}){
   const existing=saved&&bank.find(p=>p.key===saved.key);
   choose(existing?.size||9,existing?.difficulty||'easy',false,existing?saved:null);
   if(dailyRequest){message=dailyUnavailable;render()}
+  else void loadHomeResume(today);
  }).catch(()=>{
   abort.abort();
   if(!dead){
