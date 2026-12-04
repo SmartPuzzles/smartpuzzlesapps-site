@@ -86,11 +86,14 @@
   .sudoku-tools:not(:fullscreen):not(.sudoku-expanded) { max-width: 1020px; }
   .sudoku-tools:not(:fullscreen):not(.sudoku-expanded) .sudoku-workspace {
     display: grid;
-    grid-template-columns: minmax(0, 520px) minmax(300px, 1fr);
+    grid-template-columns: minmax(0, 480px) minmax(300px, 1fr);
     gap: 24px;
     align-items: start;
   }
   .sudoku-tools:not(:fullscreen):not(.sudoku-expanded) .sudoku-stage-side .sudoku-modes { margin-top: 4px; }
-  .sudoku-tools:not(:fullscreen):not(.sudoku-expanded) .sudoku-board-wrap { margin-top: 8px; margin-bottom: 10px; }
-  .sudoku-tools:not(:fullscreen):not(.sudoku-expanded) .sudoku-top { margin-top: 0; }
+  .sudoku-tools:not(:fullscreen):not(.sudoku-expanded) .sudoku-board-wrap { margin-top: 6px; margin-bottom: 8px; }
+  .sudoku-tools:not(:fullscreen):not(.sudoku-expanded) .sudoku-top { margin: 0 0 6px; gap: 6px; }
+  .sudoku-tools:not(:fullscreen):not(.sudoku-expanded) .sudoku-top button,
+  .sudoku-tools:not(:fullscreen):not(.sudoku-expanded) .sudoku-top select { min-height: 40px; padding: 6px 10px; font-size: 13px; }
+  .sudoku-tools:not(:fullscreen):not(.sudoku-expanded) .sudoku-intro { margin: 0 0 6px; }
 }

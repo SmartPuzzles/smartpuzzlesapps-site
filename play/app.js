@@ -73,4 +73,28 @@ async function start() {
  }
 }
 start();
-window.addEventListener('pagehide', event => { if (!event.persisted) instance?.destroy?.(); });
+const webSudokuMeasurementId = 'G-X8L7LTEQWG';
+let statsControl;
+let pageClosed = false;
+
+async function startSudokuStatistics() {
+ const template = document.querySelector('[data-sudoku-analytics-template]');
+ if (!root || !template) return;
+ try {
+  const {mountSudokuAnalyticsControls} = await import('./modules/sudoku-analytics.js?v=20261204-ga4');
+  if (pageClosed) return;
+  const controls = template.content.firstElementChild.cloneNode(true);
+  statsControl = mountSudokuAnalyticsControls({measurementId:webSudokuMeasurementId,gameRoot:root,controls});
+  if (statsControl) template.replaceWith(controls);
+ } catch {
+  // Visitor statistics are optional; the game remains playable.
+ }
+}
+if (game === 'sudoku' && webSudokuMeasurementId) void startSudokuStatistics();
+window.addEventListener('pagehide', event => {
+ if (!event.persisted) {
+  pageClosed = true;
+  statsControl?.dispose();
+  instance?.destroy?.();
+ }
+});
