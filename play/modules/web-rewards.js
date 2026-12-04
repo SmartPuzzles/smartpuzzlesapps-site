@@ -21,7 +21,7 @@ export function createWebRewards({storage,day=dateKey,online=freshWebConnection,
   const ticket=()=>({status:'granted',fallback,commit(){if(settled)return false;settled=true;release();if(controller.signal.aborted||day()!==initial.day)return false;const current=usage();if(kind==='coach'){if(current.coach>=3)return false;current.coach++;}else if(initial.freeHints<3)current.freeHints=Math.min(3,current.freeHints+1);save(current);return true;},cancel(){if(!settled){settled=true;controller.abort();release();}}});
   let timer;
   try{
-   if(kind==='hint'&&initial.freeHints<3)return ticket();
+   if((kind==='hint'&&initial.freeHints<3)||(kind==='coach'&&initial.coach<3))return ticket();
    timer=setTimeout(()=>controller.abort('timeout'),timeoutMs);
    const aborted=new Promise(resolve=>controller.signal.addEventListener('abort',()=>resolve({status:controller.signal.reason==='timeout'?'retry':'cancelled'}),{once:true}));
    const operation=(async()=>{

@@ -66,3 +66,31 @@
   border-radius:10px;
   background:var(--sp-surface);
 }
+.sudoku-app-nudge {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px 14px;
+  margin:14px 0 8px;
+  padding:12px 14px;
+  border:1px solid #395576;
+  border-radius:12px;
+  background:var(--sp-surface);
+  font-size:13px;
+  color:var(--sp-muted);
+}
+.sudoku-app-nudge strong { color:var(--sp-text); display:block; font-size:14px; }
+.sudoku-app-nudge .button { white-space:nowrap; min-height:40px; padding:8px 14px; font-size:13px; text-decoration:none; }
+@media (min-width: 960px) {
+  .sudoku-tools:not(:fullscreen):not(.sudoku-expanded) { max-width: 1020px; }
+  .sudoku-tools:not(:fullscreen):not(.sudoku-expanded) .sudoku-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 520px) minmax(300px, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+  .sudoku-tools:not(:fullscreen):not(.sudoku-expanded) .sudoku-stage-side .sudoku-modes { margin-top: 4px; }
+  .sudoku-tools:not(:fullscreen):not(.sudoku-expanded) .sudoku-board-wrap { margin-top: 8px; margin-bottom: 10px; }
+  .sudoku-tools:not(:fullscreen):not(.sudoku-expanded) .sudoku-top { margin-top: 0; }
+}

@@ -23,6 +23,11 @@
 .candidate-notes[aria-pressed=true]{background:#45559c;color:#fff}
 .candidate-notes:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
 .candidate-notes.candidate-zero{display:block;background:#851c33;color:#fff;font-size:.8rem}
+.candidate-grid .candidate-coach-pattern{outline:2px solid #5bb2ff;outline-offset:-2px}
+.candidate-grid .candidate-coach-target{background:#b76b20;color:#fff;outline:2px solid #ffcf9f;outline-offset:-2px}
+.candidate-coach-card{padding:12px 14px;border:1px solid #db954c;border-radius:10px;margin-block:10px}
+.candidate-coach-card strong{display:block;margin-bottom:6px}
+.candidate-coach-card p{margin:4px 0;font-size:.94rem;line-height:1.55}
 .candidate-next{max-width:67ch;margin-block:28px 0}
 @media(max-width:730px){.candidate-workspace{grid-template-columns:minmax(0,1fr);gap:14px}.candidate-panel{padding:10px}}
 @media(max-width:360px){.candidate-result{padding:5px}}

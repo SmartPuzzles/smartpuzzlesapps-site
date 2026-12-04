@@ -1,4 +1,5 @@
-import { findSudokuHint, getSudokuCandidates, validateSudoku } from '/play/modules/numbers.js';
+import { getSudokuCandidates, validateSudoku } from '/play/modules/numbers.js';
+import { getSudokuCoach } from '/play/modules/sudoku-coach.js?v=20261105-reason';
 
 const form = document.querySelector('[data-candidate-form]');
 const input = form.querySelector('textarea');
@@ -9,13 +10,16 @@ const detail = document.querySelector('[data-candidate-detail]');
 const hintButton = document.querySelector('[data-candidate-hint]');
 const hintStatus = document.querySelector('[data-candidate-hint-status]');
 let hintBoard = null;
+let hintNotes = null;
 const shareButton = document.querySelector('[data-candidate-share]');
 const shareField = document.querySelector('[data-candidate-share-url]');
 const shareStatus = document.querySelector('[data-candidate-share-status]');
 const words = JSON.parse(document.querySelector('[data-candidate-words]').textContent);
+const locale = ['en', 'zh-Hant', 'zh-Hans', 'ja', 'ko'].includes(document.documentElement.lang)
+ ? document.documentElement.lang
+ : 'en';
 const sampleNine = '163254089\n050009460\n009700352\n731008905\n006120870\n528973146\n010090200\n970830514\n080412607';
-
-const sampleSix = "134062\n625031\n403010\n051643\n006320\n342100";
+const sampleSix = '134062\n625031\n403010\n051643\n006320\n342100';
 
 let selected = null;
 let shareGrid = '';
@@ -39,6 +43,12 @@ function textCell(tag, text, scope) {
  cell.textContent = text;
  if (scope) cell.scope = scope;
  return cell;
+}
+
+function clearCoachHighlights() {
+ for (const el of table.querySelectorAll('.candidate-coach-pattern, .candidate-coach-target')) {
+  el.classList.remove('candidate-coach-pattern', 'candidate-coach-target');
+ }
 }
 
 function describe(board, row, col, candidates) {
@@ -88,6 +98,7 @@ function render(board) {
  const size = board.length;
  const result = validateSudoku(board);
  const problemCells = new Set(result.cells);
+ const notesGrid = Array.from({ length: size * size }, () => []);
  const head = table.createTHead();
  const headings = head.insertRow();
  headings.append(textCell('td', ''));
@@ -110,6 +121,7 @@ function render(board) {
     return;
    }
    const candidates = getSudokuCandidates(board, y, x);
+   notesGrid[y * size + x] = candidates;
    if (!candidates.length) blocked++;
    cell.append(noteButton(board, y, x, candidates));
   });
@@ -124,6 +136,7 @@ function render(board) {
  shareGrid = result.valid ? board.flat().join('') : '';
  shareButton.disabled = !shareGrid;
  hintBoard = result.valid && !result.complete && !blocked ? board : null;
+ hintNotes = hintBoard ? notesGrid : null;
  if (hintButton) hintButton.disabled = !hintBoard;
  output.hidden = false;
 }
@@ -132,10 +145,11 @@ function reset() {
  table.replaceChildren();
  detail.textContent = '';
  hintBoard = null;
+ hintNotes = null;
  if (hintButton) hintButton.disabled = true;
  if (hintStatus) {
   hintStatus.hidden = true;
-  hintStatus.textContent = '';
+  hintStatus.replaceChildren();
  }
  status.textContent = '';
  output.hidden = true;
@@ -164,23 +178,36 @@ function analyze() {
 }
 
 hintButton?.addEventListener('click', () => {
- if (!hintBoard || !hintStatus || !words.hint) return;
- const hint = findSudokuHint(hintBoard);
+ if (!hintBoard || !hintNotes || !hintStatus) return;
+ clearCoachHighlights();
+ const coach = getSudokuCoach(hintBoard, { notes: hintNotes, locale });
  hintStatus.hidden = false;
- if (!hint) {
-  hintStatus.textContent = words.hint.none;
+ hintStatus.replaceChildren();
+ if (coach?.status === 'hint') {
+  const card = document.createElement('div');
+  card.className = 'candidate-coach-card';
+  const heading = document.createElement('strong');
+  heading.textContent = coach.title;
+  card.append(heading);
+  for (const step of coach.steps || []) {
+   const p = document.createElement('p');
+   p.textContent = `${step.title}: ${step.text}`;
+   card.append(p);
+  }
+  hintStatus.append(card);
+  for (const c of coach.highlights?.pattern || []) {
+   table.querySelector(`[data-candidate-cell="${coordinate(c.row, c.col)}"]`)?.classList.add('candidate-coach-pattern');
+  }
+  for (const c of coach.highlights?.targets || []) {
+   table.querySelector(`[data-candidate-cell="${coordinate(c.row, c.col)}"]`)?.classList.add('candidate-coach-target');
+  }
+  const focusCell = coach.highlights?.targets?.[0] || coach.highlights?.pattern?.[0];
+  if (focusCell) {
+   table.querySelector(`[data-candidate-cell="${coordinate(focusCell.row, focusCell.col)}"]`)?.click();
+  }
   return;
  }
- const cell = coordinate(hint.row, hint.col);
- const target = table.querySelector(`[data-candidate-cell="${cell}"]`);
- target?.click();
- let explanation = words.hint.single;
- if (hint.rule === 'hidden') {
-  const index = hint.unit === 'row' ? String.fromCharCode(65 + hint.index) : hint.index + 1;
-  const unit = words.hint.units[hint.unit].replace('{index}', index);
-  explanation = words.hint.hidden.replace('{unit}', unit);
- }
- hintStatus.textContent = explanation.replace('{cell}', cell).replace('{number}', hint.value);
+ hintStatus.textContent = coach?.steps?.[1]?.text || words.hint?.none || '';
 });
 
 shareButton.addEventListener('click', async () => {
@@ -230,6 +257,6 @@ const requestedSamples = new URLSearchParams(location.search).getAll('sample');
 const sharedCells = /^#grid=([0-6]{36}|[0-9]{81})$/.exec(location.hash)?.[1];
 if (sharedCells) {
  const size = sharedCells.length === 36 ? 6 : 9;
- const rows = Array.from({length: size}, (_, row) => sharedCells.slice(row * size, (row + 1) * size));
+ const rows = Array.from({ length: size }, (_, row) => sharedCells.slice(row * size, (row + 1) * size));
  showSample(rows.join('\n'));
 } else if (requestedSamples.length === 1 && requestedSamples[0] === '6x6') showSample(sampleSix);

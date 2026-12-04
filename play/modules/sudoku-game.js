@@ -1,8 +1,8 @@
 import {validateSudoku} from './numbers.js';
 import {getSudokuCoach,applySudokuCoachAction} from './sudoku-coach.js?v=20261105-reason';
 import {createSudokuState,updateSudokuEntry,eraseSudokuEntry,setSudokuColor,autoPencilState,getSudokuHighlights,SUDOKU_COLOURS} from './sudoku-state.js';
-import {SUDOKU_UI_TEXT} from './sudoku-ui-text.js?v=20261202-coach-status';
-import {createWebRewards,createGoogleWebRewardProvider} from './web-rewards.js?v=20261202-reward-consent';
+import {SUDOKU_UI_TEXT} from './sudoku-ui-text.js?v=20261204-free-coach';
+import {createWebRewards,createGoogleWebRewardProvider} from './web-rewards.js?v=20261204-free-coach';
 const copy=x=>JSON.parse(JSON.stringify(x));
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const colourInk=['#fff','#000','#000','#000','#000','#fff','#fff','#000'];
@@ -10,6 +10,14 @@ const coordinate=(r,c)=>String.fromCharCode(65+r)+(c+1);
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 const save=(k,x)=>{try{localStorage.setItem(k,JSON.stringify(x))}catch{}};
 
+const appStoreUrl='https://apps.apple.com/app/id6758866615';
+const appNudgeLabels={
+ en:{title:'Smart Sudoku for iPhone & iPad',desc:'Unlimited AI Coach plans, daily streaks and offline play.',cta:'App Store ↗'},
+ 'zh-Hant':{title:'Smart Sudoku iPhone／iPad 版',desc:'支援無限 AI 教練方案、每日連勝同離線解題。',cta:'App Store 下載 ↗'},
+ 'zh-Hans':{title:'Smart Sudoku iPhone／iPad 版',desc:'支持无限 AI 教练方案、每日连胜与离线解题。',cta:'App Store 下载 ↗'},
+ ja:{title:'iPhone・iPad版 Smart Sudoku',desc:'AIコーチの無制限プランや毎日の記録・オフライン対応。',cta:'App Store ↗'},
+ ko:{title:'iPhone·iPad용 Smart Sudoku',desc:'무제한 AI 코치 플랜, 일일 연속 기록과 오프라인 플레이.',cta:'App Store ↗'},
+};
 const advancedDifficultyLabels={
  en:{hard:'Hard',expert:'Expert'},
  'zh-Hant':{hard:'困難',expert:'專家'},
@@ -291,10 +299,12 @@ export function mountSudoku(root,options={}){
  const guideLabels={"en":"Read the Sudoku solving guides","zh-Hant":"睇數獨解題教學","zh-Hans":"查看数独解题指南","ja":"ナンプレの解き方を見る","ko":"스도쿠 풀이 가이드 보기"};
  function adHTML(){
   if(!ad)return '';
+  const appInfo=appNudgeLabels[locale]||appNudgeLabels.en;
   const headline=ad.type==='confirm'?t[ad.kind==='coach'?'adCoach':'adHint']:ad.type==='info'?(ad.fallback?t.adFailedTitle:t.notice):t.adLoading;
   const body=ad.type==='confirm'?t.adPrompt:ad.type==='info'?ad.message:t.adLoading;
   const guide = ad.helpGuide ? `<p><a data-sudoku-help-guide href="/learn/sudoku/${locale==='en'?'':locale+'/'}">${esc(guideLabels[locale])}</a></p>` : '';
-  return `<div class="reward-overlay"><section class="reward-dialog" role="dialog" aria-modal="true" aria-labelledby="reward-title"><h2 id="reward-title">${esc(headline)}</h2><p>${esc(body)}</p>${guide}${ad.type==='confirm'?button('begin-reward',t.continue):ad.type==='prompt'?button('show-reward',text('adWatch',{n:ad.n,total:ad.total})):''}<div class="reward-actions">${button('cancel-reward',ad.type==='info'?t.confirm:t.cancel)}</div></section></div>`;
+  const appLink = ad.appPromo ? `<p><a class="button" href="${appStoreUrl}">${esc(appInfo.cta)}</a></p>` : '';
+  return `<div class="reward-overlay"><section class="reward-dialog" role="dialog" aria-modal="true" aria-labelledby="reward-title"><h2 id="reward-title">${esc(headline)}</h2><p>${esc(body)}</p>${guide}${appLink}${ad.type==='confirm'?button('begin-reward',t.continue):ad.type==='prompt'?button('show-reward',text('adWatch',{n:ad.n,total:ad.total})):''}<div class="reward-actions">${button('cancel-reward',ad.type==='info'?t.confirm:t.cancel)}</div></section></div>`;
  }
  function printSheet(day){
   if(!day)return '';
@@ -388,8 +398,7 @@ export function mountSudoku(root,options={}){
   const n=puzzle.size,br=n===6?2:3,sr=Math.floor(state.selected/n),sc=state.selected%n;
   const selectedValue=state.board[sr][sc];const usage=rewards.usage();
   const practiceDisabled=disabled()||!practiceBank?.length;
-  const advancedLevel=advancedDifficultyLabels[locale][puzzle.difficulty];
-  const difficultyLevels=advancedLevel?['easy','medium',puzzle.difficulty]:['easy','medium'];
+  const difficultyLevels=n===9?['easy','medium','hard','expert']:['easy','medium'];
   const currentCells=lesson?.steps?.[step]?.cells||[];
   const activeCells=new Set(currentCells.map(c=>c.row*n+c.col));
   const cells=state.board.map((row,r)=>{
@@ -408,10 +417,12 @@ export function mountSudoku(root,options={}){
   const numberPad=state.mode==='color'?SUDOKU_COLOURS.map((color,i)=>`<button type="button" class="colour-choice" data-colour="${i}" ${disabled()?'disabled':''} style="--choice:${color}" aria-label="${esc(t.color)} ${i+1}"><span>${i+1}</span></button>`).join(''):Array.from({length:n},(_,i)=>`<button type="button" data-digit="${i+1}" ${disabled()?'disabled':''}>${i+1}</button>`).join('');
   const day=dailyFromKey(puzzle.key)?.day;
   const dailyProgress=day?recentProgress():[];
+  const appInfo=appNudgeLabels[locale]||appNudgeLabels.en;
   const finishActions=boardIsComplete()
-   ?`<div class="sudoku-finish-actions" data-finish-actions><strong>${esc(t.solved)}</strong>${button('share-finished',canNativeShare?nativeShareLabel:copyLink,disabled()?'disabled':'')}</div>`
+   ?`<div class="sudoku-finish-actions" data-finish-actions><strong>${esc(t.solved)}</strong><div class="actions">${button('share-finished',canNativeShare?nativeShareLabel:copyLink,disabled()?'disabled':'')}<a class="button light" href="${appStoreUrl}">${esc(appInfo.cta)}</a></div></div>`
    :'';
-  root.innerHTML=`${day?`<p class="small" data-daily-puzzle="${esc(day)}">${esc(dailyTitle)} · <time datetime="${esc(day)}">${esc(day)}</time> · ${n}×${n} (${esc(dailyZone)})</p>`:''}${continueDailyLink(day,dailyProgress)}${isSharedPuzzle?'':`<div data-home-daily-resume ${homeDaily.length?'':'hidden'}>${homeResumeLinks()}</div>`}<div class="sudoku-top"><label>${esc(t.board)}<select data-option="size" ${practiceDisabled?'disabled':''}>${[6,9].map(size=>`<option value="${size}" ${n===size?'selected':''}>${size}×${size}</option>`).join('')}</select></label><label>${esc(t.difficulty)}<select data-option="difficulty" ${practiceDisabled?'disabled':''}>${difficultyLevels.map(d=>`<option value="${d}" ${puzzle.difficulty===d?'selected':''}>${esc(t[d]||advancedLevel)}</option>`).join('')}</select></label><span class="game-timer" aria-label="${esc(t.timer)}" data-timer>${timer()}</span>${button('pause',paused?t.resume:t.pause,lesson?'disabled':'')}${button('fullscreen',document.fullscreenElement||expanded?t.exitFullscreen:t.fullscreen)}</div><p class="selected-label">${esc(t.selected)}: ${coordinate(sr,sc)}</p><div class="sudoku-board-wrap ${state.settings.coordinates?'with-coordinates':''}">${state.settings.coordinates?`<div class="col-labels" aria-hidden="true">${Array.from({length:n},(_,i)=>`<span>${i+1}</span>`).join('')}</div><div class="row-labels" aria-hidden="true">${Array.from({length:n},(_,i)=>`<span>${String.fromCharCode(65+i)}</span>`).join('')}</div>`:''}<div class="sudoku-board ${paused?'paused-board':''}" style="--n:${n};grid-template-columns:minmax(0,1fr)" role="grid" aria-label="Sudoku" aria-rowcount="${n}" aria-colcount="${n}">${cells}</div>${paused?`<div class="pause-cover">${button('pause',t.resume)}</div>`:''}</div>${finishActions}<div class="sudoku-modes" role="group" aria-label="${esc(t.settings)}">${['regular','corner','center','color'].map(mode=>button('mode-'+mode,t[mode],`aria-pressed="${state.mode===mode}" ${disabled()?'disabled':''}`)).join('')}</div><div class="sudoku-pad" aria-label="${esc(state.mode==='color'?t.palette:t.regular)}">${numberPad}</div><div class="sudoku-actions">${button('erase',t.erase,disabled()?'disabled':'')}${button('auto',t.auto,disabled()?'disabled':'')}${button('hint',t.hint,disabled()?'disabled':'')}${button('coach',t.coach,disabled()?'disabled':'')}${button('check',t.check,disabled()?'disabled':'')}</div><div class="sudoku-toolbar">${button('new',t.newGame,practiceDisabled?'disabled':'')}${button('restart',t.reset,disabled()?'disabled':'')}${button('undo',t.undo,!history.length||disabled()?'disabled':'')}${button('redo',t.redo,!future.length||disabled()?'disabled':'')}${button('settings',t.settings,`aria-expanded="${settingsOpen}"`)}${canNativeShare?button('native-share-puzzle',nativeShareLabel,disabled()?'disabled':''):''}${button('share-puzzle',copyLink,disabled()?'disabled':'')}${day&&typeof globalThis.print==='function'?button('print-daily',printLabels[locale]||printLabels.en,disabled()?'disabled':''):''}</div>${shareFallback?`<p><label>${esc(selectLink)} <input data-share-link type="url" readonly value="${esc(puzzleLink(puzzle.key))}"></label></p>`:''}<section class="sudoku-settings" ${settingsOpen?'':'hidden'}>${optionsHTML}</section><p class="sudoku-intro">${esc(t.intro)}</p><p class="usage-line">${esc(text('hintFree',{n:3-usage.freeHints}))} · ${esc(rewards.adsAvailable===false?t.coachUnavailableStatus:text('coachLeft',{n:3-usage.coach}))}</p><p class="sudoku-message" role="status" aria-live="polite">${esc(message)}</p><p class="save-note">${esc(t.saved)}</p>${recentPuzzleLinks(day,dailyProgress)}${renderArchive(day)}${lessonHTML()}${adHTML()}${printSheet(day)}`;
+  const appNudge=`<div class="sudoku-app-nudge"><div><strong>${esc(appInfo.title)}</strong><span>${esc(appInfo.desc)}</span></div><a class="button" href="${appStoreUrl}">${esc(appInfo.cta)}</a></div>`;
+  root.innerHTML=`${day?`<p class="small" data-daily-puzzle="${esc(day)}">${esc(dailyTitle)} · <time datetime="${esc(day)}">${esc(day)}</time> · ${n}×${n} (${esc(dailyZone)})</p>`:''}${continueDailyLink(day,dailyProgress)}${isSharedPuzzle?'':`<div data-home-daily-resume ${homeDaily.length?'':'hidden'}>${homeResumeLinks()}</div>`}<div class="sudoku-workspace"><div class="sudoku-stage-main"><div class="sudoku-top"><label>${esc(t.board)}<select data-option="size" ${practiceDisabled?'disabled':''}>${[6,9].map(size=>`<option value="${size}" ${n===size?'selected':''}>${size}×${size}</option>`).join('')}</select></label><label>${esc(t.difficulty)}<select data-option="difficulty" ${practiceDisabled?'disabled':''}>${difficultyLevels.map(d=>`<option value="${d}" ${puzzle.difficulty===d?'selected':''}>${esc(t[d]||advancedDifficultyLabels[locale][d]||d)}</option>`).join('')}</select></label><span class="game-timer" aria-label="${esc(t.timer)}" data-timer>${timer()}</span>${button('pause',paused?t.resume:t.pause,lesson?'disabled':'')}${button('fullscreen',document.fullscreenElement||expanded?t.exitFullscreen:t.fullscreen)}</div><p class="selected-label">${esc(t.selected)}: ${coordinate(sr,sc)}</p><div class="sudoku-board-wrap ${state.settings.coordinates?'with-coordinates':''}">${state.settings.coordinates?`<div class="col-labels" aria-hidden="true">${Array.from({length:n},(_,i)=>`<span>${i+1}</span>`).join('')}</div><div class="row-labels" aria-hidden="true">${Array.from({length:n},(_,i)=>`<span>${String.fromCharCode(65+i)}</span>`).join('')}</div>`:''}<div class="sudoku-board ${paused?'paused-board':''}" style="--n:${n};grid-template-columns:minmax(0,1fr)" role="grid" aria-label="Sudoku" aria-rowcount="${n}" aria-colcount="${n}">${cells}</div>${paused?`<div class="pause-cover">${button('pause',t.resume)}</div>`:''}</div>${finishActions}</div><div class="sudoku-stage-side"><div class="sudoku-modes" role="group" aria-label="${esc(t.settings)}">${['regular','corner','center','color'].map(mode=>button('mode-'+mode,t[mode],`aria-pressed="${state.mode===mode}" ${disabled()?'disabled':''}`)).join('')}</div><div class="sudoku-pad" aria-label="${esc(state.mode==='color'?t.palette:t.regular)}">${numberPad}</div><div class="sudoku-actions">${button('erase',t.erase,disabled()?'disabled':'')}${button('auto',t.auto,disabled()?'disabled':'')}${button('hint',t.hint,disabled()?'disabled':'')}${button('coach',t.coach,disabled()?'disabled':'')}${button('check',t.check,disabled()?'disabled':'')}</div><div class="sudoku-toolbar">${button('new',t.newGame,practiceDisabled?'disabled':'')}${button('restart',t.reset,disabled()?'disabled':'')}${button('undo',t.undo,!history.length||disabled()?'disabled':'')}${button('redo',t.redo,!future.length||disabled()?'disabled':'')}${button('settings',t.settings,`aria-expanded="${settingsOpen}"`)}${canNativeShare?button('native-share-puzzle',nativeShareLabel,disabled()?'disabled':''):''}${button('share-puzzle',copyLink,disabled()?'disabled':'')}${day&&typeof globalThis.print==='function'?button('print-daily',printLabels[locale]||printLabels.en,disabled()?'disabled':''):''}</div>${shareFallback?`<p><label>${esc(selectLink)} <input data-share-link type="url" readonly value="${esc(puzzleLink(puzzle.key))}"></label></p>`:''}<section class="sudoku-settings" ${settingsOpen?'':'hidden'}>${optionsHTML}</section><p class="usage-line">${esc(text('hintFree',{n:3-usage.freeHints}))} · ${esc(text('coachLeft',{n:3-usage.coach}))}</p><p class="sudoku-message" role="status" aria-live="polite">${esc(message)}</p>${appNudge}<p class="sudoku-intro">${esc(t.intro)}</p><p class="save-note">${esc(t.saved)}</p></div></div>${recentPuzzleLinks(day,dailyProgress)}${renderArchive(day)}${lessonHTML()}${adHTML()}${printSheet(day)}`;
   if(ad)root.querySelector('.reward-dialog [data-sudoku-help-guide], .reward-dialog button')?.focus({preventScroll:true});
   else if(focus)root.querySelector(`[data-cell="${state.selected}"]`)?.focus({preventScroll:true});
   else if(focusWasInside)(focusSelector&&root.querySelector(focusSelector)||root.querySelector(lesson?'[data-action="close-coach"]':`[data-cell="${state.selected}"]`))?.focus({preventScroll:true});
@@ -447,9 +458,9 @@ export function mountSudoku(root,options={}){
   if(value.status==='needs-notes'){openLesson(value);return}
   if(value.status!=='hint'){if(value.status==='solved')showMessage('solved');else openLesson(value);return}
   rewardInvoker = kind;
-  if(kind==='coach'&&rewards.usage().coach>=3){ad={type:'info',message:t.coachLimit};render();return}
-  if(kind==='hint'&&rewards.usage().freeHints<3){void useReward(kind,value);return}
-  if(rewards.adsAvailable===false){ad={type:'info',message:t.adUnavailable,helpGuide:true};render();return}
+  if(kind==='coach'&&rewards.usage().coach>=3){ad={type:'info',message:t.coachLimit,appPromo:true};render();return}
+  if((kind==='hint'&&rewards.usage().freeHints<3)||(kind==='coach'&&rewards.usage().coach<3)){void useReward(kind,value);return}
+  if(rewards.adsAvailable===false){ad={type:'info',message:t.adUnavailable,helpGuide:true,appPromo:true};render();return}
   request={kind,value};ad={type:'confirm',kind};render();
  }
  async function sharePuzzle(action){
