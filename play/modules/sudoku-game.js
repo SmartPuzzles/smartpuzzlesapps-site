@@ -10,7 +10,7 @@ const coordinate=(r,c)=>String.fromCharCode(65+r)+(c+1);
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 const save=(k,x)=>{try{localStorage.setItem(k,JSON.stringify(x))}catch{}};
 
-const appStoreUrl='https://apps.apple.com/app/id6758866615';
+const appStoreUrl='https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_play&mt=8';
 const appNudgeLabels={
  en:{title:'Smart Sudoku for iPhone & iPad',desc:'Unlimited AI Coach plans, daily streaks and offline play.',cta:'App Store ↗'},
  'zh-Hant':{title:'Smart Sudoku iPhone／iPad 版',desc:'支援無限 AI 教練方案、每日連勝同離線解題。',cta:'App Store 下載 ↗'},
