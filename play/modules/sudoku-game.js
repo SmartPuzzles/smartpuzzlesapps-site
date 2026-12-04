@@ -592,7 +592,7 @@ export function mountSudoku(root,options={}){
   choose(shared.size,shared.difficulty,false,saved?.key===shared.key?saved:{key:shared.key});
  }
  let openedDaily=null;
- const starter=fetch(new URL('../data/numbers/starter.json?v=20261204-december-reels',import.meta.url),{signal:abort.signal})
+ const starter=fetch(new URL('../data/numbers/starter.json?v=20261204-d7-reel',import.meta.url),{signal:abort.signal})
   .then(response=>{
    if(!response.ok)throw Error('load');
    return response.json();
