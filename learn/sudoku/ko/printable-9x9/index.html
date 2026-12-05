@@ -31,11 +31,18 @@ article{background:var(--card);padding:clamp(.6rem,3.5vw,1.2rem);border:1px soli
 table{width:100%;max-width:25rem;table-layout:fixed;border-collapse:collapse;margin:.8rem 0;text-align:center;font-variant-numeric:tabular-nums}
 td{border:1px solid var(--line);font-size:clamp(.95rem,4vw,1.17rem);height:clamp(1.58rem,6vw,2.45rem);font-weight:650}
 th{font-size:.75rem;font-weight:500;color:var(--quiet)}
-td:nth-child(4),td:nth-child(7){border-inline-end:2px solid var(--ink)}
-tbody tr:nth-child(3n):not(:last-child) td{border-block-end:2px solid var(--ink)}
+table:not([data-size="6"]) td:nth-child(4),table:not([data-size="6"]) td:nth-child(7){border-inline-end:2px solid var(--ink)}
+table:not([data-size="6"]) tbody tr:nth-child(3n):not(:last-child) td{border-block-end:2px solid var(--ink)}
+table[data-size="6"] td:nth-child(4){border-inline-end:2px solid var(--ink)}
+table[data-size="6"] tbody tr:nth-child(2n):not(:last-child) td{border-block-end:2px solid var(--ink)}
 .empty{color:var(--quiet);font-weight:400}
 details{margin-top:.7rem;border-top:1px solid var(--line);padding-top:.45rem}
 summary{cursor:pointer;font-weight:600}
+.gen-bar{display:flex;flex-wrap:wrap;gap:.55rem .8rem;align-items:center;margin:1.25rem 0 .4rem;padding:.85rem 1rem;background:var(--card);border:1px solid var(--line);border-radius:.6rem}
+.gen-bar select,.gen-bar button{font:inherit;padding:.45rem .75rem;border-radius:.35rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:2.5rem}
+.gen-bar button.primary{background:var(--link);color:var(--bg);border-color:var(--link);font-weight:700}
+.gen-status{flex:1 0 100%;margin:.2rem 0 0;font-size:.9rem;color:var(--quiet)}
+@media print{header,footer,.no-print,#blank-grids,.download,h1 + p,main > p{display:none!important}body{background:#fff;color:#000}.pack{grid-template-columns:repeat(2,1fr);gap:.6rem;margin:0}article{border:1px solid #999;break-inside:avoid;padding:.55rem;background:#fff}td,th{border-color:#888}td:nth-child(4),td:nth-child(7),tbody tr td{border-color:#000}}
 </style><meta name="google-adsense-account" content="ca-pub-2987859449523053">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "인쇄용 9×9 스도쿠 | 무료 4문제와 정답", "description": "9×9 스도쿠 4문제를 A4로 인쇄할 수 있어요. 정답은 별도 페이지에 있고, 같은 문제를 브라우저에서도 풀 수 있어요.", "url": "https://smartpuzzlesapps.online/learn/sudoku/ko/printable-9x9/", "mainEntityOfPage": "https://smartpuzzlesapps.online/learn/sudoku/ko/printable-9x9/", "inLanguage": "ko", "datePublished": "2026-12-02", "dateModified": "2026-12-04", "author": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/ko/"}, "publisher": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/ko/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Smart Puzzles", "item": "https://smartpuzzlesapps.online/apps/ko/"}, {"@type": "ListItem", "position": 2, "name": "스도쿠 풀이", "item": "https://smartpuzzlesapps.online/learn/sudoku/ko/"}, {"@type": "ListItem", "position": 3, "name": "인쇄용 9×9 스도쿠 | 무료 4문제와 정답", "item": "https://smartpuzzlesapps.online/learn/sudoku/ko/printable-9x9/"}]}]}</script>
 </head><body>
@@ -56,6 +63,20 @@ summary{cursor:pointer;font-weight:600}
 <li><a href="/learn/assets/smart-sudoku-blank-6x6-a4.pdf" download>빈 6×6 스도쿠 격자 두 개 (A4 PDF)</a></li>
 </ul>
 </section>
+<section class="gen-bar no-print" data-printable-generator data-play-base="/play/sudoku/ko/" aria-label="맞춤형 인쇄 스도쿠 생성기">
+  <label>난이도: <select data-gen-level aria-label="난이도 선택">
+    <option value="default">기본 세트 (쉬움·중급 9×9)</option>
+    <option value="9:easy">9×9 쉬움 (13문제)</option>
+    <option value="9:medium">9×9 중급 (11문제)</option>
+    <option value="9:hard">9×9 어려움 (4문제)</option>
+    <option value="9:expert">9×9 전문가 (4문제)</option>
+    <option value="6:mixed">6×6 입문·중급 (20문제)</option>
+  </select></label>
+  <button type="button" class="primary" data-gen-refresh>새 4문제 생성</button>
+  <button type="button" data-gen-answers>전체 정답 열기/닫기</button>
+  <button type="button" data-gen-print>A4 인쇄 / PDF 저장</button>
+  <p class="gen-status" data-gen-status role="status" aria-live="polite"></p>
+</section>
 <div class="pack"><article aria-labelledby="puzzle-1"><h2 id="puzzle-1">1번 문제</h2>
 <table aria-label="1번 문제"><thead><tr><td aria-hidden="true"></td><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead><tbody><tr><th scope="row">A</th><td>4</td><td>3</td><td class="empty">·</td><td class="empty">·</td><td>5</td><td class="empty">·</td><td>8</td><td>7</td><td>2</td></tr><tr><th scope="row">B</th><td>1</td><td>7</td><td>9</td><td>8</td><td class="empty">·</td><td>2</td><td>3</td><td>6</td><td>5</td></tr><tr><th scope="row">C</th><td class="empty">·</td><td>5</td><td>8</td><td class="empty">·</td><td class="empty">·</td><td>3</td><td>4</td><td>9</td><td>1</td></tr><tr><th scope="row">D</th><td class="empty">·</td><td class="empty">·</td><td>4</td><td class="empty">·</td><td>1</td><td class="empty">·</td><td>5</td><td>3</td><td>8</td></tr><tr><th scope="row">E</th><td class="empty">·</td><td>2</td><td>5</td><td>9</td><td class="empty">·</td><td>8</td><td class="empty">·</td><td>4</td><td>7</td></tr><tr><th scope="row">F</th><td>8</td><td class="empty">·</td><td>7</td><td>4</td><td>3</td><td class="empty">·</td><td>9</td><td>2</td><td>6</td></tr><tr><th scope="row">G</th><td>5</td><td class="empty">·</td><td class="empty">·</td><td>3</td><td class="empty">·</td><td class="empty">·</td><td class="empty">·</td><td class="empty">·</td><td class="empty">·</td></tr><tr><th scope="row">H</th><td class="empty">·</td><td class="empty">·</td><td>3</td><td>7</td><td>2</td><td>1</td><td>6</td><td>5</td><td>4</td></tr><tr><th scope="row">I</th><td class="empty">·</td><td class="empty">·</td><td>1</td><td class="empty">·</td><td>9</td><td>6</td><td>2</td><td>8</td><td>3</td></tr></tbody></table><a href="/play/sudoku/ko/?puzzle=sudoku-9x9-AMATEUR-2">이 문제를 브라우저에서 풀기</a>
 <details><summary>정답 보기</summary><table aria-label="1번 문제 · 정답 보기"><thead><tr><td aria-hidden="true"></td><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead><tbody><tr><th scope="row">A</th><td>4</td><td>3</td><td>6</td><td>1</td><td>5</td><td>9</td><td>8</td><td>7</td><td>2</td></tr><tr><th scope="row">B</th><td>1</td><td>7</td><td>9</td><td>8</td><td>4</td><td>2</td><td>3</td><td>6</td><td>5</td></tr><tr><th scope="row">C</th><td>2</td><td>5</td><td>8</td><td>6</td><td>7</td><td>3</td><td>4</td><td>9</td><td>1</td></tr><tr><th scope="row">D</th><td>6</td><td>9</td><td>4</td><td>2</td><td>1</td><td>7</td><td>5</td><td>3</td><td>8</td></tr><tr><th scope="row">E</th><td>3</td><td>2</td><td>5</td><td>9</td><td>6</td><td>8</td><td>1</td><td>4</td><td>7</td></tr><tr><th scope="row">F</th><td>8</td><td>1</td><td>7</td><td>4</td><td>3</td><td>5</td><td>9</td><td>2</td><td>6</td></tr><tr><th scope="row">G</th><td>5</td><td>6</td><td>2</td><td>3</td><td>8</td><td>4</td><td>7</td><td>1</td><td>9</td></tr><tr><th scope="row">H</th><td>9</td><td>8</td><td>3</td><td>7</td><td>2</td><td>1</td><td>6</td><td>5</td><td>4</td></tr><tr><th scope="row">I</th><td>7</td><td>4</td><td>1</td><td>5</td><td>9</td><td>6</td><td>2</td><td>8</td><td>3</td></tr></tbody></table></details></article><article aria-labelledby="puzzle-2"><h2 id="puzzle-2">2번 문제</h2>
@@ -67,4 +88,4 @@ summary{cursor:pointer;font-weight:600}
 <details><summary>정답 보기</summary><table aria-label="4번 문제 · 정답 보기"><thead><tr><td aria-hidden="true"></td><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead><tbody><tr><th scope="row">A</th><td>5</td><td>4</td><td>8</td><td>1</td><td>9</td><td>3</td><td>6</td><td>7</td><td>2</td></tr><tr><th scope="row">B</th><td>7</td><td>3</td><td>1</td><td>4</td><td>2</td><td>6</td><td>5</td><td>9</td><td>8</td></tr><tr><th scope="row">C</th><td>9</td><td>2</td><td>6</td><td>7</td><td>8</td><td>5</td><td>4</td><td>3</td><td>1</td></tr><tr><th scope="row">D</th><td>6</td><td>9</td><td>3</td><td>5</td><td>4</td><td>8</td><td>1</td><td>2</td><td>7</td></tr><tr><th scope="row">E</th><td>1</td><td>7</td><td>4</td><td>6</td><td>3</td><td>2</td><td>8</td><td>5</td><td>9</td></tr><tr><th scope="row">F</th><td>8</td><td>5</td><td>2</td><td>9</td><td>7</td><td>1</td><td>3</td><td>4</td><td>6</td></tr><tr><th scope="row">G</th><td>3</td><td>6</td><td>5</td><td>2</td><td>1</td><td>7</td><td>9</td><td>8</td><td>4</td></tr><tr><th scope="row">H</th><td>4</td><td>8</td><td>7</td><td>3</td><td>6</td><td>9</td><td>2</td><td>1</td><td>5</td></tr><tr><th scope="row">I</th><td>2</td><td>1</td><td>9</td><td>8</td><td>5</td><td>4</td><td>7</td><td>6</td><td>3</td></tr></tbody></table></details></article></div>
 <a href="/play/sudoku/ko/?daily9=today">오늘의 9×9 스도쿠 풀기</a>
 </main><footer><nav aria-label="Smart Puzzles"><a href="/privacy/">개인정보 처리방침</a><a href="/terms/">이용약관</a></nav></footer>
-</body></html>
+<script type="module" src="/learn/assets/printable-generator.js"></script></body></html>

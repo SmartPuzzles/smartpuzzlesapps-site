@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>스도쿠 원격 쌍(Remote Pairs) 공략｜4와 9를 지우는 칸 찾기 | Smart Sudoku</title>
+  <meta name="description" content="{4, 9} 두 후보만 가진 칸들을 연결하는 원격 쌍(E6 → C6 → B5 → H5) 실전 가이드. D5와 F5에서 4와 9를 동시에 지우는 원리를 배워 보세요.">
+  <link rel="canonical" href="https://smartpuzzlesapps.online/learn/sudoku/ko/remote-pairs/">
+  <link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/sudoku/remote-pairs/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/remote-pairs/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/remote-pairs/">
+  <link rel="alternate" hreflang="ja" href="https://smartpuzzlesapps.online/learn/sudoku/ja/remote-pairs/">
+  <link rel="alternate" hreflang="ko" href="https://smartpuzzlesapps.online/learn/sudoku/ko/remote-pairs/">
+  <link rel="alternate" hreflang="x-default" href="https://smartpuzzlesapps.online/learn/sudoku/remote-pairs/">
+  <meta name="theme-color" content="#080f1a">
+  <link rel="icon" href="/apps/assets/studio-icon.svg">
+  <script src="/apps/assets/theme.js"></script>
+  <link rel="stylesheet" href="/apps/assets/site.css">
+  <link rel="stylesheet" href="/apps/assets/theme.css">
+  <link rel="stylesheet" href="/learn/assets/lessons.css">
+  <link rel="stylesheet" href="/learn/assets/x-wing-practice.css">
+  <script src="/learn/assets/x-wing-practice.js" defer></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Smart Puzzles">
+  <meta property="og:title" content="원격 쌍(Remote Pairs): 어느 두 칸에서 4나 9를 지울까요?">
+  <meta property="og:description" content="{4, 9} 두 후보만 가진 칸들을 연결하는 원격 쌍(E6 → C6 → B5 → H5) 실전 가이드. D5와 F5에서 4와 9를 동시에 지우는 원리를 배워 보세요.">
+  <meta property="og:url" content="https://smartpuzzlesapps.online/learn/sudoku/ko/remote-pairs/">
+  <meta property="og:image" content="https://smartpuzzlesapps.online/apps/assets/share-sudoku.png">
+  <meta name="google-adsense-account" content="ca-pub-2987859449523053">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "스도쿠 원격 쌍(Remote Pairs) 공략｜4와 9를 지우는 칸 찾기 | Smart Sudoku", "description": "{4, 9} 두 후보만 가진 칸들을 연결하는 원격 쌍(E6 → C6 → B5 → H5) 실전 가이드. D5와 F5에서 4와 9를 동시에 지우는 원리를 배워 보세요.", "url": "https://smartpuzzlesapps.online/learn/sudoku/ko/remote-pairs/", "mainEntityOfPage": "https://smartpuzzlesapps.online/learn/sudoku/ko/remote-pairs/", "inLanguage": "ko", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "author": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/ko/"}, "publisher": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/ko/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Smart Puzzles", "item": "https://smartpuzzlesapps.online/apps/ko/"}, {"@type": "ListItem", "position": 2, "name": "스도쿠 풀이", "item": "https://smartpuzzlesapps.online/learn/sudoku/ko/"}, {"@type": "ListItem", "position": 3, "name": "원격 쌍(Remote Pairs)", "item": "https://smartpuzzlesapps.online/learn/sudoku/ko/remote-pairs/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "왜 반드시 짝수 칸으로 이어야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "짝수 길이(4칸, 6칸…)여야 시작 칸과 끝 칸이 서로 반대 숫자(하나는 4, 하나는 9)로 보장되기 때문입니다."}}, {"@type": "Question", "name": "네이키드 페어와 어떤 차이가 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네이키드 페어는 한 줄·상자 안에 붙어 있는 2칸짜리 짝이고, 원격 쌍은 여러 줄과 상자를 건너 멀리 연결된 짝입니다."}}, {"@type": "Question", "name": "웹 보드에서 바로 풀어 볼 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 아래 링크를 누르면 같은 후보 메모가 들어 있는 9×9 보드가 열립니다."}}]}]}</script>
+</head>
+<body>
+<header class="header"><div class="shell nav"><a class="brand" href="/apps/ko/">Smart Puzzles</a><nav class="navlinks" aria-label="Smart Puzzles"><a href="/learn/sudoku/ko/">스도쿠 풀이</a><a href="/play/sudoku/ko/">온라인 플레이</a></nav></div></header>
+<main class="shell lesson-layout">
+  <article class="lesson-article">
+    <p class="breadcrumbs"><a href="/learn/sudoku/ko/">스도쿠 풀이</a> / 원격 쌍(Remote Pairs)</p>
+    <h1>원격 쌍(Remote Pairs): 어느 두 칸에서 4나 9를 지울까요?</h1>
+    <p>같은 두 후보(예: {4, 9})만 남은 칸들을 짝수 개(4칸, 6칸 등)로 이어 체인을 만들면, 시작 칸과 끝 칸에는 항상 4와 9가 서로 다르게 들어갑니다. 두 끝을 동시에 보는 칸에서 4와 9를 모두 지울 수 있습니다.</p>
+    <section id="practice-remote-pairs" class="xwing-practice">
+      <h2>원격 쌍(Remote Pairs)</h2>
+      <p>{4, 9} 체인 E6 → C6 → B5 → H5를 따라가 보고, 양 끝인 E6과 H5를 동시에 보는 두 칸을 골라 보세요.</p>
+      <p><a class="button" data-reel-play href="/play/sudoku/ko/?puzzle=sudoku-9x9-reel-remote-pairs">같은 9×9 퍼즐 열기 (후보 메모 포함)</a></p>
+      <div hidden data-xwing-board data-answer="D5 F5"
+           data-right="정답이에요! D5와 F5는 5열(H5)과 가운데 5번 상자(E6)에 모두 걸쳐 있으므로 4와 9를 지울 수 있습니다."
+           data-wrong="체인을 이루는 E6, C6, B5, H5 네 칸은 그대로 둡니다. 5열과 가운데 상자가 겹치는 두 칸(D5, F5)을 선택하세요."
+           data-count="지울 수 있는 두 칸을 고른 뒤 확인하세요.">
+        <table aria-label="원격 쌍 {4,9} 연습 보드">
+<thead><tr><th scope="col"><span class="sr-only">행</span></th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead>
+<tbody>
+<tr><th scope="row">A</th><td>3</td><td><span class="sr-only">빈칸</span></td><td class="box-right">2</td><td>7</td><td>6</td><td class="box-right">1</td><td>4</td><td>8</td><td><span class="sr-only">빈칸</span></td></tr>
+<tr><th scope="row">B</th><td><label><input type="checkbox" value="B1" aria-label="B1, 후보 4·9"><span aria-hidden="true">4·9</span></label></td><td>6</td><td class="box-right">7</td><td>5</td><td><label><input type="checkbox" value="B5" aria-label="B5, 후보 4·9"><span aria-hidden="true">4·9</span></label></td><td class="box-right">8</td><td>1</td><td>2</td><td>3</td></tr>
+<tr><th scope="row">C</th><td class="box-bottom"><span class="sr-only">빈칸</span></td><td class="box-bottom">8</td><td class="box-right box-bottom">1</td><td class="box-bottom">2</td><td class="box-bottom">3</td><td class="box-right box-bottom"><label><input type="checkbox" value="C6" aria-label="C6, 후보 4·9"><span aria-hidden="true">4·9</span></label></td><td class="box-bottom">6</td><td class="box-bottom">7</td><td class="box-bottom"><span class="sr-only">빈칸</span></td></tr>
+<tr><th scope="row">D</th><td><span class="sr-only">빈칸</span></td><td>7</td><td class="box-right">5</td><td><span class="sr-only">빈칸</span></td><td><label><input type="checkbox" value="D5" aria-label="D5, 후보 4"><span aria-hidden="true">4</span></label></td><td class="box-right">6</td><td>9</td><td><span class="sr-only">빈칸</span></td><td><span class="sr-only">빈칸</span></td></tr>
+<tr><th scope="row">E</th><td>2</td><td><span class="sr-only">빈칸</span></td><td class="box-right">8</td><td><span class="sr-only">빈칸</span></td><td>5</td><td class="box-right"><label><input type="checkbox" value="E6" aria-label="E6, 후보 4·9"><span aria-hidden="true">4·9</span></label></td><td>7</td><td><span class="sr-only">빈칸</span></td><td>6</td></tr>
+<tr><th scope="row">F</th><td class="box-bottom">6</td><td class="box-bottom"><span class="sr-only">빈칸</span></td><td class="box-right box-bottom">3</td><td class="box-bottom"><span class="sr-only">빈칸</span></td><td class="box-bottom"><label><input type="checkbox" value="F5" aria-label="F5, 후보 4·9"><span aria-hidden="true">4·9</span></label></td><td class="box-right box-bottom">7</td><td class="box-bottom">5</td><td class="box-bottom"><span class="sr-only">빈칸</span></td><td class="box-bottom"><span class="sr-only">빈칸</span></td></tr>
+<tr><th scope="row">G</th><td><span class="sr-only">빈칸</span></td><td><span class="sr-only">빈칸</span></td><td class="box-right">4</td><td>6</td><td>8</td><td class="box-right">2</td><td>3</td><td>9</td><td>7</td></tr>
+<tr><th scope="row">H</th><td>7</td><td>2</td><td class="box-right">6</td><td><label><input type="checkbox" value="H4" aria-label="H4, 후보 4·9"><span aria-hidden="true">4·9</span></label></td><td><label><input type="checkbox" value="H5" aria-label="H5, 후보 4·9"><span aria-hidden="true">4·9</span></label></td><td class="box-right">3</td><td>8</td><td>5</td><td>1</td></tr>
+<tr><th scope="row">I</th><td>8</td><td>3</td><td class="box-right">9</td><td>1</td><td>7</td><td class="box-right">5</td><td>2</td><td>6</td><td>4</td></tr>
+</tbody></table>
+        <p class="xwing-actions"><button type="button" data-xwing-check>정답 확인</button>
+          <button type="button" data-xwing-clear>지우기</button></p>
+        <p data-xwing-result role="status" aria-live="polite"></p>
+      </div>
+      <details><summary>정답 해설 보기</summary>
+        <p>D5에서 4를, F5에서 4와 9를 제거합니다.</p>
+      </details>
+      <p><a href="/learn/sudoku/ko/candidate-checker/">무료 AI 코치 단계별 풀이기 쓰기</a> · <a href="/play/sudoku/ko/?daily9=today">오늘의 9×9 스도쿠 풀기</a></p>
+    </section>
+    <section aria-labelledby="why-remote-pairs">
+      <h2 id="why-remote-pairs">왜 지울 수 있을까?</h2>
+      <ul>
+        <li>E6, C6, B5, H5 네 칸은 모두 후보가 {4, 9}뿐입니다.</li>
+        <li>6열(E6→C6), 2번 상자(C6→B5), 5열(B5→H5)을 거쳐 짝수 번째 끝인 H5에 닿으면 E6과 H5는 반드시 서로 다른 숫자가 됩니다.</li>
+        <li>D5와 F5는 5번 상자에서 E6을, 5열에서 H5를 동시에 봅니다.</li>
+        <li>따라서 D5의 4와 F5의 4·9를 모두 지울 수 있습니다.</li>
+      </ul>
+    </section>
+    <section class="candidate-faq" aria-labelledby="faq-remote-pairs">
+      <h2 id="faq-remote-pairs">자주 묻는 질문</h2>
+      <details><summary>왜 반드시 짝수 칸으로 이어야 하나요?</summary><p>짝수 길이(4칸, 6칸…)여야 시작 칸과 끝 칸이 서로 반대 숫자(하나는 4, 하나는 9)로 보장되기 때문입니다.</p></details>
+      <details><summary>네이키드 페어와 어떤 차이가 있나요?</summary><p>네이키드 페어는 한 줄·상자 안에 붙어 있는 2칸짜리 짝이고, 원격 쌍은 여러 줄과 상자를 건너 멀리 연결된 짝입니다.</p></details>
+      <details><summary>웹 보드에서 바로 풀어 볼 수 있나요?</summary><p>네, 아래 링크를 누르면 같은 후보 메모가 들어 있는 9×9 보드가 열립니다.</p></details>
+    </section>
+    <aside class="lesson-related">
+      <h2>계속 연습하기</h2>
+      <p><a href="/learn/sudoku/ko/simple-coloring/">Simple Coloring</a> · <a href="/learn/sudoku/ko/">스도쿠 풀이</a> · <a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">Smart Sudoku iOS 앱</a></p>
+      <p>다른 언어로 읽기 · <a lang="en" hreflang="en" href="/learn/sudoku/remote-pairs/">English</a> · <a lang="zh-Hant" hreflang="zh-Hant" href="/learn/sudoku/zh-Hant/remote-pairs/">繁體中文</a> · <a lang="zh-Hans" hreflang="zh-Hans" href="/learn/sudoku/zh-Hans/remote-pairs/">简体中文</a> · <a lang="ja" hreflang="ja" href="/learn/sudoku/ja/remote-pairs/">日本語</a></p>
+    </aside>
+  </article>
+</main>
+<footer class="shell footer"><span>© 2026 Smart Puzzles</span><nav aria-label="Footer"><a href="/sudoku/ko/">Smart Sudoku App</a><a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">iOS App</a><a href="/privacy/">개인정보 처리방침</a><a href="/terms/">이용약관</a></nav></footer>
+</body></html>

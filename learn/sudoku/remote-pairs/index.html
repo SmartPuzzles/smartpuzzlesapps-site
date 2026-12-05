@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sudoku Remote Pairs Strategy: Eliminate 4 and 9 from D5 &amp; F5 | Smart Sudoku</title>
+  <meta name="description" content="Learn Sudoku Remote Pairs on a real 9×9 puzzle. Follow the 4-cell [4,9] bivalue chain E6 → C6 → B5 → H5 to eliminate 4 and 9 from D5 and F5.">
+  <link rel="canonical" href="https://smartpuzzlesapps.online/learn/sudoku/remote-pairs/">
+  <link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/sudoku/remote-pairs/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/remote-pairs/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/remote-pairs/">
+  <link rel="alternate" hreflang="ja" href="https://smartpuzzlesapps.online/learn/sudoku/ja/remote-pairs/">
+  <link rel="alternate" hreflang="ko" href="https://smartpuzzlesapps.online/learn/sudoku/ko/remote-pairs/">
+  <link rel="alternate" hreflang="x-default" href="https://smartpuzzlesapps.online/learn/sudoku/remote-pairs/">
+  <meta name="theme-color" content="#080f1a">
+  <link rel="icon" href="/apps/assets/studio-icon.svg">
+  <script src="/apps/assets/theme.js"></script>
+  <link rel="stylesheet" href="/apps/assets/site.css">
+  <link rel="stylesheet" href="/apps/assets/theme.css">
+  <link rel="stylesheet" href="/learn/assets/lessons.css">
+  <link rel="stylesheet" href="/learn/assets/x-wing-practice.css">
+  <script src="/learn/assets/x-wing-practice.js" defer></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Smart Puzzles">
+  <meta property="og:title" content="Sudoku Remote Pairs: where can you erase 4 or 9?">
+  <meta property="og:description" content="Learn Sudoku Remote Pairs on a real 9×9 puzzle. Follow the 4-cell [4,9] bivalue chain E6 → C6 → B5 → H5 to eliminate 4 and 9 from D5 and F5.">
+  <meta property="og:url" content="https://smartpuzzlesapps.online/learn/sudoku/remote-pairs/">
+  <meta property="og:image" content="https://smartpuzzlesapps.online/apps/assets/share-sudoku.png">
+  <meta name="google-adsense-account" content="ca-pub-2987859449523053">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Sudoku Remote Pairs Strategy: Eliminate 4 and 9 from D5 & F5 | Smart Sudoku", "description": "Learn Sudoku Remote Pairs on a real 9×9 puzzle. Follow the 4-cell [4,9] bivalue chain E6 → C6 → B5 → H5 to eliminate 4 and 9 from D5 and F5.", "url": "https://smartpuzzlesapps.online/learn/sudoku/remote-pairs/", "mainEntityOfPage": "https://smartpuzzlesapps.online/learn/sudoku/remote-pairs/", "inLanguage": "en", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "author": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/"}, "publisher": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Smart Puzzles", "item": "https://smartpuzzlesapps.online/apps/"}, {"@type": "ListItem", "position": 2, "name": "Sudoku lessons", "item": "https://smartpuzzlesapps.online/learn/sudoku/"}, {"@type": "ListItem", "position": 3, "name": "Remote Pairs", "item": "https://smartpuzzlesapps.online/learn/sudoku/remote-pairs/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many cells do you need for a Remote Pairs elimination?", "acceptedAnswer": {"@type": "Answer", "text": "At least 4 cells (an even number of nodes: 4, 6, 8…). Odd-length chains give both endpoints the same value, which is why Remote Pairs always requires an even-length segment."}}, {"@type": "Question", "name": "Why can you remove BOTH digits from shared peers?", "acceptedAnswer": {"@type": "Answer", "text": "One endpoint must be 4 and the other must be 9. Any cell seeing both endpoints sees both a 4 and a 9, ruling out both numbers at once!"}}, {"@type": "Question", "name": "What happens if you eliminate 4 and 9 from D5 and F5 here?", "acceptedAnswer": {"@type": "Answer", "text": "D5 drops to its true answer 2 immediately—try clicking through in the interactive board or step-by-step solver!"}}]}]}</script>
+</head>
+<body>
+<header class="header"><div class="shell nav"><a class="brand" href="/apps/">Smart Puzzles</a><nav class="navlinks" aria-label="Smart Puzzles"><a href="/learn/sudoku/">Sudoku lessons</a><a href="/play/sudoku/">Practise online</a></nav></div></header>
+<main class="shell lesson-layout">
+  <article class="lesson-article">
+    <p class="breadcrumbs"><a href="/learn/sudoku/">Sudoku lessons</a> / Remote Pairs</p>
+    <h1>Sudoku Remote Pairs: where can you erase 4 or 9?</h1>
+    <p>Remote Pairs chain together cells that all hold the exact same two candidates (like {4, 9}). Over any even-length chain of 4, 6 or more cells, the two endpoints always take opposite digits—so any cell seeing both endpoints cannot contain either digit.</p>
+    <section id="practice-remote-pairs" class="xwing-practice">
+      <h2>Remote Pairs</h2>
+      <p>Trace the four {4, 9} cells E6 → C6 → B5 → H5. Pick the two other cells that see both endpoints (E6 and H5) and lose 4 or 9.</p>
+      <p><a class="button" data-reel-play href="/play/sudoku/?puzzle=sudoku-9x9-reel-remote-pairs">Open this exact 9×9 puzzle with pencil marks</a></p>
+      <div hidden data-xwing-board data-answer="D5 F5"
+           data-right="Spot on! Both D5 and F5 sit in column 5 (seeing H5) and box 5 (seeing E6), so neither can be 4 or 9."
+           data-wrong="Keep the {4,9} chain cells E6, C6, B5 and H5. Find the two cells in column 5 inside middle box 5 that still hold 4 or 9."
+           data-count="Select the two cells seeing both E6 and H5, then check.">
+        <table aria-label="Remote Pairs practice board showing 4/9 candidates">
+<thead><tr><th scope="col"><span class="sr-only">Row</span></th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead>
+<tbody>
+<tr><th scope="row">A</th><td>3</td><td><span class="sr-only">Empty</span></td><td class="box-right">2</td><td>7</td><td>6</td><td class="box-right">1</td><td>4</td><td>8</td><td><span class="sr-only">Empty</span></td></tr>
+<tr><th scope="row">B</th><td><label><input type="checkbox" value="B1" aria-label="B1, candidate 4·9"><span aria-hidden="true">4·9</span></label></td><td>6</td><td class="box-right">7</td><td>5</td><td><label><input type="checkbox" value="B5" aria-label="B5, candidate 4·9"><span aria-hidden="true">4·9</span></label></td><td class="box-right">8</td><td>1</td><td>2</td><td>3</td></tr>
+<tr><th scope="row">C</th><td class="box-bottom"><span class="sr-only">Empty</span></td><td class="box-bottom">8</td><td class="box-right box-bottom">1</td><td class="box-bottom">2</td><td class="box-bottom">3</td><td class="box-right box-bottom"><label><input type="checkbox" value="C6" aria-label="C6, candidate 4·9"><span aria-hidden="true">4·9</span></label></td><td class="box-bottom">6</td><td class="box-bottom">7</td><td class="box-bottom"><span class="sr-only">Empty</span></td></tr>
+<tr><th scope="row">D</th><td><span class="sr-only">Empty</span></td><td>7</td><td class="box-right">5</td><td><span class="sr-only">Empty</span></td><td><label><input type="checkbox" value="D5" aria-label="D5, candidate 4"><span aria-hidden="true">4</span></label></td><td class="box-right">6</td><td>9</td><td><span class="sr-only">Empty</span></td><td><span class="sr-only">Empty</span></td></tr>
+<tr><th scope="row">E</th><td>2</td><td><span class="sr-only">Empty</span></td><td class="box-right">8</td><td><span class="sr-only">Empty</span></td><td>5</td><td class="box-right"><label><input type="checkbox" value="E6" aria-label="E6, candidate 4·9"><span aria-hidden="true">4·9</span></label></td><td>7</td><td><span class="sr-only">Empty</span></td><td>6</td></tr>
+<tr><th scope="row">F</th><td class="box-bottom">6</td><td class="box-bottom"><span class="sr-only">Empty</span></td><td class="box-right box-bottom">3</td><td class="box-bottom"><span class="sr-only">Empty</span></td><td class="box-bottom"><label><input type="checkbox" value="F5" aria-label="F5, candidate 4·9"><span aria-hidden="true">4·9</span></label></td><td class="box-right box-bottom">7</td><td class="box-bottom">5</td><td class="box-bottom"><span class="sr-only">Empty</span></td><td class="box-bottom"><span class="sr-only">Empty</span></td></tr>
+<tr><th scope="row">G</th><td><span class="sr-only">Empty</span></td><td><span class="sr-only">Empty</span></td><td class="box-right">4</td><td>6</td><td>8</td><td class="box-right">2</td><td>3</td><td>9</td><td>7</td></tr>
+<tr><th scope="row">H</th><td>7</td><td>2</td><td class="box-right">6</td><td><label><input type="checkbox" value="H4" aria-label="H4, candidate 4·9"><span aria-hidden="true">4·9</span></label></td><td><label><input type="checkbox" value="H5" aria-label="H5, candidate 4·9"><span aria-hidden="true">4·9</span></label></td><td class="box-right">3</td><td>8</td><td>5</td><td>1</td></tr>
+<tr><th scope="row">I</th><td>8</td><td>3</td><td class="box-right">9</td><td>1</td><td>7</td><td class="box-right">5</td><td>2</td><td>6</td><td>4</td></tr>
+</tbody></table>
+        <p class="xwing-actions"><button type="button" data-xwing-check>Check my pick</button>
+          <button type="button" data-xwing-clear>Clear</button></p>
+        <p data-xwing-result role="status" aria-live="polite"></p>
+      </div>
+      <details><summary>Show full answer</summary>
+        <p>Remove 4 from D5, and remove 4 and 9 from F5.</p>
+      </details>
+      <p><a href="/learn/sudoku/candidate-checker/">Try the step-by-step AI solver</a> · <a href="/play/sudoku/?daily9=today">Play today’s 9×9 daily puzzle</a></p>
+    </section>
+    <section aria-labelledby="why-remote-pairs">
+      <h2 id="why-remote-pairs">Why this logic works</h2>
+      <ul>
+        <li>E6, C6, B5 and H5 each have only two candidates: {4, 9}.</li>
+        <li>Following column 6 (E6 → C6), box 2 (C6 → B5) and column 5 (B5 → H5) gives a 4-cell chain.</li>
+        <li>Because every adjacent pair must differ, E6 and H5 must hold opposite values (if E6 is 4 then H5 is 9, and vice versa).</li>
+        <li>Both D5 and F5 see E6 (in center box 5) and H5 (in column 5), so neither can hold 4 or 9.</li>
+      </ul>
+    </section>
+    <section class="candidate-faq" aria-labelledby="faq-remote-pairs">
+      <h2 id="faq-remote-pairs">Frequently asked questions</h2>
+      <details><summary>How many cells do you need for a Remote Pairs elimination?</summary><p>At least 4 cells (an even number of nodes: 4, 6, 8…). Odd-length chains give both endpoints the same value, which is why Remote Pairs always requires an even-length segment.</p></details>
+      <details><summary>Why can you remove BOTH digits from shared peers?</summary><p>One endpoint must be 4 and the other must be 9. Any cell seeing both endpoints sees both a 4 and a 9, ruling out both numbers at once!</p></details>
+      <details><summary>What happens if you eliminate 4 and 9 from D5 and F5 here?</summary><p>D5 drops to its true answer 2 immediately—try clicking through in the interactive board or step-by-step solver!</p></details>
+    </section>
+    <aside class="lesson-related">
+      <h2>Keep learning</h2>
+      <p><a href="/learn/sudoku/simple-coloring/">Simple Coloring</a> · <a href="/learn/sudoku/">Sudoku lessons</a> · <a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">Smart Sudoku iOS app</a></p>
+      <p>Read in another language · <a lang="zh-Hant" hreflang="zh-Hant" href="/learn/sudoku/zh-Hant/remote-pairs/">繁體中文</a> · <a lang="zh-Hans" hreflang="zh-Hans" href="/learn/sudoku/zh-Hans/remote-pairs/">简体中文</a> · <a lang="ja" hreflang="ja" href="/learn/sudoku/ja/remote-pairs/">日本語</a> · <a lang="ko" hreflang="ko" href="/learn/sudoku/ko/remote-pairs/">한국어</a></p>
+    </aside>
+  </article>
+</main>
+<footer class="shell footer"><span>© 2026 Smart Puzzles</span><nav aria-label="Footer"><a href="/sudoku/">Smart Sudoku App</a><a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">iOS App</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></footer>
+</body></html>

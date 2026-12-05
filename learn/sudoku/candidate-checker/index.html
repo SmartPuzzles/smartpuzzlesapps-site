@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sudoku Step-by-Step Hint &amp; Candidate Checker | 6×6 &amp; 9×9</title>
-<meta name="description" content="Paste any 6×6 or 9×9 Sudoku to calculate pencil marks and get a step-by-step logical next move—from singles and locked candidates to pairs, triples and X-Wing.">
+<title>Free Step-by-Step Sudoku Solver &amp; AI Coach | 6×6 &amp; 9×9</title>
+<meta name="description" content="Click to fill or paste any 6×6 or 9×9 Sudoku to see all pencil marks and get a step-by-step logical hint—from singles and locked candidates to subsets and X-Wing—without spoiling the answer.">
 <link rel="canonical" href="https://smartpuzzlesapps.online/learn/sudoku/candidate-checker/">
 <link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/sudoku/candidate-checker/">
 <link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/candidate-checker/">
@@ -14,7 +14,7 @@
 <link rel="alternate" hreflang="x-default" href="https://smartpuzzlesapps.online/learn/sudoku/candidate-checker/">
 <link rel="stylesheet" href="/apps/assets/site.css">
 <link rel="stylesheet" href="/apps/assets/theme.css">
-<link rel="stylesheet" href="/learn/assets/sudoku-candidate-checker.css?v=20261204-coach-tool">
+<link rel="stylesheet" href="/learn/assets/sudoku-candidate-checker.css?v=20261205-visual-solver">
 <link rel="icon" href="/sudoku/assets/icon.webp">
 <script src="/apps/assets/theme.js"></script>
 <meta property="og:type" content="website">
@@ -24,7 +24,7 @@
 <meta property="og:image" content="https://smartpuzzlesapps.online/sudoku/assets/share.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Sudoku Step-by-Step Coach & Candidate Checker", "url": "https://smartpuzzlesapps.online/learn/sudoku/candidate-checker/", "description": "Paste any 6×6 or 9×9 Sudoku to calculate pencil marks and get a step-by-step logical next move—from singles and locked candidates to pairs, triples and X-Wing.", "inLanguage": "en", "applicationCategory": "EducationalApplication", "operatingSystem": "Web browser", "isAccessibleForFree": true}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which Sudoku techniques does the step-by-step hint tool explain?", "acceptedAnswer": {"@type": "Answer", "text": "The browser coach checks for naked singles, hidden singles, naked and hidden pairs/triples/quads, pointing pairs/triples, box-line reduction, and X-Wing, highlighting the exact cells without spoiling the full solution."}}, {"@type": "Question", "name": "Is my Sudoku puzzle sent to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. All candidate calculations and logical step explanations run locally inside your browser."}}]}]}</script>
 <script type="application/json" data-candidate-words>{"invalid": "Use only digits, dots and the listed separators.", "length": "Enter 36 cells for 6×6 or 81 for 9×9.", "range": "For 6×6, use only 1 through 6 for filled squares.", "none": "none", "candidates": "Candidates", "row": "Already in the row", "column": "Already in the column", "box": "Already in the box", "conflictCell": "repeated digit", "conflicts": "These squares repeat a digit in a row, column or box. Check your entries:", "complete": "The grid is full and follows all row, column and box rules.", "blocked": "A square marked ! has no legal candidate. Check the numbers you entered.", "ready": "Select an empty square to inspect its candidates.", "tap": "The small digits are allowed by the current row, column and box.", "shareCopied": "Puzzle link copied.", "shareFallback": "Copy the selected link to share this grid.", "hint": {"single": "{cell} must be {number}. The other digits already appear in its row, column or box.", "hidden": "{cell} is the only square where {number} can go in {unit}.", "units": {"row": "row {index}", "column": "column {index}", "box": "box {index}"}, "none": "No naked or hidden single was found. Select a square to check its candidates."}}</script>
-<script type="module" src="/learn/assets/sudoku-candidate-checker.js?v=20261204-coach-tool"></script>
+<script type="module" src="/learn/assets/sudoku-candidate-checker.js?v=20261205-visual-solver"></script>
 <meta name="google-adsense-account" content="ca-pub-2987859449523053">
 </head>
 <body>
@@ -32,17 +32,23 @@
 <header class="header"><div class="shell nav"><a class="brand" href="/apps/">Smart Puzzles</a>
 <nav class="navlinks"><a href="/learn/sudoku/">Sudoku lessons</a></nav></div></header>
 <main id="content" class="shell candidate-page">
-<h1>Sudoku step-by-step hint &amp; candidate checker</h1>
-<p class="candidate-intro">Paste your 6×6 or 9×9 Sudoku to inspect every empty cell’s pencil marks and get one step-by-step logical explanation (singles, pairs, triples, locked candidates, or X-Wing) without spoiling the board.</p>
+<h1>Step-by-step Sudoku solver &amp; AI coach</h1>
+<p class="candidate-intro">Click any square to enter digits—or paste your 6×6 or 9×9 Sudoku below—to compute every empty cell’s candidates and get one non-spoiler logical explanation (singles, pairs, triples, quads, locked candidates, or X-Wing).</p>
 <div class="candidate-workspace">
 <form class="candidate-panel" data-candidate-form novalidate>
 <fieldset disabled>
+<div data-candidate-editor></div>
+<details class="candidate-paste-box">
+<summary>Or paste 36 / 81 digits as text</summary>
 <label for="candidate-board">Paste your Sudoku grid</label>
 <textarea id="candidate-board" rows="9" cols="18" maxlength="512" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="candidate-help candidate-status"></textarea>
 <p id="candidate-help">Use 0 or a dot for an empty square. Paste 36 or 81 entries. Spaces, commas, vertical bars and line breaks are fine.</p>
-<div class="candidate-actions"><button class="button" type="submit">Show candidates</button>
-<button class="button light" type="button" data-candidate-sample>Try the 9×9 example</button>
-<button class="button light" type="button" data-candidate-sample="6x6">Try the 6×6 worksheet</button></div>
+<div class="candidate-actions"><button class="button" type="submit">Show candidates</button></div>
+</details>
+<div class="candidate-actions">
+<button class="button light" type="button" data-candidate-sample>Try 9×9 example</button>
+<button class="button light" type="button" data-candidate-sample="coach">Try Hard Coach example</button>
+<button class="button light" type="button" data-candidate-sample="6x6">Try 6×6 worksheet</button></div>
 <p id="candidate-status" class="candidate-status" data-candidate-status role="status"></p>
 <p class="small">The puzzle is processed in your browser. It is not sent or saved by this tool.</p>
 </fieldset>
@@ -61,6 +67,12 @@
 <section class="candidate-next">
 <h2>Try the same deduction on a board</h2><p>The sample has an empty square at A7. Check its row first, then check the column and box. Open the same puzzle and see if you can place the next digit.</p>
 <p><a data-play-example href="/play/sudoku/?puzzle=sudoku-9x9-AMATEUR-1">Play the example</a> · <a data-play-example-six href="/play/sudoku/?puzzle=sudoku-6x6-AMATEUR-2">Play the 6×6 worksheet</a> · <a href="/play/sudoku/">Play daily Sudoku online</a> · <a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_coach_tool&mt=8">Download Smart Sudoku on iOS ↗</a></p>
+</section>
+<section class="candidate-faq" aria-labelledby="candidate-faq-title">
+<h2 id="candidate-faq-title">Frequently asked questions</h2>
+<details open><summary>How is this different from an instant full-board Sudoku solver?</summary><p>Instead of dumping all 81 final numbers, this coach explains only the next logical move—showing the exact pattern cells (blue) and target cells or candidates to eliminate (amber)—so you can solve the rest yourself.</p></details>
+<details><summary>Which Sudoku techniques are supported?</summary><p>Naked singles, hidden singles, naked and hidden pairs/triples/quads, pointing pairs/triples, box-line reduction, and X-Wing on both 6×6 and 9×9 boards.</p></details>
+<details><summary>Do I need to install an app or sign in?</summary><p>No. Everything runs locally in your browser. If you want full Swordfish, Skyscraper, W-Wing and Two-String Kite coaching offline with daily streaks, try <a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_coach_tool&mt=8">Smart Sudoku for iPhone &amp; iPad</a>.</p></details>
 </section>
 </main>
 <footer class="shell footer"><nav aria-label="Languages"><a href="/learn/sudoku/candidate-checker/" hreflang="en" lang="en" aria-current="page">English</a> <a href="/learn/sudoku/zh-Hant/candidate-checker/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/learn/sudoku/zh-Hans/candidate-checker/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> <a href="/learn/sudoku/ja/candidate-checker/" hreflang="ja" lang="ja">日本語</a> <a href="/learn/sudoku/ko/candidate-checker/" hreflang="ko" lang="ko">한국어</a></nav></footer>

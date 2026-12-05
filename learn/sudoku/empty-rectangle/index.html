@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sudoku Empty Rectangle Strategy: Can G4 Be 9? | Smart Sudoku</title>
+  <meta name="description" content="Understand Sudoku Empty Rectangle on a real expert board. Pair box 7’s cross (row G + col 2) with row A’s strong link (A2, A4) to eliminate 9 from G4.">
+  <link rel="canonical" href="https://smartpuzzlesapps.online/learn/sudoku/empty-rectangle/">
+  <link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/sudoku/empty-rectangle/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/empty-rectangle/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/empty-rectangle/">
+  <link rel="alternate" hreflang="ja" href="https://smartpuzzlesapps.online/learn/sudoku/ja/empty-rectangle/">
+  <link rel="alternate" hreflang="ko" href="https://smartpuzzlesapps.online/learn/sudoku/ko/empty-rectangle/">
+  <link rel="alternate" hreflang="x-default" href="https://smartpuzzlesapps.online/learn/sudoku/empty-rectangle/">
+  <meta name="theme-color" content="#080f1a">
+  <link rel="icon" href="/apps/assets/studio-icon.svg">
+  <script src="/apps/assets/theme.js"></script>
+  <link rel="stylesheet" href="/apps/assets/site.css">
+  <link rel="stylesheet" href="/apps/assets/theme.css">
+  <link rel="stylesheet" href="/learn/assets/lessons.css">
+  <link rel="stylesheet" href="/learn/assets/x-wing-practice.css">
+  <script src="/learn/assets/x-wing-practice.js" defer></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Smart Puzzles">
+  <meta property="og:title" content="Sudoku Empty Rectangle: can G4 be 9?">
+  <meta property="og:description" content="Understand Sudoku Empty Rectangle on a real expert board. Pair box 7’s cross (row G + col 2) with row A’s strong link (A2, A4) to eliminate 9 from G4.">
+  <meta property="og:url" content="https://smartpuzzlesapps.online/learn/sudoku/empty-rectangle/">
+  <meta property="og:image" content="https://smartpuzzlesapps.online/apps/assets/share-sudoku.png">
+  <meta name="google-adsense-account" content="ca-pub-2987859449523053">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Sudoku Empty Rectangle Strategy: Can G4 Be 9? | Smart Sudoku", "description": "Understand Sudoku Empty Rectangle on a real expert board. Pair box 7’s cross (row G + col 2) with row A’s strong link (A2, A4) to eliminate 9 from G4.", "url": "https://smartpuzzlesapps.online/learn/sudoku/empty-rectangle/", "mainEntityOfPage": "https://smartpuzzlesapps.online/learn/sudoku/empty-rectangle/", "inLanguage": "en", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "author": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/"}, "publisher": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Smart Puzzles", "item": "https://smartpuzzlesapps.online/apps/"}, {"@type": "ListItem", "position": 2, "name": "Sudoku lessons", "item": "https://smartpuzzlesapps.online/learn/sudoku/"}, {"@type": "ListItem", "position": 3, "name": "Empty Rectangle", "item": "https://smartpuzzlesapps.online/learn/sudoku/empty-rectangle/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is it called an Empty Rectangle?", "acceptedAnswer": {"@type": "Answer", "text": "If a 3×3 box’s candidates for one digit all fall inside one row and one column, the remaining 2×2 cells inside that box contain zero candidates of that digit—an ‘empty rectangle’."}}, {"@type": "Question", "name": "Does the box need candidates in both the row and column arm?", "acceptedAnswer": {"@type": "Answer", "text": "Normally yes (like G1 and H2/I2 here); if only one line had candidates, a simpler Pointing Pair would already solve it!"}}, {"@type": "Question", "name": "When should I check for Empty Rectangles?", "acceptedAnswer": {"@type": "Answer", "text": "Look whenever X-Wings and Two-String Kites run out on expert puzzles, especially for digits with a clear 2-candidate row or column."}}]}]}</script>
+</head>
+<body>
+<header class="header"><div class="shell nav"><a class="brand" href="/apps/">Smart Puzzles</a><nav class="navlinks" aria-label="Smart Puzzles"><a href="/learn/sudoku/">Sudoku lessons</a><a href="/play/sudoku/">Practise online</a></nav></div></header>
+<main class="shell lesson-layout">
+  <article class="lesson-article">
+    <p class="breadcrumbs"><a href="/learn/sudoku/">Sudoku lessons</a> / Empty Rectangle</p>
+    <h1>Sudoku Empty Rectangle: can G4 be 9?</h1>
+    <p>An Empty Rectangle uses a 3×3 box whose remaining candidates for a digit sit purely inside one row and one column cross (an L- or T-shape). Pair it with a strong link outside the box to force an elimination where the cross extends.</p>
+    <section id="practice-empty-rectangle" class="xwing-practice">
+      <h2>Empty Rectangle</h2>
+      <p>Inside bottom-left box 7, candidate 9 appears only in row G (G1) and column 2 (H2, I2). Meanwhile, row A has only two 9s (A2, A4). Select the candidate 9 cell that must be erased.</p>
+      <p><a class="button" data-reel-play href="/play/sudoku/?puzzle=sudoku-9x9-reel-empty-rectangle">Open this exact 9×9 puzzle with pencil marks</a></p>
+      <div hidden data-xwing-board data-answer="G4"
+           data-right="Exactly! Whether A4 is 9 or A2 forces G1 to be 9, G4 can never hold a 9."
+           data-wrong="Look at row A (A2, A4) and box 7 (G1, H2, I2). Where do row G (from G1) and column 4 (from A4) intersect?"
+           data-count="Select the one candidate 9 cell to erase, then check.">
+        <table aria-label="Empty Rectangle practice board showing candidate 9s">
+<thead><tr><th scope="col"><span class="sr-only">Row</span></th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead>
+<tbody>
+<tr><th scope="row">A</th><td>5</td><td><label><input type="checkbox" value="A2" aria-label="A2, candidate 9"><span aria-hidden="true">9</span></label></td><td class="box-right">7</td><td><label><input type="checkbox" value="A4" aria-label="A4, candidate 9"><span aria-hidden="true">9</span></label></td><td>3</td><td class="box-right"><span class="sr-only">Empty</span></td><td>6</td><td>4</td><td>2</td></tr>
+<tr><th scope="row">B</th><td><label><input type="checkbox" value="B1" aria-label="B1, candidate 9"><span aria-hidden="true">9</span></label></td><td>2</td><td class="box-right">3</td><td>4</td><td>5</td><td class="box-right"><span class="sr-only">Empty</span></td><td>8</td><td>1</td><td><label><input type="checkbox" value="B9" aria-label="B9, candidate 9"><span aria-hidden="true">9</span></label></td></tr>
+<tr><th scope="row">C</th><td class="box-bottom"><label><input type="checkbox" value="C1" aria-label="C1, candidate 9"><span aria-hidden="true">9</span></label></td><td class="box-bottom"><label><input type="checkbox" value="C2" aria-label="C2, candidate 9"><span aria-hidden="true">9</span></label></td><td class="box-right box-bottom">4</td><td class="box-bottom"><label><input type="checkbox" value="C4" aria-label="C4, candidate 9"><span aria-hidden="true">9</span></label></td><td class="box-bottom"><label><input type="checkbox" value="C5" aria-label="C5, candidate 9"><span aria-hidden="true">9</span></label></td><td class="box-right box-bottom">2</td><td class="box-bottom">5</td><td class="box-bottom"><label><input type="checkbox" value="C8" aria-label="C8, candidate 9"><span aria-hidden="true">9</span></label></td><td class="box-bottom"><label><input type="checkbox" value="C9" aria-label="C9, candidate 9"><span aria-hidden="true">9</span></label></td></tr>
+<tr><th scope="row">D</th><td><span class="sr-only">Empty</span></td><td>5</td><td class="box-right"><span class="sr-only">Empty</span></td><td>8</td><td>7</td><td class="box-right">9</td><td><span class="sr-only">Empty</span></td><td><span class="sr-only">Empty</span></td><td>4</td></tr>
+<tr><th scope="row">E</th><td><span class="sr-only">Empty</span></td><td><span class="sr-only">Empty</span></td><td class="box-right"><span class="sr-only">Empty</span></td><td><span class="sr-only">Empty</span></td><td>4</td><td class="box-right"><span class="sr-only">Empty</span></td><td>9</td><td>7</td><td>5</td></tr>
+<tr><th scope="row">F</th><td class="box-bottom">7</td><td class="box-bottom">4</td><td class="box-right box-bottom">9</td><td class="box-bottom"><span class="sr-only">Empty</span></td><td class="box-bottom">2</td><td class="box-right box-bottom">5</td><td class="box-bottom"><span class="sr-only">Empty</span></td><td class="box-bottom">8</td><td class="box-bottom">6</td></tr>
+<tr><th scope="row">G</th><td><label><input type="checkbox" value="G1" aria-label="G1, candidate 9"><span aria-hidden="true">9</span></label></td><td>7</td><td class="box-right"><span class="sr-only">Empty</span></td><td><label><input type="checkbox" value="G4" aria-label="G4, candidate 9"><span aria-hidden="true">9</span></label></td><td>1</td><td class="box-right"><span class="sr-only">Empty</span></td><td>4</td><td>5</td><td><label><input type="checkbox" value="G9" aria-label="G9, candidate 9"><span aria-hidden="true">9</span></label></td></tr>
+<tr><th scope="row">H</th><td><span class="sr-only">Empty</span></td><td><label><input type="checkbox" value="H2" aria-label="H2, candidate 9"><span aria-hidden="true">9</span></label></td><td class="box-right"><span class="sr-only">Empty</span></td><td><span class="sr-only">Empty</span></td><td><label><input type="checkbox" value="H5" aria-label="H5, candidate 9"><span aria-hidden="true">9</span></label></td><td class="box-right">4</td><td>7</td><td><label><input type="checkbox" value="H8" aria-label="H8, candidate 9"><span aria-hidden="true">9</span></label></td><td><label><input type="checkbox" value="H9" aria-label="H9, candidate 9"><span aria-hidden="true">9</span></label></td></tr>
+<tr><th scope="row">I</th><td>4</td><td><label><input type="checkbox" value="I2" aria-label="I2, candidate 9"><span aria-hidden="true">9</span></label></td><td class="box-right"><span class="sr-only">Empty</span></td><td><label><input type="checkbox" value="I4" aria-label="I4, candidate 9"><span aria-hidden="true">9</span></label></td><td><label><input type="checkbox" value="I5" aria-label="I5, candidate 9"><span aria-hidden="true">9</span></label></td><td class="box-right"><span class="sr-only">Empty</span></td><td><span class="sr-only">Empty</span></td><td>6</td><td><label><input type="checkbox" value="I9" aria-label="I9, candidate 9"><span aria-hidden="true">9</span></label></td></tr>
+</tbody></table>
+        <p class="xwing-actions"><button type="button" data-xwing-check>Check my pick</button>
+          <button type="button" data-xwing-clear>Clear</button></p>
+        <p data-xwing-result role="status" aria-live="polite"></p>
+      </div>
+      <details><summary>Show full answer</summary>
+        <p>Remove 9 from G4. If A2 is 9, H2 and I2 are blocked so G1 must be 9; if A2 isn’t 9, A4 must be 9. Either way G4 loses 9.</p>
+      </details>
+      <p><a href="/learn/sudoku/candidate-checker/">Try the step-by-step AI solver</a> · <a href="/play/sudoku/?daily9=today">Play today’s 9×9 daily puzzle</a></p>
+    </section>
+    <section aria-labelledby="why-empty-rectangle">
+      <h2 id="why-empty-rectangle">Why this logic works</h2>
+      <ul>
+        <li>In box 7 (rows G–I, cols 1–3), candidate 9 appears only in G1, H2 and I2—all lying on row G or column 2.</li>
+        <li>Row A has a conjugate pair for 9 at A2 and A4.</li>
+        <li>If A2 is 9, column 2 eliminates H2 and I2, forcing G1 to be 9 (blocking G4).</li>
+        <li>If A2 is not 9, row A forces A4 to be 9 (also blocking G4 in column 4). Therefore G4 cannot be 9.</li>
+      </ul>
+    </section>
+    <section class="candidate-faq" aria-labelledby="faq-empty-rectangle">
+      <h2 id="faq-empty-rectangle">Frequently asked questions</h2>
+      <details><summary>Why is it called an Empty Rectangle?</summary><p>If a 3×3 box’s candidates for one digit all fall inside one row and one column, the remaining 2×2 cells inside that box contain zero candidates of that digit—an ‘empty rectangle’.</p></details>
+      <details><summary>Does the box need candidates in both the row and column arm?</summary><p>Normally yes (like G1 and H2/I2 here); if only one line had candidates, a simpler Pointing Pair would already solve it!</p></details>
+      <details><summary>When should I check for Empty Rectangles?</summary><p>Look whenever X-Wings and Two-String Kites run out on expert puzzles, especially for digits with a clear 2-candidate row or column.</p></details>
+    </section>
+    <aside class="lesson-related">
+      <h2>Keep learning</h2>
+      <p><a href="/learn/sudoku/two-string-kite/">Two String Kite</a> · <a href="/learn/sudoku/">Sudoku lessons</a> · <a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">Smart Sudoku iOS app</a></p>
+      <p>Read in another language · <a lang="zh-Hant" hreflang="zh-Hant" href="/learn/sudoku/zh-Hant/empty-rectangle/">繁體中文</a> · <a lang="zh-Hans" hreflang="zh-Hans" href="/learn/sudoku/zh-Hans/empty-rectangle/">简体中文</a> · <a lang="ja" hreflang="ja" href="/learn/sudoku/ja/empty-rectangle/">日本語</a> · <a lang="ko" hreflang="ko" href="/learn/sudoku/ko/empty-rectangle/">한국어</a></p>
+    </aside>
+  </article>
+</main>
+<footer class="shell footer"><span>© 2026 Smart Puzzles</span><nav aria-label="Footer"><a href="/sudoku/">Smart Sudoku App</a><a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">iOS App</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></footer>
+</body></html>

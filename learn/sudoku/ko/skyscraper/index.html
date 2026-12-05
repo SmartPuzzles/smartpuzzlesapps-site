@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>스도쿠 스카이스크레이퍼(Skyscraper) 공략과 실전 연습 | Smart Sudoku</title>
+  <meta name="description" content="실제 9×9 보드로 스카이스크레이퍼 기법을 연습하세요. C행과 H행의 후보 2를 비교해 A9, B9, I8에서 2를 지우는 이유를 확인합니다.">
+  <link rel="canonical" href="https://smartpuzzlesapps.online/learn/sudoku/ko/skyscraper/">
+  <link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/sudoku/skyscraper/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/skyscraper/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/skyscraper/">
+  <link rel="alternate" hreflang="ja" href="https://smartpuzzlesapps.online/learn/sudoku/ja/skyscraper/">
+  <link rel="alternate" hreflang="ko" href="https://smartpuzzlesapps.online/learn/sudoku/ko/skyscraper/">
+  <link rel="alternate" hreflang="x-default" href="https://smartpuzzlesapps.online/learn/sudoku/skyscraper/">
+  <meta name="theme-color" content="#080f1a">
+  <link rel="icon" href="/apps/assets/studio-icon.svg">
+  <script src="/apps/assets/theme.js"></script>
+  <link rel="stylesheet" href="/apps/assets/site.css">
+  <link rel="stylesheet" href="/apps/assets/theme.css">
+  <link rel="stylesheet" href="/learn/assets/lessons.css">
+  <link rel="stylesheet" href="/learn/assets/x-wing-practice.css">
+  <script src="/learn/assets/x-wing-practice.js" defer></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Smart Puzzles">
+  <meta property="og:title" content="스카이스크레이퍼: 어떤 후보 2를 지울 수 있을까요?">
+  <meta property="og:description" content="실제 9×9 보드로 스카이스크레이퍼 기법을 연습하세요. C행과 H행의 후보 2를 비교해 A9, B9, I8에서 2를 지우는 이유를 확인합니다.">
+  <meta property="og:url" content="https://smartpuzzlesapps.online/learn/sudoku/ko/skyscraper/">
+  <meta property="og:image" content="https://smartpuzzlesapps.online/apps/assets/share-sudoku.png">
+  <meta name="google-adsense-account" content="ca-pub-2987859449523053">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "스도쿠 스카이스크레이퍼(Skyscraper) 공략과 실전 연습 | Smart Sudoku", "description": "실제 9×9 보드로 스카이스크레이퍼 기법을 연습하세요. C행과 H행의 후보 2를 비교해 A9, B9, I8에서 2를 지우는 이유를 확인합니다.", "url": "https://smartpuzzlesapps.online/learn/sudoku/ko/skyscraper/", "mainEntityOfPage": "https://smartpuzzlesapps.online/learn/sudoku/ko/skyscraper/", "inLanguage": "ko", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "author": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/ko/"}, "publisher": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/ko/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Smart Puzzles", "item": "https://smartpuzzlesapps.online/apps/ko/"}, {"@type": "ListItem", "position": 2, "name": "스도쿠 풀이", "item": "https://smartpuzzlesapps.online/learn/sudoku/ko/"}, {"@type": "ListItem", "position": 3, "name": "스카이스크레이퍼", "item": "https://smartpuzzlesapps.online/learn/sudoku/ko/skyscraper/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "스도쿠 스카이스크레이퍼란 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "같은 숫자의 후보가 두 칸씩만 남은 두 행(또는 두 열)이 한쪽 줄을 공유할 때, 나머지 두 끝을 모두 보는 칸에서 그 후보를 지우는 기법입니다."}}, {"@type": "Question", "name": "X-윙과 어떤 차이가 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "X-윙은 네 모서리가 직사각형으로 맞지만, 스카이스크레이퍼는 한쪽만 맞고 반대쪽 높이가 다른 비대칭 구조에서도 성립합니다."}}, {"@type": "Question", "name": "같은 보드에서 계속 풀어 볼 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 아래 버튼을 누르면 영상과 같은 메모가 채워진 9×9 보드가 바로 열립니다."}}]}]}</script>
+</head>
+<body>
+<header class="header"><div class="shell nav"><a class="brand" href="/apps/ko/">Smart Puzzles</a><nav class="navlinks" aria-label="Smart Puzzles"><a href="/learn/sudoku/ko/">스도쿠 풀이</a><a href="/play/sudoku/ko/">온라인 플레이</a></nav></div></header>
+<main class="shell lesson-layout">
+  <article class="lesson-article">
+    <p class="breadcrumbs"><a href="/learn/sudoku/ko/">스도쿠 풀이</a> / 스카이스크레이퍼</p>
+    <h1>스카이스크레이퍼: 어떤 후보 2를 지울 수 있을까요?</h1>
+    <p>스카이스크레이퍼는 ‘한쪽만 맞춘 X-윙’에 해당합니다. 두 행에 각각 후보 2가 두 칸씩만 있고 한쪽 열(바닥)을 공유할 때, 어긋난 두 끝(지붕)을 동시에 보는 칸의 2를 지울 수 있습니다.</p>
+    <section id="practice-skyscraper" class="xwing-practice">
+      <h2>스카이스크레이퍼</h2>
+      <p>두 지붕(C8과 H9)을 동시에 보는 후보 2 세 칸을 보드에서 골라 보세요.</p>
+      <p><a class="button" data-reel-play href="/play/sudoku/ko/?puzzle=sudoku-9x9-reel-skyscraper">같은 9×9 퍼즐 열기 (후보 메모 포함)</a></p>
+      <div hidden data-xwing-board data-answer="A9 B9 I8"
+           data-right="정답이에요! A9, B9, I8은 모두 C8과 H9의 영향을 동시에 받으므로 후보 2를 지울 수 있습니다."
+           data-wrong="패턴을 이루는 C6, C8, H6, H9는 그대로 둡니다. C8과 H9를 동시에 보는 세 칸을 찾아보세요."
+           data-count="지울 수 있는 후보 2를 세 개 고른 뒤 확인하세요.">
+        <table aria-label="스카이스크레이퍼 후보 2 연습 보드">
+<thead><tr><th scope="col"><span class="sr-only">행</span></th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead>
+<tbody>
+<tr><th scope="row">A</th><td>7</td><td><label><input type="checkbox" value="A2" aria-label="A2, 후보 2"><span aria-hidden="true">2</span></label></td><td class="box-right">6</td><td>1</td><td><label><input type="checkbox" value="A5" aria-label="A5, 후보 2"><span aria-hidden="true">2</span></label></td><td class="box-right">8</td><td><label><input type="checkbox" value="A7" aria-label="A7, 후보 2"><span aria-hidden="true">2</span></label></td><td>3</td><td><label><input type="checkbox" value="A9" aria-label="A9, 후보 2"><span aria-hidden="true">2</span></label></td></tr>
+<tr><th scope="row">B</th><td>4</td><td><label><input type="checkbox" value="B2" aria-label="B2, 후보 2"><span aria-hidden="true">2</span></label></td><td class="box-right">3</td><td>6</td><td><label><input type="checkbox" value="B5" aria-label="B5, 후보 2"><span aria-hidden="true">2</span></label></td><td class="box-right"><label><input type="checkbox" value="B6" aria-label="B6, 후보 2"><span aria-hidden="true">2</span></label></td><td><label><input type="checkbox" value="B7" aria-label="B7, 후보 2"><span aria-hidden="true">2</span></label></td><td>1</td><td><label><input type="checkbox" value="B9" aria-label="B9, 후보 2"><span aria-hidden="true">2</span></label></td></tr>
+<tr><th scope="row">C</th><td class="box-bottom">5</td><td class="box-bottom">1</td><td class="box-right box-bottom">8</td><td class="box-bottom">4</td><td class="box-bottom">3</td><td class="box-right box-bottom"><label><input type="checkbox" value="C6" aria-label="C6, 후보 2"><span aria-hidden="true">2</span></label></td><td class="box-bottom">9</td><td class="box-bottom"><label><input type="checkbox" value="C8" aria-label="C8, 후보 2"><span aria-hidden="true">2</span></label></td><td class="box-bottom">6</td></tr>
+<tr><th scope="row">D</th><td>6</td><td>3</td><td class="box-right">2</td><td>8</td><td><span class="sr-only">빈칸</span></td><td class="box-right">1</td><td>5</td><td><span class="sr-only">빈칸</span></td><td>9</td></tr>
+<tr><th scope="row">E</th><td>1</td><td>8</td><td class="box-right">5</td><td>2</td><td><span class="sr-only">빈칸</span></td><td class="box-right">9</td><td><span class="sr-only">빈칸</span></td><td>6</td><td><span class="sr-only">빈칸</span></td></tr>
+<tr><th scope="row">F</th><td class="box-bottom">9</td><td class="box-bottom">7</td><td class="box-right box-bottom">4</td><td class="box-bottom">5</td><td class="box-bottom">6</td><td class="box-right box-bottom">3</td><td class="box-bottom"><label><input type="checkbox" value="F7" aria-label="F7, 후보 2"><span aria-hidden="true">2</span></label></td><td class="box-bottom">8</td><td class="box-bottom"><label><input type="checkbox" value="F9" aria-label="F9, 후보 2"><span aria-hidden="true">2</span></label></td></tr>
+<tr><th scope="row">G</th><td>2</td><td>6</td><td class="box-right">1</td><td>9</td><td>8</td><td class="box-right">4</td><td><span class="sr-only">빈칸</span></td><td>5</td><td><span class="sr-only">빈칸</span></td></tr>
+<tr><th scope="row">H</th><td>8</td><td><span class="sr-only">빈칸</span></td><td class="box-right">7</td><td>3</td><td>1</td><td class="box-right"><label><input type="checkbox" value="H6" aria-label="H6, 후보 2"><span aria-hidden="true">2</span></label></td><td>6</td><td>9</td><td><label><input type="checkbox" value="H9" aria-label="H9, 후보 2"><span aria-hidden="true">2</span></label></td></tr>
+<tr><th scope="row">I</th><td>3</td><td><span class="sr-only">빈칸</span></td><td class="box-right">9</td><td>7</td><td><label><input type="checkbox" value="I5" aria-label="I5, 후보 2"><span aria-hidden="true">2</span></label></td><td class="box-right">6</td><td><span class="sr-only">빈칸</span></td><td><label><input type="checkbox" value="I8" aria-label="I8, 후보 2"><span aria-hidden="true">2</span></label></td><td><span class="sr-only">빈칸</span></td></tr>
+</tbody></table>
+        <p class="xwing-actions"><button type="button" data-xwing-check>정답 확인</button>
+          <button type="button" data-xwing-clear>지우기</button></p>
+        <p data-xwing-result role="status" aria-live="polite"></p>
+      </div>
+      <details><summary>정답 해설 보기</summary>
+        <p>A9, B9, I8에서 후보 2를 지웁니다. C8과 H9 중 적어도 한 칸은 반드시 2이기 때문입니다.</p>
+      </details>
+      <p><a href="/learn/sudoku/ko/candidate-checker/">무료 AI 코치 단계별 풀이기 쓰기</a> · <a href="/play/sudoku/ko/?daily9=today">오늘의 9×9 스도쿠 풀기</a></p>
+    </section>
+    <section aria-labelledby="why-skyscraper">
+      <h2 id="why-skyscraper">왜 지울 수 있을까?</h2>
+      <ul>
+        <li>C행에서 2가 들어갈 수 있는 칸은 C6과 C8뿐이며, H행에서는 H6과 H9뿐입니다.</li>
+        <li>C6과 H6은 같은 6열에 있어 둘 다 2가 될 수 없으므로, C8 또는 H9 중 하나 이상이 반드시 2가 됩니다.</li>
+        <li>A9·B9는 오른쪽 위 상자(C8)와 9열(H9)에서, I8은 8열(C8)과 오른쪽 아래 상자(H9)에서 두 지붕을 동시에 봅니다.</li>
+        <li>따라서 A9, B9, I8 모두에서 후보 2를 제거할 수 있습니다.</li>
+      </ul>
+    </section>
+    <section class="candidate-faq" aria-labelledby="faq-skyscraper">
+      <h2 id="faq-skyscraper">자주 묻는 질문</h2>
+      <details><summary>스도쿠 스카이스크레이퍼란 무엇인가요?</summary><p>같은 숫자의 후보가 두 칸씩만 남은 두 행(또는 두 열)이 한쪽 줄을 공유할 때, 나머지 두 끝을 모두 보는 칸에서 그 후보를 지우는 기법입니다.</p></details>
+      <details><summary>X-윙과 어떤 차이가 있나요?</summary><p>X-윙은 네 모서리가 직사각형으로 맞지만, 스카이스크레이퍼는 한쪽만 맞고 반대쪽 높이가 다른 비대칭 구조에서도 성립합니다.</p></details>
+      <details><summary>같은 보드에서 계속 풀어 볼 수 있나요?</summary><p>네, 아래 버튼을 누르면 영상과 같은 메모가 채워진 9×9 보드가 바로 열립니다.</p></details>
+    </section>
+    <aside class="lesson-related">
+      <h2>계속 연습하기</h2>
+      <p><a href="/learn/sudoku/ko/x-wing/">X Wing</a> · <a href="/learn/sudoku/ko/">스도쿠 풀이</a> · <a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">Smart Sudoku iOS 앱</a></p>
+      <p>다른 언어로 읽기 · <a lang="en" hreflang="en" href="/learn/sudoku/skyscraper/">English</a> · <a lang="zh-Hant" hreflang="zh-Hant" href="/learn/sudoku/zh-Hant/skyscraper/">繁體中文</a> · <a lang="zh-Hans" hreflang="zh-Hans" href="/learn/sudoku/zh-Hans/skyscraper/">简体中文</a> · <a lang="ja" hreflang="ja" href="/learn/sudoku/ja/skyscraper/">日本語</a></p>
+    </aside>
+  </article>
+</main>
+<footer class="shell footer"><span>© 2026 Smart Puzzles</span><nav aria-label="Footer"><a href="/sudoku/ko/">Smart Sudoku App</a><a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">iOS App</a><a href="/privacy/">개인정보 처리방침</a><a href="/terms/">이용약관</a></nav></footer>
+</body></html>

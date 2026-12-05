@@ -46,23 +46,23 @@
   </url>
   <url>
     <loc>https://smartpuzzlesapps.online/play/sudoku/</loc>
-    <lastmod>2026-12-04T02:03:05+08:00</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://smartpuzzlesapps.online/play/sudoku/zh-Hant/</loc>
-    <lastmod>2026-12-04T02:03:05+08:00</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://smartpuzzlesapps.online/play/sudoku/zh-Hans/</loc>
-    <lastmod>2026-12-04T02:03:05+08:00</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://smartpuzzlesapps.online/play/sudoku/ja/</loc>
-    <lastmod>2026-12-04T02:03:05+08:00</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://smartpuzzlesapps.online/play/sudoku/ko/</loc>
-    <lastmod>2026-12-04T02:03:05+08:00</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://smartpuzzlesapps.online/play/binairo/</loc>
@@ -166,7 +166,7 @@
   </url>
   <url>
     <loc>https://smartpuzzlesapps.online/learn/sudoku/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://smartpuzzlesapps.online/learn/sudoku/pencil-marks/</loc>
@@ -178,7 +178,7 @@
   </url>
   <url>
     <loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/pencil-marks/</loc>
@@ -230,11 +230,11 @@
   </url>
   <url>
     <loc>https://smartpuzzlesapps.online/learn/sudoku/printable-9x9/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/printable-9x9/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/hidden-single/</loc>
@@ -294,15 +294,15 @@
   </url>
   <url>
     <loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://smartpuzzlesapps.online/learn/sudoku/ja/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://smartpuzzlesapps.online/learn/sudoku/ko/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://smartpuzzlesapps.online/learn/sudoku/naked-pairs/</loc>
@@ -326,7 +326,7 @@
   </url>
   <url>
     <loc>https://smartpuzzlesapps.online/learn/sudoku/ja/printable-9x9/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://smartpuzzlesapps.online/learn/sudoku/ja/x-wing/</loc>
@@ -340,9 +340,18 @@
     <loc>https://smartpuzzlesapps.online/learn/sudoku/ko/x-wing/</loc>
     <lastmod>2026-12-02</lastmod>
   </url>
-  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/printable-9x9/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/ko/printable-9x9/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/swordfish/</loc><lastmod>2026-12-02</lastmod></url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/printable-9x9/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/ko/printable-9x9/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/swordfish/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
   <url>
     <loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/hidden-pairs/</loc>
     <lastmod>2026-12-02</lastmod>
@@ -355,31 +364,216 @@
     <loc>https://smartpuzzlesapps.online/learn/sudoku/ko/hidden-pairs/</loc>
     <lastmod>2026-12-02</lastmod>
   </url>
-  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/swordfish/</loc></url>
-  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/swordfish/</loc></url>
-  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/ja/swordfish/</loc></url>
-  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/ko/swordfish/</loc></url>
-  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/hidden-triple/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/hidden-triple/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/hidden-triple/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/ja/hidden-triple/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/ko/hidden-triple/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/pencil-marks/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/ja/pencil-marks/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/ko/pencil-marks/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/naked-single/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/w-wing/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/w-wing/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/w-wing/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/ja/w-wing/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/ko/w-wing/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/candidate-checker/</loc><lastmod>2026-12-04T06:11:02+08:00</lastmod></url>
-  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/candidate-checker/</loc><lastmod>2026-12-04T06:11:02+08:00</lastmod></url>
-  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/candidate-checker/</loc><lastmod>2026-12-04T06:11:02+08:00</lastmod></url>
-  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/ja/candidate-checker/</loc><lastmod>2026-12-04T06:11:02+08:00</lastmod></url>
-  <url><loc>https://smartpuzzlesapps.online/learn/sudoku/ko/candidate-checker/</loc><lastmod>2026-12-04T06:11:02+08:00</lastmod></url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/swordfish/</loc>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/swordfish/</loc>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/ja/swordfish/</loc>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/ko/swordfish/</loc>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/hidden-triple/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/hidden-triple/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/hidden-triple/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/ja/hidden-triple/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/ko/hidden-triple/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/pencil-marks/</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/ja/pencil-marks/</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/ko/pencil-marks/</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/naked-single/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/w-wing/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/w-wing/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/w-wing/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/ja/w-wing/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/ko/w-wing/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/candidate-checker/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/candidate-checker/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/candidate-checker/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/ja/candidate-checker/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/ko/candidate-checker/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
   <url>
     <loc>https://smartpuzzlesapps.online/watch/sudoku/swordfish/</loc>
     <lastmod>2026-12-04T07:22:15+08:00</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/skyscraper/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/skyscraper/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/skyscraper/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/ja/skyscraper/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/ko/skyscraper/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/two-string-kite/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/two-string-kite/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/two-string-kite/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/ja/two-string-kite/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/ko/two-string-kite/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/simple-coloring/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/simple-coloring/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/simple-coloring/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/ja/simple-coloring/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/ko/simple-coloring/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/naked-quad/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/naked-quad/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/naked-quad/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/ja/naked-quad/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/ko/naked-quad/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/empty-rectangle/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/empty-rectangle/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/empty-rectangle/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/ja/empty-rectangle/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/ko/empty-rectangle/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/remote-pairs/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/remote-pairs/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/remote-pairs/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/ja/remote-pairs/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/ko/remote-pairs/</loc>
+    <lastmod>2026-12-05</lastmod>
   </url>
 </urlset>

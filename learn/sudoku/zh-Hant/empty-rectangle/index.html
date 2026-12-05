@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>數獨空矩形（Empty Rectangle）教學：G4 可以填 9 嗎？｜Smart Sudoku</title>
+  <meta name="description" content="實戰專家級 9×9 棋盤學數獨空矩形。用左下宮（G1、H2、I2）配對 A 行強鏈（A2、A4），一步睇透點解 G4 一定唔係 9。">
+  <link rel="canonical" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/empty-rectangle/">
+  <link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/sudoku/empty-rectangle/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/empty-rectangle/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/empty-rectangle/">
+  <link rel="alternate" hreflang="ja" href="https://smartpuzzlesapps.online/learn/sudoku/ja/empty-rectangle/">
+  <link rel="alternate" hreflang="ko" href="https://smartpuzzlesapps.online/learn/sudoku/ko/empty-rectangle/">
+  <link rel="alternate" hreflang="x-default" href="https://smartpuzzlesapps.online/learn/sudoku/empty-rectangle/">
+  <meta name="theme-color" content="#080f1a">
+  <link rel="icon" href="/apps/assets/studio-icon.svg">
+  <script src="/apps/assets/theme.js"></script>
+  <link rel="stylesheet" href="/apps/assets/site.css">
+  <link rel="stylesheet" href="/apps/assets/theme.css">
+  <link rel="stylesheet" href="/learn/assets/lessons.css">
+  <link rel="stylesheet" href="/learn/assets/x-wing-practice.css">
+  <script src="/learn/assets/x-wing-practice.js" defer></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Smart Puzzles">
+  <meta property="og:title" content="數獨空矩形（Empty Rectangle）：G4 可以填 9 嗎？">
+  <meta property="og:description" content="實戰專家級 9×9 棋盤學數獨空矩形。用左下宮（G1、H2、I2）配對 A 行強鏈（A2、A4），一步睇透點解 G4 一定唔係 9。">
+  <meta property="og:url" content="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/empty-rectangle/">
+  <meta property="og:image" content="https://smartpuzzlesapps.online/apps/assets/share-sudoku.png">
+  <meta name="google-adsense-account" content="ca-pub-2987859449523053">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "數獨空矩形（Empty Rectangle）教學：G4 可以填 9 嗎？｜Smart Sudoku", "description": "實戰專家級 9×9 棋盤學數獨空矩形。用左下宮（G1、H2、I2）配對 A 行強鏈（A2、A4），一步睇透點解 G4 一定唔係 9。", "url": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/empty-rectangle/", "mainEntityOfPage": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/empty-rectangle/", "inLanguage": "zh-Hant", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "author": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/zh-Hant/"}, "publisher": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/zh-Hant/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Smart Puzzles", "item": "https://smartpuzzlesapps.online/apps/zh-Hant/"}, {"@type": "ListItem", "position": 2, "name": "數獨教學", "item": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/"}, {"@type": "ListItem", "position": 3, "name": "空矩形（Empty Rectangle）", "item": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/empty-rectangle/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "點解個名叫「空矩形」？", "acceptedAnswer": {"@type": "Answer", "text": "因為宮內候選數縮埋喺十字架入面，剩下 2×2 四個格仔形成一個完全冇該數字嘅空四方形。"}}, {"@type": "Question", "name": "呢步同 Pointing Pairs 有咩唔同？", "acceptedAnswer": {"@type": "Answer", "text": "Pointing Pairs 全部候選數喺同一條直線；空矩形則橫跨一行加一欄，要靠外面一條強鏈先刪到數。"}}, {"@type": "Question", "name": "可以打開原題喺瀏覽器練習嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以！撳下面條連結直接載入原題同完整筆記。"}}]}]}</script>
+</head>
+<body>
+<header class="header"><div class="shell nav"><a class="brand" href="/apps/zh-Hant/">Smart Puzzles</a><nav class="navlinks" aria-label="Smart Puzzles"><a href="/learn/sudoku/zh-Hant/">數獨教學</a><a href="/play/sudoku/zh-Hant/">玩數獨</a></nav></div></header>
+<main class="shell lesson-layout">
+  <article class="lesson-article">
+    <p class="breadcrumbs"><a href="/learn/sudoku/zh-Hant/">數獨教學</a> / 空矩形（Empty Rectangle）</p>
+    <h1>數獨空矩形（Empty Rectangle）：G4 可以填 9 嗎？</h1>
+    <p>當一個九宮格內某個候選數只集中喺「一行加一欄」嘅十字架入面，宮入面其餘 2×2 四格完全冇呢個候選數，就叫做空矩形。配搭宮外一條只得兩格嘅強鏈，就可以刪走十字架延伸交叉點嘅候選數。</p>
+    <section id="practice-empty-rectangle" class="xwing-practice">
+      <h2>空矩形（Empty Rectangle）</h2>
+      <p>睇左下角第 7 宮，候選 9 只喺 G1、H2、I2；而 A 橫行只得 A2、A4 可以填 9。揀出一定要擦走候選 9 嘅格。</p>
+      <p><a class="button" data-reel-play href="/play/sudoku/zh-Hant/?puzzle=sudoku-9x9-reel-empty-rectangle">打開同一盤 9×9 原題（已載入筆記）</a></p>
+      <div hidden data-xwing-board data-answer="G4"
+           data-right="完全啱晒！無論 A2 係 9 逼出 G1=9，定係 A4=9，G4 都絕對填唔到 9。"
+           data-wrong="從 G1（G 行）同 A4（第 4 欄）各引一條線出嚟，交叉點係邊一格？"
+           data-count="請先揀一格要刪 9 嘅格。">
+        <table aria-label="數獨空矩形候選數 9 練習棋盤">
+<thead><tr><th scope="col"><span class="sr-only">行</span></th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead>
+<tbody>
+<tr><th scope="row">A</th><td>5</td><td><label><input type="checkbox" value="A2" aria-label="A2, 候選數 9"><span aria-hidden="true">9</span></label></td><td class="box-right">7</td><td><label><input type="checkbox" value="A4" aria-label="A4, 候選數 9"><span aria-hidden="true">9</span></label></td><td>3</td><td class="box-right"><span class="sr-only">空格</span></td><td>6</td><td>4</td><td>2</td></tr>
+<tr><th scope="row">B</th><td><label><input type="checkbox" value="B1" aria-label="B1, 候選數 9"><span aria-hidden="true">9</span></label></td><td>2</td><td class="box-right">3</td><td>4</td><td>5</td><td class="box-right"><span class="sr-only">空格</span></td><td>8</td><td>1</td><td><label><input type="checkbox" value="B9" aria-label="B9, 候選數 9"><span aria-hidden="true">9</span></label></td></tr>
+<tr><th scope="row">C</th><td class="box-bottom"><label><input type="checkbox" value="C1" aria-label="C1, 候選數 9"><span aria-hidden="true">9</span></label></td><td class="box-bottom"><label><input type="checkbox" value="C2" aria-label="C2, 候選數 9"><span aria-hidden="true">9</span></label></td><td class="box-right box-bottom">4</td><td class="box-bottom"><label><input type="checkbox" value="C4" aria-label="C4, 候選數 9"><span aria-hidden="true">9</span></label></td><td class="box-bottom"><label><input type="checkbox" value="C5" aria-label="C5, 候選數 9"><span aria-hidden="true">9</span></label></td><td class="box-right box-bottom">2</td><td class="box-bottom">5</td><td class="box-bottom"><label><input type="checkbox" value="C8" aria-label="C8, 候選數 9"><span aria-hidden="true">9</span></label></td><td class="box-bottom"><label><input type="checkbox" value="C9" aria-label="C9, 候選數 9"><span aria-hidden="true">9</span></label></td></tr>
+<tr><th scope="row">D</th><td><span class="sr-only">空格</span></td><td>5</td><td class="box-right"><span class="sr-only">空格</span></td><td>8</td><td>7</td><td class="box-right">9</td><td><span class="sr-only">空格</span></td><td><span class="sr-only">空格</span></td><td>4</td></tr>
+<tr><th scope="row">E</th><td><span class="sr-only">空格</span></td><td><span class="sr-only">空格</span></td><td class="box-right"><span class="sr-only">空格</span></td><td><span class="sr-only">空格</span></td><td>4</td><td class="box-right"><span class="sr-only">空格</span></td><td>9</td><td>7</td><td>5</td></tr>
+<tr><th scope="row">F</th><td class="box-bottom">7</td><td class="box-bottom">4</td><td class="box-right box-bottom">9</td><td class="box-bottom"><span class="sr-only">空格</span></td><td class="box-bottom">2</td><td class="box-right box-bottom">5</td><td class="box-bottom"><span class="sr-only">空格</span></td><td class="box-bottom">8</td><td class="box-bottom">6</td></tr>
+<tr><th scope="row">G</th><td><label><input type="checkbox" value="G1" aria-label="G1, 候選數 9"><span aria-hidden="true">9</span></label></td><td>7</td><td class="box-right"><span class="sr-only">空格</span></td><td><label><input type="checkbox" value="G4" aria-label="G4, 候選數 9"><span aria-hidden="true">9</span></label></td><td>1</td><td class="box-right"><span class="sr-only">空格</span></td><td>4</td><td>5</td><td><label><input type="checkbox" value="G9" aria-label="G9, 候選數 9"><span aria-hidden="true">9</span></label></td></tr>
+<tr><th scope="row">H</th><td><span class="sr-only">空格</span></td><td><label><input type="checkbox" value="H2" aria-label="H2, 候選數 9"><span aria-hidden="true">9</span></label></td><td class="box-right"><span class="sr-only">空格</span></td><td><span class="sr-only">空格</span></td><td><label><input type="checkbox" value="H5" aria-label="H5, 候選數 9"><span aria-hidden="true">9</span></label></td><td class="box-right">4</td><td>7</td><td><label><input type="checkbox" value="H8" aria-label="H8, 候選數 9"><span aria-hidden="true">9</span></label></td><td><label><input type="checkbox" value="H9" aria-label="H9, 候選數 9"><span aria-hidden="true">9</span></label></td></tr>
+<tr><th scope="row">I</th><td>4</td><td><label><input type="checkbox" value="I2" aria-label="I2, 候選數 9"><span aria-hidden="true">9</span></label></td><td class="box-right"><span class="sr-only">空格</span></td><td><label><input type="checkbox" value="I4" aria-label="I4, 候選數 9"><span aria-hidden="true">9</span></label></td><td><label><input type="checkbox" value="I5" aria-label="I5, 候選數 9"><span aria-hidden="true">9</span></label></td><td class="box-right"><span class="sr-only">空格</span></td><td><span class="sr-only">空格</span></td><td>6</td><td><label><input type="checkbox" value="I9" aria-label="I9, 候選數 9"><span aria-hidden="true">9</span></label></td></tr>
+</tbody></table>
+        <p class="xwing-actions"><button type="button" data-xwing-check>核對選擇</button>
+          <button type="button" data-xwing-clear>清除選擇</button></p>
+        <p data-xwing-result role="status" aria-live="polite"></p>
+      </div>
+      <details><summary>睇完整解答</summary>
+        <p>擦走 G4 嘅候選數 9。</p>
+      </details>
+      <p><a href="/learn/sudoku/zh-Hant/candidate-checker/">用免費 AI 教練分步求解器</a> · <a href="/play/sudoku/zh-Hant/?daily9=today">玩今日 9×9 每日數獨</a></p>
+    </section>
+    <section aria-labelledby="why-empty-rectangle">
+      <h2 id="why-empty-rectangle">推理步驟詳解</h2>
+      <ul>
+        <li>左下角第 7 宮入面，候選 9 只可以出現喺 G1（G 行）同 H2、I2（第 2 欄）。</li>
+        <li>A 橫行就只得 A2 同 A4 兩格有 9。</li>
+        <li>假設 A2=9：第 2 欄會排除 H2 同 I2，第 7 宮只能喺 G1 填 9，G4 唔可以填 9。</li>
+        <li>假設 A2≠9：A 橫行逼使 A4=9，同喺第 4 欄嘅 G4 同樣唔可以填 9。</li>
+      </ul>
+    </section>
+    <section class="candidate-faq" aria-labelledby="faq-empty-rectangle">
+      <h2 id="faq-empty-rectangle">常見問題</h2>
+      <details><summary>點解個名叫「空矩形」？</summary><p>因為宮內候選數縮埋喺十字架入面，剩下 2×2 四個格仔形成一個完全冇該數字嘅空四方形。</p></details>
+      <details><summary>呢步同 Pointing Pairs 有咩唔同？</summary><p>Pointing Pairs 全部候選數喺同一條直線；空矩形則橫跨一行加一欄，要靠外面一條強鏈先刪到數。</p></details>
+      <details><summary>可以打開原題喺瀏覽器練習嗎？</summary><p>可以！撳下面條連結直接載入原題同完整筆記。</p></details>
+    </section>
+    <aside class="lesson-related">
+      <h2>繼續學習</h2>
+      <p><a href="/learn/sudoku/zh-Hant/two-string-kite/">Two String Kite</a> · <a href="/learn/sudoku/zh-Hant/">數獨教學</a> · <a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">Smart Sudoku iOS App</a></p>
+      <p>切換語言 · <a lang="en" hreflang="en" href="/learn/sudoku/empty-rectangle/">English</a> · <a lang="zh-Hans" hreflang="zh-Hans" href="/learn/sudoku/zh-Hans/empty-rectangle/">简体中文</a> · <a lang="ja" hreflang="ja" href="/learn/sudoku/ja/empty-rectangle/">日本語</a> · <a lang="ko" hreflang="ko" href="/learn/sudoku/ko/empty-rectangle/">한국어</a></p>
+    </aside>
+  </article>
+</main>
+<footer class="shell footer"><span>© 2026 Smart Puzzles</span><nav aria-label="Footer"><a href="/sudoku/zh-Hant/">Smart Sudoku App</a><a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">iOS App</a><a href="/privacy/">私隱政策</a><a href="/terms/">使用條款</a></nav></footer>
+</body></html>

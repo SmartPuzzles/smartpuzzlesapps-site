@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>스도쿠 투 스트링 카이트 공략｜I4에서 2를 지우는 이유 | Smart Sudoku</title>
+  <meta name="description" content="F행과 7열의 강한 링크를 6번째 상자로 연결하는 투 스트링 카이트 실전 가이드. 보드에서 직접 I4의 후보 2를 찾아 확인해 보세요.">
+  <link rel="canonical" href="https://smartpuzzlesapps.online/learn/sudoku/ko/two-string-kite/">
+  <link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/sudoku/two-string-kite/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/two-string-kite/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/two-string-kite/">
+  <link rel="alternate" hreflang="ja" href="https://smartpuzzlesapps.online/learn/sudoku/ja/two-string-kite/">
+  <link rel="alternate" hreflang="ko" href="https://smartpuzzlesapps.online/learn/sudoku/ko/two-string-kite/">
+  <link rel="alternate" hreflang="x-default" href="https://smartpuzzlesapps.online/learn/sudoku/two-string-kite/">
+  <meta name="theme-color" content="#080f1a">
+  <link rel="icon" href="/apps/assets/studio-icon.svg">
+  <script src="/apps/assets/theme.js"></script>
+  <link rel="stylesheet" href="/apps/assets/site.css">
+  <link rel="stylesheet" href="/apps/assets/theme.css">
+  <link rel="stylesheet" href="/learn/assets/lessons.css">
+  <link rel="stylesheet" href="/learn/assets/x-wing-practice.css">
+  <script src="/learn/assets/x-wing-practice.js" defer></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Smart Puzzles">
+  <meta property="og:title" content="투 스트링 카이트: I4에 2가 들어갈까요?">
+  <meta property="og:description" content="F행과 7열의 강한 링크를 6번째 상자로 연결하는 투 스트링 카이트 실전 가이드. 보드에서 직접 I4의 후보 2를 찾아 확인해 보세요.">
+  <meta property="og:url" content="https://smartpuzzlesapps.online/learn/sudoku/ko/two-string-kite/">
+  <meta property="og:image" content="https://smartpuzzlesapps.online/apps/assets/share-sudoku.png">
+  <meta name="google-adsense-account" content="ca-pub-2987859449523053">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "스도쿠 투 스트링 카이트 공략｜I4에서 2를 지우는 이유 | Smart Sudoku", "description": "F행과 7열의 강한 링크를 6번째 상자로 연결하는 투 스트링 카이트 실전 가이드. 보드에서 직접 I4의 후보 2를 찾아 확인해 보세요.", "url": "https://smartpuzzlesapps.online/learn/sudoku/ko/two-string-kite/", "mainEntityOfPage": "https://smartpuzzlesapps.online/learn/sudoku/ko/two-string-kite/", "inLanguage": "ko", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "author": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/ko/"}, "publisher": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/ko/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Smart Puzzles", "item": "https://smartpuzzlesapps.online/apps/ko/"}, {"@type": "ListItem", "position": 2, "name": "스도쿠 풀이", "item": "https://smartpuzzlesapps.online/learn/sudoku/ko/"}, {"@type": "ListItem", "position": 3, "name": "투 스트링 카이트", "item": "https://smartpuzzlesapps.online/learn/sudoku/ko/two-string-kite/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "투 스트링 카이트는 어떻게 찾나요?", "acceptedAnswer": {"@type": "Answer", "text": "같은 숫자의 후보가 정확히 두 칸씩 남은 행 하나와 열 하나를 짝지어, 각각의 한 칸이 같은 3×3 상자에 겹치는지 확인합니다."}}, {"@type": "Question", "name": "스카이스크레이퍼와 다른 점은 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "스카이스크레이퍼는 같은 방향(행 두 개 또는 열 두 개)을 쓰지만, 투 스트링 카이트는 행 하나와 열 하나를 상자로 잇는 것이 특징입니다."}}, {"@type": "Question", "name": "같은 퍼즐을 웹에서 이어 풀 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 아래 버튼을 누르면 후보 메모가 채워진 원본 9×9 보드로 바로 이동합니다."}}]}]}</script>
+</head>
+<body>
+<header class="header"><div class="shell nav"><a class="brand" href="/apps/ko/">Smart Puzzles</a><nav class="navlinks" aria-label="Smart Puzzles"><a href="/learn/sudoku/ko/">스도쿠 풀이</a><a href="/play/sudoku/ko/">온라인 플레이</a></nav></div></header>
+<main class="shell lesson-layout">
+  <article class="lesson-article">
+    <p class="breadcrumbs"><a href="/learn/sudoku/ko/">스도쿠 풀이</a> / 투 스트링 카이트</p>
+    <h1>투 스트링 카이트: I4에 2가 들어갈까요?</h1>
+    <p>투 스트링 카이트는 같은 숫자의 행 강한 링크와 열 강한 링크가 하나의 3×3 상자 안에서 만날 때 성립합니다. 바깥쪽 두 끝이 교차하는 칸에서 해당 후보를 지울 수 있습니다.</p>
+    <section id="practice-two-string-kite" class="xwing-practice">
+      <h2>투 스트링 카이트</h2>
+      <p>F행(F4, F9)과 7열(D7, I7)을 연결해 후보 2를 지울 수 있는 한 칸을 골라 보세요.</p>
+      <p><a class="button" data-reel-play href="/play/sudoku/ko/?puzzle=sudoku-9x9-reel-two-string-kite-i4">같은 9×9 퍼즐 열기 (후보 메모 포함)</a></p>
+      <div hidden data-xwing-board data-answer="I4"
+           data-right="정답입니다! F9와 D7이 같은 상자에 있으므로 F4 또는 I7 중 하나는 반드시 2가 되어 I4의 2를 지울 수 있습니다."
+           data-wrong="F4와 같은 4열에 있고 I7과 같은 I행에 있는 교차 칸을 찾으면 됩니다."
+           data-count="지울 수 있는 한 칸을 선택한 뒤 확인하세요.">
+        <table aria-label="투 스트링 카이트 후보 2 연습 보드">
+<thead><tr><th scope="col"><span class="sr-only">행</span></th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead>
+<tbody>
+<tr><th scope="row">A</th><td><span class="sr-only">빈칸</span></td><td><span class="sr-only">빈칸</span></td><td class="box-right"><span class="sr-only">빈칸</span></td><td><span class="sr-only">빈칸</span></td><td><span class="sr-only">빈칸</span></td><td class="box-right">9</td><td><span class="sr-only">빈칸</span></td><td>2</td><td>3</td></tr>
+<tr><th scope="row">B</th><td><span class="sr-only">빈칸</span></td><td>5</td><td class="box-right"><label><input type="checkbox" value="B3" aria-label="B3, 후보 2"><span aria-hidden="true">2</span></label></td><td><label><input type="checkbox" value="B4" aria-label="B4, 후보 2"><span aria-hidden="true">2</span></label></td><td><label><input type="checkbox" value="B5" aria-label="B5, 후보 2"><span aria-hidden="true">2</span></label></td><td class="box-right"><label><input type="checkbox" value="B6" aria-label="B6, 후보 2"><span aria-hidden="true">2</span></label></td><td><span class="sr-only">빈칸</span></td><td><span class="sr-only">빈칸</span></td><td><span class="sr-only">빈칸</span></td></tr>
+<tr><th scope="row">C</th><td class="box-bottom">9</td><td class="box-bottom"><label><input type="checkbox" value="C2" aria-label="C2, 후보 2"><span aria-hidden="true">2</span></label></td><td class="box-right box-bottom">7</td><td class="box-bottom"><label><input type="checkbox" value="C4" aria-label="C4, 후보 2"><span aria-hidden="true">2</span></label></td><td class="box-bottom"><label><input type="checkbox" value="C5" aria-label="C5, 후보 2"><span aria-hidden="true">2</span></label></td><td class="box-right box-bottom"><label><input type="checkbox" value="C6" aria-label="C6, 후보 2"><span aria-hidden="true">2</span></label></td><td class="box-bottom"><span class="sr-only">빈칸</span></td><td class="box-bottom"><span class="sr-only">빈칸</span></td><td class="box-bottom">4</td></tr>
+<tr><th scope="row">D</th><td><span class="sr-only">빈칸</span></td><td><span class="sr-only">빈칸</span></td><td class="box-right"><span class="sr-only">빈칸</span></td><td><label><input type="checkbox" value="D4" aria-label="D4, 후보 2"><span aria-hidden="true">2</span></label></td><td><label><input type="checkbox" value="D5" aria-label="D5, 후보 2"><span aria-hidden="true">2</span></label></td><td class="box-right"><label><input type="checkbox" value="D6" aria-label="D6, 후보 2"><span aria-hidden="true">2</span></label></td><td><label><input type="checkbox" value="D7" aria-label="D7, 후보 2"><span aria-hidden="true">2</span></label></td><td>3</td><td>9</td></tr>
+<tr><th scope="row">E</th><td>2</td><td><span class="sr-only">빈칸</span></td><td class="box-right"><span class="sr-only">빈칸</span></td><td><span class="sr-only">빈칸</span></td><td>1</td><td class="box-right"><span class="sr-only">빈칸</span></td><td>4</td><td><span class="sr-only">빈칸</span></td><td><span class="sr-only">빈칸</span></td></tr>
+<tr><th scope="row">F</th><td class="box-bottom"><span class="sr-only">빈칸</span></td><td class="box-bottom"><span class="sr-only">빈칸</span></td><td class="box-right box-bottom"><span class="sr-only">빈칸</span></td><td class="box-bottom"><label><input type="checkbox" value="F4" aria-label="F4, 후보 2"><span aria-hidden="true">2</span></label></td><td class="box-bottom">5</td><td class="box-right box-bottom">4</td><td class="box-bottom">6</td><td class="box-bottom"><span class="sr-only">빈칸</span></td><td class="box-bottom"><label><input type="checkbox" value="F9" aria-label="F9, 후보 2"><span aria-hidden="true">2</span></label></td></tr>
+<tr><th scope="row">G</th><td>8</td><td>4</td><td class="box-right"><label><input type="checkbox" value="G3" aria-label="G3, 후보 2"><span aria-hidden="true">2</span></label></td><td><label><input type="checkbox" value="G4" aria-label="G4, 후보 2"><span aria-hidden="true">2</span></label></td><td><label><input type="checkbox" value="G5" aria-label="G5, 후보 2"><span aria-hidden="true">2</span></label></td><td class="box-right">7</td><td>1</td><td><span class="sr-only">빈칸</span></td><td>5</td></tr>
+<tr><th scope="row">H</th><td><span class="sr-only">빈칸</span></td><td>6</td><td class="box-right"><label><input type="checkbox" value="H3" aria-label="H3, 후보 2"><span aria-hidden="true">2</span></label></td><td><label><input type="checkbox" value="H4" aria-label="H4, 후보 2"><span aria-hidden="true">2</span></label></td><td><label><input type="checkbox" value="H5" aria-label="H5, 후보 2"><span aria-hidden="true">2</span></label></td><td class="box-right"><label><input type="checkbox" value="H6" aria-label="H6, 후보 2"><span aria-hidden="true">2</span></label></td><td>3</td><td><span class="sr-only">빈칸</span></td><td><label><input type="checkbox" value="H9" aria-label="H9, 후보 2"><span aria-hidden="true">2</span></label></td></tr>
+<tr><th scope="row">I</th><td><span class="sr-only">빈칸</span></td><td><label><input type="checkbox" value="I2" aria-label="I2, 후보 2"><span aria-hidden="true">2</span></label></td><td class="box-right">3</td><td><label><input type="checkbox" value="I4" aria-label="I4, 후보 2"><span aria-hidden="true">2</span></label></td><td>8</td><td class="box-right"><label><input type="checkbox" value="I6" aria-label="I6, 후보 2"><span aria-hidden="true">2</span></label></td><td><label><input type="checkbox" value="I7" aria-label="I7, 후보 2"><span aria-hidden="true">2</span></label></td><td><span class="sr-only">빈칸</span></td><td><label><input type="checkbox" value="I9" aria-label="I9, 후보 2"><span aria-hidden="true">2</span></label></td></tr>
+</tbody></table>
+        <p class="xwing-actions"><button type="button" data-xwing-check>정답 확인</button>
+          <button type="button" data-xwing-clear>지우기</button></p>
+        <p data-xwing-result role="status" aria-live="polite"></p>
+      </div>
+      <details><summary>정답 해설 보기</summary>
+        <p>I4에서 후보 2를 지웁니다. F9가 2면 I7=2, F9가 2가 아니면 F4=2이므로 어느 쪽이든 I4에는 2가 들어갈 수 없습니다.</p>
+      </details>
+      <p><a href="/learn/sudoku/ko/candidate-checker/">무료 AI 코치 단계별 풀이기 쓰기</a> · <a href="/play/sudoku/ko/?daily9=today">오늘의 9×9 스도쿠 풀기</a></p>
+    </section>
+    <section aria-labelledby="why-two-string-kite">
+      <h2 id="why-two-string-kite">왜 지울 수 있을까?</h2>
+      <ul>
+        <li>F행에서 후보 2는 F4와 F9 두 곳뿐이고, 7열에서는 D7과 I7 두 곳뿐입니다.</li>
+        <li>F9와 D7은 같은 오른쪽 중간 상자에 속하므로 동시에 2가 될 수 없습니다.</li>
+        <li>둘 중 하나는 2가 아니므로 바깥쪽 끝인 F4 또는 I7 중 적어도 하나는 반드시 2입니다.</li>
+        <li>I4는 F4와 같은 열, I7과 같은 행에 있어 어느 경우든 2를 제거할 수 있습니다.</li>
+      </ul>
+    </section>
+    <section class="candidate-faq" aria-labelledby="faq-two-string-kite">
+      <h2 id="faq-two-string-kite">자주 묻는 질문</h2>
+      <details><summary>투 스트링 카이트는 어떻게 찾나요?</summary><p>같은 숫자의 후보가 정확히 두 칸씩 남은 행 하나와 열 하나를 짝지어, 각각의 한 칸이 같은 3×3 상자에 겹치는지 확인합니다.</p></details>
+      <details><summary>스카이스크레이퍼와 다른 점은 무엇인가요?</summary><p>스카이스크레이퍼는 같은 방향(행 두 개 또는 열 두 개)을 쓰지만, 투 스트링 카이트는 행 하나와 열 하나를 상자로 잇는 것이 특징입니다.</p></details>
+      <details><summary>같은 퍼즐을 웹에서 이어 풀 수 있나요?</summary><p>네, 아래 버튼을 누르면 후보 메모가 채워진 원본 9×9 보드로 바로 이동합니다.</p></details>
+    </section>
+    <aside class="lesson-related">
+      <h2>계속 연습하기</h2>
+      <p><a href="/learn/sudoku/ko/skyscraper/">Skyscraper</a> · <a href="/learn/sudoku/ko/">스도쿠 풀이</a> · <a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">Smart Sudoku iOS 앱</a></p>
+      <p>다른 언어로 읽기 · <a lang="en" hreflang="en" href="/learn/sudoku/two-string-kite/">English</a> · <a lang="zh-Hant" hreflang="zh-Hant" href="/learn/sudoku/zh-Hant/two-string-kite/">繁體中文</a> · <a lang="zh-Hans" hreflang="zh-Hans" href="/learn/sudoku/zh-Hans/two-string-kite/">简体中文</a> · <a lang="ja" hreflang="ja" href="/learn/sudoku/ja/two-string-kite/">日本語</a></p>
+    </aside>
+  </article>
+</main>
+<footer class="shell footer"><span>© 2026 Smart Puzzles</span><nav aria-label="Footer"><a href="/sudoku/ko/">Smart Sudoku App</a><a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">iOS App</a><a href="/privacy/">개인정보 처리방침</a><a href="/terms/">이용약관</a></nav></footer>
+</body></html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sudoku Skyscraper Technique: Spot and Eliminate 2s | Smart Sudoku</title>
+  <meta name="description" content="Learn how the Sudoku Skyscraper strategy works on a real 9×9 board. Compare rows C and H on candidate 2 to see why A9, B9 and I8 lose 2.">
+  <link rel="canonical" href="https://smartpuzzlesapps.online/learn/sudoku/skyscraper/">
+  <link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/sudoku/skyscraper/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/skyscraper/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/skyscraper/">
+  <link rel="alternate" hreflang="ja" href="https://smartpuzzlesapps.online/learn/sudoku/ja/skyscraper/">
+  <link rel="alternate" hreflang="ko" href="https://smartpuzzlesapps.online/learn/sudoku/ko/skyscraper/">
+  <link rel="alternate" hreflang="x-default" href="https://smartpuzzlesapps.online/learn/sudoku/skyscraper/">
+  <meta name="theme-color" content="#080f1a">
+  <link rel="icon" href="/apps/assets/studio-icon.svg">
+  <script src="/apps/assets/theme.js"></script>
+  <link rel="stylesheet" href="/apps/assets/site.css">
+  <link rel="stylesheet" href="/apps/assets/theme.css">
+  <link rel="stylesheet" href="/learn/assets/lessons.css">
+  <link rel="stylesheet" href="/learn/assets/x-wing-practice.css">
+  <script src="/learn/assets/x-wing-practice.js" defer></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Smart Puzzles">
+  <meta property="og:title" content="Sudoku Skyscraper: which candidate 2s can go?">
+  <meta property="og:description" content="Learn how the Sudoku Skyscraper strategy works on a real 9×9 board. Compare rows C and H on candidate 2 to see why A9, B9 and I8 lose 2.">
+  <meta property="og:url" content="https://smartpuzzlesapps.online/learn/sudoku/skyscraper/">
+  <meta property="og:image" content="https://smartpuzzlesapps.online/apps/assets/share-sudoku.png">
+  <meta name="google-adsense-account" content="ca-pub-2987859449523053">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Sudoku Skyscraper Technique: Spot and Eliminate 2s | Smart Sudoku", "description": "Learn how the Sudoku Skyscraper strategy works on a real 9×9 board. Compare rows C and H on candidate 2 to see why A9, B9 and I8 lose 2.", "url": "https://smartpuzzlesapps.online/learn/sudoku/skyscraper/", "mainEntityOfPage": "https://smartpuzzlesapps.online/learn/sudoku/skyscraper/", "inLanguage": "en", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "author": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/"}, "publisher": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Smart Puzzles", "item": "https://smartpuzzlesapps.online/apps/"}, {"@type": "ListItem", "position": 2, "name": "Sudoku lessons", "item": "https://smartpuzzlesapps.online/learn/sudoku/"}, {"@type": "ListItem", "position": 3, "name": "Skyscraper", "item": "https://smartpuzzlesapps.online/learn/sudoku/skyscraper/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a Skyscraper in Sudoku?", "acceptedAnswer": {"@type": "Answer", "text": "A Skyscraper is a single-digit Turbot Fish chain built from two conjugate pairs (rows or columns) that share one base line while their second endpoints land in different lines."}}, {"@type": "Question", "name": "How is a Skyscraper different from an X-Wing?", "acceptedAnswer": {"@type": "Answer", "text": "In an X-Wing, both pairs align across two shared columns and two shared rows cleanly. In a Skyscraper, only one column aligns (the base) and the other two ends (the roofs) are offset, eliminating candidates that see both roofs."}}, {"@type": "Question", "name": "Can I practise Skyscraper eliminations interactively?", "acceptedAnswer": {"@type": "Answer", "text": "Yes—check three cells right on the board above or open the exact 9×9 puzzle with preset pencil marks in your browser."}}]}]}</script>
+</head>
+<body>
+<header class="header"><div class="shell nav"><a class="brand" href="/apps/">Smart Puzzles</a><nav class="navlinks" aria-label="Smart Puzzles"><a href="/learn/sudoku/">Sudoku lessons</a><a href="/play/sudoku/">Practise online</a></nav></div></header>
+<main class="shell lesson-layout">
+  <article class="lesson-article">
+    <p class="breadcrumbs"><a href="/learn/sudoku/">Sudoku lessons</a> / Skyscraper</p>
+    <h1>Sudoku Skyscraper: which candidate 2s can go?</h1>
+    <p>A Skyscraper is a single-digit pattern that looks like an almost-X-Wing. Two rows each have only two candidate 2s, sharing one aligned column as the base while their other two ends act as uneven roofs.</p>
+    <section id="practice-skyscraper" class="xwing-practice">
+      <h2>Skyscraper</h2>
+      <p>Select the three candidate 2s on rows outside C and H that are seen by both roofs (C8 and H9).</p>
+      <p><a class="button" data-reel-play href="/play/sudoku/?puzzle=sudoku-9x9-reel-skyscraper">Open this exact 9×9 puzzle with pencil marks</a></p>
+      <div hidden data-xwing-board data-answer="A9 B9 I8"
+           data-right="Correct! Any cell seeing both C8 and H9 cannot hold a 2, so A9, B9 and I8 lose their candidate 2."
+           data-wrong="Keep the four pattern cells (C6, C8, H6, H9) untouched. Look for three candidate 2s that see both C8 and H9."
+           data-count="Select all three candidate 2s to eliminate, then check.">
+        <table aria-label="Skyscraper Sudoku practice board showing candidate 2s">
+<thead><tr><th scope="col"><span class="sr-only">Row</span></th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead>
+<tbody>
+<tr><th scope="row">A</th><td>7</td><td><label><input type="checkbox" value="A2" aria-label="A2, candidate 2"><span aria-hidden="true">2</span></label></td><td class="box-right">6</td><td>1</td><td><label><input type="checkbox" value="A5" aria-label="A5, candidate 2"><span aria-hidden="true">2</span></label></td><td class="box-right">8</td><td><label><input type="checkbox" value="A7" aria-label="A7, candidate 2"><span aria-hidden="true">2</span></label></td><td>3</td><td><label><input type="checkbox" value="A9" aria-label="A9, candidate 2"><span aria-hidden="true">2</span></label></td></tr>
+<tr><th scope="row">B</th><td>4</td><td><label><input type="checkbox" value="B2" aria-label="B2, candidate 2"><span aria-hidden="true">2</span></label></td><td class="box-right">3</td><td>6</td><td><label><input type="checkbox" value="B5" aria-label="B5, candidate 2"><span aria-hidden="true">2</span></label></td><td class="box-right"><label><input type="checkbox" value="B6" aria-label="B6, candidate 2"><span aria-hidden="true">2</span></label></td><td><label><input type="checkbox" value="B7" aria-label="B7, candidate 2"><span aria-hidden="true">2</span></label></td><td>1</td><td><label><input type="checkbox" value="B9" aria-label="B9, candidate 2"><span aria-hidden="true">2</span></label></td></tr>
+<tr><th scope="row">C</th><td class="box-bottom">5</td><td class="box-bottom">1</td><td class="box-right box-bottom">8</td><td class="box-bottom">4</td><td class="box-bottom">3</td><td class="box-right box-bottom"><label><input type="checkbox" value="C6" aria-label="C6, candidate 2"><span aria-hidden="true">2</span></label></td><td class="box-bottom">9</td><td class="box-bottom"><label><input type="checkbox" value="C8" aria-label="C8, candidate 2"><span aria-hidden="true">2</span></label></td><td class="box-bottom">6</td></tr>
+<tr><th scope="row">D</th><td>6</td><td>3</td><td class="box-right">2</td><td>8</td><td><span class="sr-only">Empty</span></td><td class="box-right">1</td><td>5</td><td><span class="sr-only">Empty</span></td><td>9</td></tr>
+<tr><th scope="row">E</th><td>1</td><td>8</td><td class="box-right">5</td><td>2</td><td><span class="sr-only">Empty</span></td><td class="box-right">9</td><td><span class="sr-only">Empty</span></td><td>6</td><td><span class="sr-only">Empty</span></td></tr>
+<tr><th scope="row">F</th><td class="box-bottom">9</td><td class="box-bottom">7</td><td class="box-right box-bottom">4</td><td class="box-bottom">5</td><td class="box-bottom">6</td><td class="box-right box-bottom">3</td><td class="box-bottom"><label><input type="checkbox" value="F7" aria-label="F7, candidate 2"><span aria-hidden="true">2</span></label></td><td class="box-bottom">8</td><td class="box-bottom"><label><input type="checkbox" value="F9" aria-label="F9, candidate 2"><span aria-hidden="true">2</span></label></td></tr>
+<tr><th scope="row">G</th><td>2</td><td>6</td><td class="box-right">1</td><td>9</td><td>8</td><td class="box-right">4</td><td><span class="sr-only">Empty</span></td><td>5</td><td><span class="sr-only">Empty</span></td></tr>
+<tr><th scope="row">H</th><td>8</td><td><span class="sr-only">Empty</span></td><td class="box-right">7</td><td>3</td><td>1</td><td class="box-right"><label><input type="checkbox" value="H6" aria-label="H6, candidate 2"><span aria-hidden="true">2</span></label></td><td>6</td><td>9</td><td><label><input type="checkbox" value="H9" aria-label="H9, candidate 2"><span aria-hidden="true">2</span></label></td></tr>
+<tr><th scope="row">I</th><td>3</td><td><span class="sr-only">Empty</span></td><td class="box-right">9</td><td>7</td><td><label><input type="checkbox" value="I5" aria-label="I5, candidate 2"><span aria-hidden="true">2</span></label></td><td class="box-right">6</td><td><span class="sr-only">Empty</span></td><td><label><input type="checkbox" value="I8" aria-label="I8, candidate 2"><span aria-hidden="true">2</span></label></td><td><span class="sr-only">Empty</span></td></tr>
+</tbody></table>
+        <p class="xwing-actions"><button type="button" data-xwing-check>Check my pick</button>
+          <button type="button" data-xwing-clear>Clear</button></p>
+        <p data-xwing-result role="status" aria-live="polite"></p>
+      </div>
+      <details><summary>Show full answer</summary>
+        <p>Remove candidate 2 from A9, B9 and I8. Leaving both roofs without a 2 would force two 2s into column 6 (C6 and H6).</p>
+      </details>
+      <p><a href="/learn/sudoku/candidate-checker/">Try the step-by-step AI solver</a> · <a href="/play/sudoku/?daily9=today">Play today’s 9×9 daily puzzle</a></p>
+    </section>
+    <section aria-labelledby="why-skyscraper">
+      <h2 id="why-skyscraper">Why this logic works</h2>
+      <ul>
+        <li>In row C, candidate 2 only fits in C6 or C8.</li>
+        <li>In row H, candidate 2 only fits in H6 or H9.</li>
+        <li>C6 and H6 share column 6, so they cannot both be 2. At least one of the roofs (C8 or H9) must therefore be 2.</li>
+        <li>Because A9 and B9 see C8 (via top-right box 3) and H9 (via column 9), and I8 sees C8 (column 8) and H9 (bottom-right box 9), all three eliminate candidate 2.</li>
+      </ul>
+    </section>
+    <section class="candidate-faq" aria-labelledby="faq-skyscraper">
+      <h2 id="faq-skyscraper">Frequently asked questions</h2>
+      <details><summary>What is a Skyscraper in Sudoku?</summary><p>A Skyscraper is a single-digit Turbot Fish chain built from two conjugate pairs (rows or columns) that share one base line while their second endpoints land in different lines.</p></details>
+      <details><summary>How is a Skyscraper different from an X-Wing?</summary><p>In an X-Wing, both pairs align across two shared columns and two shared rows cleanly. In a Skyscraper, only one column aligns (the base) and the other two ends (the roofs) are offset, eliminating candidates that see both roofs.</p></details>
+      <details><summary>Can I practise Skyscraper eliminations interactively?</summary><p>Yes—check three cells right on the board above or open the exact 9×9 puzzle with preset pencil marks in your browser.</p></details>
+    </section>
+    <aside class="lesson-related">
+      <h2>Keep learning</h2>
+      <p><a href="/learn/sudoku/x-wing/">X Wing</a> · <a href="/learn/sudoku/">Sudoku lessons</a> · <a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">Smart Sudoku iOS app</a></p>
+      <p>Read in another language · <a lang="zh-Hant" hreflang="zh-Hant" href="/learn/sudoku/zh-Hant/skyscraper/">繁體中文</a> · <a lang="zh-Hans" hreflang="zh-Hans" href="/learn/sudoku/zh-Hans/skyscraper/">简体中文</a> · <a lang="ja" hreflang="ja" href="/learn/sudoku/ja/skyscraper/">日本語</a> · <a lang="ko" hreflang="ko" href="/learn/sudoku/ko/skyscraper/">한국어</a></p>
+    </aside>
+  </article>
+</main>
+<footer class="shell footer"><span>© 2026 Smart Puzzles</span><nav aria-label="Footer"><a href="/sudoku/">Smart Sudoku App</a><a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">iOS App</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></footer>
+</body></html>

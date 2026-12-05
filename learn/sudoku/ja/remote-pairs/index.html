@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ナンプレ リモートペアの解き方｜4・9を消せるマスは？ | Smart Sudoku</title>
+  <meta name="description" content="{4, 9}の2候補マスをつなぐリモートペア（E6 → C6 → B5 → H5）を9×9実戦盤面で解説。D5とF5から4と9を消せる理由がすぐわかります。">
+  <link rel="canonical" href="https://smartpuzzlesapps.online/learn/sudoku/ja/remote-pairs/">
+  <link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/sudoku/remote-pairs/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/remote-pairs/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/remote-pairs/">
+  <link rel="alternate" hreflang="ja" href="https://smartpuzzlesapps.online/learn/sudoku/ja/remote-pairs/">
+  <link rel="alternate" hreflang="ko" href="https://smartpuzzlesapps.online/learn/sudoku/ko/remote-pairs/">
+  <link rel="alternate" hreflang="x-default" href="https://smartpuzzlesapps.online/learn/sudoku/remote-pairs/">
+  <meta name="theme-color" content="#080f1a">
+  <link rel="icon" href="/apps/assets/studio-icon.svg">
+  <script src="/apps/assets/theme.js"></script>
+  <link rel="stylesheet" href="/apps/assets/site.css">
+  <link rel="stylesheet" href="/apps/assets/theme.css">
+  <link rel="stylesheet" href="/learn/assets/lessons.css">
+  <link rel="stylesheet" href="/learn/assets/x-wing-practice.css">
+  <script src="/learn/assets/x-wing-practice.js" defer></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Smart Puzzles">
+  <meta property="og:title" content="リモートペア：どの2マスから4や9を消せる？">
+  <meta property="og:description" content="{4, 9}の2候補マスをつなぐリモートペア（E6 → C6 → B5 → H5）を9×9実戦盤面で解説。D5とF5から4と9を消せる理由がすぐわかります。">
+  <meta property="og:url" content="https://smartpuzzlesapps.online/learn/sudoku/ja/remote-pairs/">
+  <meta property="og:image" content="https://smartpuzzlesapps.online/apps/assets/share-sudoku.png">
+  <meta name="google-adsense-account" content="ca-pub-2987859449523053">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "ナンプレ リモートペアの解き方｜4・9を消せるマスは？ | Smart Sudoku", "description": "{4, 9}の2候補マスをつなぐリモートペア（E6 → C6 → B5 → H5）を9×9実戦盤面で解説。D5とF5から4と9を消せる理由がすぐわかります。", "url": "https://smartpuzzlesapps.online/learn/sudoku/ja/remote-pairs/", "mainEntityOfPage": "https://smartpuzzlesapps.online/learn/sudoku/ja/remote-pairs/", "inLanguage": "ja", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "author": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/ja/"}, "publisher": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/ja/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Smart Puzzles", "item": "https://smartpuzzlesapps.online/apps/ja/"}, {"@type": "ListItem", "position": 2, "name": "ナンプレの解説", "item": "https://smartpuzzlesapps.online/learn/sudoku/ja/"}, {"@type": "ListItem", "position": 3, "name": "リモートペア（Remote Pairs）", "item": "https://smartpuzzlesapps.online/learn/sudoku/ja/remote-pairs/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "なぜ偶数個つなぐ必要があるのですか？", "acceptedAnswer": {"@type": "Answer", "text": "偶数番目（4マス目・6マス目など）になって初めて始点と終点が逆の数字（4と9のペア）になるためです。"}}, {"@type": "Question", "name": "4と9の両方を同時に消していいのですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。E6かH5のどちらかが必ず4、もう一方が必ず9になるため、両方の数字にブロックされます。"}}, {"@type": "Question", "name": "Web版で同じ問題を試せますか？", "acceptedAnswer": {"@type": "Answer", "text": "下のボタンから同じ候補メモ付きの9×9盤面を開いて解けます。"}}]}]}</script>
+</head>
+<body>
+<header class="header"><div class="shell nav"><a class="brand" href="/apps/ja/">Smart Puzzles</a><nav class="navlinks" aria-label="Smart Puzzles"><a href="/learn/sudoku/ja/">ナンプレの解説</a><a href="/play/sudoku/ja/">盤面で遊ぶ</a></nav></div></header>
+<main class="shell lesson-layout">
+  <article class="lesson-article">
+    <p class="breadcrumbs"><a href="/learn/sudoku/ja/">ナンプレの解説</a> / リモートペア（Remote Pairs）</p>
+    <h1>リモートペア：どの2マスから4や9を消せる？</h1>
+    <p>同じ2つの候補だけ（ここでは{4, 9}）を持つマスを偶数個（4・6・8…個）つなぐと、始点と終点には必ず4と9が1つずつ入ります。始点と終点の両方を見られるマスから4と9を同時に消せます。</p>
+    <section id="practice-remote-pairs" class="xwing-practice">
+      <h2>リモートペア（Remote Pairs）</h2>
+      <p>{4, 9}のチェーン E6 → C6 → B5 → H5 をたどり、両端のE6とH5の両方から見える2マスを選んでください。</p>
+      <p><a class="button" data-reel-play href="/play/sudoku/ja/?puzzle=sudoku-9x9-reel-remote-pairs">この9×9の問題を候補メモ付きで開く</a></p>
+      <div hidden data-xwing-board data-answer="D5 F5"
+           data-right="正解！D5とF5はどちらも5列目（H5と同じ列）かつ中央のブロック5（E6と同じブロック）にあるため、4と9を消せます。"
+           data-wrong="チェーンの4マス（E6・C6・B5・H5）は残します。中央ブロックと5列目の交わりで4か9を含む2マスを探しましょう。"
+           data-count="消せる2マスを選んでから確認してください。">
+        <table aria-label="リモートペア {4,9} の練習盤面">
+<thead><tr><th scope="col"><span class="sr-only">行</span></th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead>
+<tbody>
+<tr><th scope="row">A</th><td>3</td><td><span class="sr-only">空欄</span></td><td class="box-right">2</td><td>7</td><td>6</td><td class="box-right">1</td><td>4</td><td>8</td><td><span class="sr-only">空欄</span></td></tr>
+<tr><th scope="row">B</th><td><label><input type="checkbox" value="B1" aria-label="B1, 候補 4·9"><span aria-hidden="true">4·9</span></label></td><td>6</td><td class="box-right">7</td><td>5</td><td><label><input type="checkbox" value="B5" aria-label="B5, 候補 4·9"><span aria-hidden="true">4·9</span></label></td><td class="box-right">8</td><td>1</td><td>2</td><td>3</td></tr>
+<tr><th scope="row">C</th><td class="box-bottom"><span class="sr-only">空欄</span></td><td class="box-bottom">8</td><td class="box-right box-bottom">1</td><td class="box-bottom">2</td><td class="box-bottom">3</td><td class="box-right box-bottom"><label><input type="checkbox" value="C6" aria-label="C6, 候補 4·9"><span aria-hidden="true">4·9</span></label></td><td class="box-bottom">6</td><td class="box-bottom">7</td><td class="box-bottom"><span class="sr-only">空欄</span></td></tr>
+<tr><th scope="row">D</th><td><span class="sr-only">空欄</span></td><td>7</td><td class="box-right">5</td><td><span class="sr-only">空欄</span></td><td><label><input type="checkbox" value="D5" aria-label="D5, 候補 4"><span aria-hidden="true">4</span></label></td><td class="box-right">6</td><td>9</td><td><span class="sr-only">空欄</span></td><td><span class="sr-only">空欄</span></td></tr>
+<tr><th scope="row">E</th><td>2</td><td><span class="sr-only">空欄</span></td><td class="box-right">8</td><td><span class="sr-only">空欄</span></td><td>5</td><td class="box-right"><label><input type="checkbox" value="E6" aria-label="E6, 候補 4·9"><span aria-hidden="true">4·9</span></label></td><td>7</td><td><span class="sr-only">空欄</span></td><td>6</td></tr>
+<tr><th scope="row">F</th><td class="box-bottom">6</td><td class="box-bottom"><span class="sr-only">空欄</span></td><td class="box-right box-bottom">3</td><td class="box-bottom"><span class="sr-only">空欄</span></td><td class="box-bottom"><label><input type="checkbox" value="F5" aria-label="F5, 候補 4·9"><span aria-hidden="true">4·9</span></label></td><td class="box-right box-bottom">7</td><td class="box-bottom">5</td><td class="box-bottom"><span class="sr-only">空欄</span></td><td class="box-bottom"><span class="sr-only">空欄</span></td></tr>
+<tr><th scope="row">G</th><td><span class="sr-only">空欄</span></td><td><span class="sr-only">空欄</span></td><td class="box-right">4</td><td>6</td><td>8</td><td class="box-right">2</td><td>3</td><td>9</td><td>7</td></tr>
+<tr><th scope="row">H</th><td>7</td><td>2</td><td class="box-right">6</td><td><label><input type="checkbox" value="H4" aria-label="H4, 候補 4·9"><span aria-hidden="true">4·9</span></label></td><td><label><input type="checkbox" value="H5" aria-label="H5, 候補 4·9"><span aria-hidden="true">4·9</span></label></td><td class="box-right">3</td><td>8</td><td>5</td><td>1</td></tr>
+<tr><th scope="row">I</th><td>8</td><td>3</td><td class="box-right">9</td><td>1</td><td>7</td><td class="box-right">5</td><td>2</td><td>6</td><td>4</td></tr>
+</tbody></table>
+        <p class="xwing-actions"><button type="button" data-xwing-check>答えを確認</button>
+          <button type="button" data-xwing-clear>クリア</button></p>
+        <p data-xwing-result role="status" aria-live="polite"></p>
+      </div>
+      <details><summary>解答を見る</summary>
+        <p>D5の4と、F5の4・9を削除できます。</p>
+      </details>
+      <p><a href="/learn/sudoku/ja/candidate-checker/">AIコーチのステップ解説ツールを使う</a> · <a href="/play/sudoku/ja/?daily9=today">今日の9×9ナンプレを解く</a></p>
+    </section>
+    <section aria-labelledby="why-remote-pairs">
+      <h2 id="why-remote-pairs">この手筋が成り立つ理由</h2>
+      <ul>
+        <li>E6・C6・B5・H5の4マスはすべて候補が {4, 9} の2択です。</li>
+        <li>6列目（E6→C6）、ブロック2（C6→B5）、5列目（B5→H5）と4手つなぐと、E6とH5は必ず4と9のどちらか逆になります。</li>
+        <li>D5とF5はどちらもE6（ブロック5）とH5（5列目）の両方を見ることができます。</li>
+        <li>したがってD5から4を、F5から4と9を消せます。</li>
+      </ul>
+    </section>
+    <section class="candidate-faq" aria-labelledby="faq-remote-pairs">
+      <h2 id="faq-remote-pairs">よくある質問</h2>
+      <details><summary>なぜ偶数個つなぐ必要があるのですか？</summary><p>偶数番目（4マス目・6マス目など）になって初めて始点と終点が逆の数字（4と9のペア）になるためです。</p></details>
+      <details><summary>4と9の両方を同時に消していいのですか？</summary><p>はい。E6かH5のどちらかが必ず4、もう一方が必ず9になるため、両方の数字にブロックされます。</p></details>
+      <details><summary>Web版で同じ問題を試せますか？</summary><p>下のボタンから同じ候補メモ付きの9×9盤面を開いて解けます。</p></details>
+    </section>
+    <aside class="lesson-related">
+      <h2>さらに学ぶ</h2>
+      <p><a href="/learn/sudoku/ja/simple-coloring/">Simple Coloring</a> · <a href="/learn/sudoku/ja/">ナンプレの解説</a> · <a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">Smart Sudoku iOSアプリ</a></p>
+      <p>ほかの言語で読む · <a lang="en" hreflang="en" href="/learn/sudoku/remote-pairs/">English</a> · <a lang="zh-Hant" hreflang="zh-Hant" href="/learn/sudoku/zh-Hant/remote-pairs/">繁體中文</a> · <a lang="zh-Hans" hreflang="zh-Hans" href="/learn/sudoku/zh-Hans/remote-pairs/">简体中文</a> · <a lang="ko" hreflang="ko" href="/learn/sudoku/ko/remote-pairs/">한국어</a></p>
+    </aside>
+  </article>
+</main>
+<footer class="shell footer"><span>© 2026 Smart Puzzles</span><nav aria-label="Footer"><a href="/sudoku/ja/">Smart Sudoku App</a><a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">iOS App</a><a href="/privacy/">プライバシー</a><a href="/terms/">利用規約</a></nav></footer>
+</body></html>

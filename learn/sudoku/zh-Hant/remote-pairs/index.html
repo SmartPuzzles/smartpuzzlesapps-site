@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>數獨遠端數對（Remote Pairs）教學：邊幾格可以擦走 4 或 9？｜Smart Sudoku</title>
+  <meta name="description" content="實戰 9×9 棋盤學數獨遠端數對。沿住四格雙值鏈 E6 → C6 → B5 → H5（全係 {4,9}），一步睇透點解 D5 同 F5 要擦走 4 或 9。">
+  <link rel="canonical" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/remote-pairs/">
+  <link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/sudoku/remote-pairs/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/remote-pairs/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/remote-pairs/">
+  <link rel="alternate" hreflang="ja" href="https://smartpuzzlesapps.online/learn/sudoku/ja/remote-pairs/">
+  <link rel="alternate" hreflang="ko" href="https://smartpuzzlesapps.online/learn/sudoku/ko/remote-pairs/">
+  <link rel="alternate" hreflang="x-default" href="https://smartpuzzlesapps.online/learn/sudoku/remote-pairs/">
+  <meta name="theme-color" content="#080f1a">
+  <link rel="icon" href="/apps/assets/studio-icon.svg">
+  <script src="/apps/assets/theme.js"></script>
+  <link rel="stylesheet" href="/apps/assets/site.css">
+  <link rel="stylesheet" href="/apps/assets/theme.css">
+  <link rel="stylesheet" href="/learn/assets/lessons.css">
+  <link rel="stylesheet" href="/learn/assets/x-wing-practice.css">
+  <script src="/learn/assets/x-wing-practice.js" defer></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Smart Puzzles">
+  <meta property="og:title" content="數獨遠端數對：邊兩格可以擦走 4 或 9？">
+  <meta property="og:description" content="實戰 9×9 棋盤學數獨遠端數對。沿住四格雙值鏈 E6 → C6 → B5 → H5（全係 {4,9}），一步睇透點解 D5 同 F5 要擦走 4 或 9。">
+  <meta property="og:url" content="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/remote-pairs/">
+  <meta property="og:image" content="https://smartpuzzlesapps.online/apps/assets/share-sudoku.png">
+  <meta name="google-adsense-account" content="ca-pub-2987859449523053">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "數獨遠端數對（Remote Pairs）教學：邊幾格可以擦走 4 或 9？｜Smart Sudoku", "description": "實戰 9×9 棋盤學數獨遠端數對。沿住四格雙值鏈 E6 → C6 → B5 → H5（全係 {4,9}），一步睇透點解 D5 同 F5 要擦走 4 或 9。", "url": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/remote-pairs/", "mainEntityOfPage": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/remote-pairs/", "inLanguage": "zh-Hant", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "author": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/zh-Hant/"}, "publisher": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/zh-Hant/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Smart Puzzles", "item": "https://smartpuzzlesapps.online/apps/zh-Hant/"}, {"@type": "ListItem", "position": 2, "name": "數獨教學", "item": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/"}, {"@type": "ListItem", "position": 3, "name": "遠端數對（Remote Pairs）", "item": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/remote-pairs/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "遠端數對點解一定要連偶數格？", "acceptedAnswer": {"@type": "Answer", "text": "假設第 1 格填 A、第 2 格填 B、第 3 格又變返 A，只有到第 4、6、8 等偶數格時，頭尾兩格先保證一個係 A、一個係 B。"}}, {"@type": "Question", "name": "點解可以一口氣刪兩個數字？", "acceptedAnswer": {"@type": "Answer", "text": "因為起點同終點入面一定一格係 4、一格係 9，同時看見頭尾嘅格會同時被 4 同 9 夾擊。"}}, {"@type": "Question", "name": "擦走 D5 嘅 4 之後有咩效果？", "acceptedAnswer": {"@type": "Answer", "text": "打開上面連結嘅原題棋盤即刻試，刪走之後 D5 同 F5 會即刻少一大堆干擾！"}}]}]}</script>
+</head>
+<body>
+<header class="header"><div class="shell nav"><a class="brand" href="/apps/zh-Hant/">Smart Puzzles</a><nav class="navlinks" aria-label="Smart Puzzles"><a href="/learn/sudoku/zh-Hant/">數獨教學</a><a href="/play/sudoku/zh-Hant/">玩數獨</a></nav></div></header>
+<main class="shell lesson-layout">
+  <article class="lesson-article">
+    <p class="breadcrumbs"><a href="/learn/sudoku/zh-Hant/">數獨教學</a> / 遠端數對（Remote Pairs）</p>
+    <h1>數獨遠端數對：邊兩格可以擦走 4 或 9？</h1>
+    <p>遠端數對將一串只剩完全相同兩個候選數（例如都係 {4, 9}）嘅格仔連成偶數長度嘅鏈。起點同終點必然一格填 4、一格填 9，所以同時睇到起點同終點嘅格，可以同時刪除 4 同 9！</p>
+    <section id="practice-remote-pairs" class="xwing-practice">
+      <h2>遠端數對（Remote Pairs）</h2>
+      <p>跟住四格 {4, 9} 雙值鏈 E6 → C6 → B5 → H5。揀出同時睇到頭尾 E6 同 H5、要擦走 4 或 9 嘅兩格。</p>
+      <p><a class="button" data-reel-play href="/play/sudoku/zh-Hant/?puzzle=sudoku-9x9-reel-remote-pairs">打開同一盤 9×9 原題（已載入筆記）</a></p>
+      <div hidden data-xwing-board data-answer="D5 F5"
+           data-right="答啱！D5 同 F5 都喺第 5 欄（睇到 H5）又喺正中第 5 宮（睇到 E6），所以兩格都要擦走 4 同 9。"
+           data-wrong="保留 E6、C6、B5、H5 呢四格雙值鏈。睇下第 5 直欄、正中第 5 宮入面仲有邊兩格有 4 或 9。"
+           data-count="請揀齊同時睇到 E6 同 H5 嘅兩格。">
+        <table aria-label="數獨遠端數對 {4,9} 練習棋盤">
+<thead><tr><th scope="col"><span class="sr-only">行</span></th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead>
+<tbody>
+<tr><th scope="row">A</th><td>3</td><td><span class="sr-only">空格</span></td><td class="box-right">2</td><td>7</td><td>6</td><td class="box-right">1</td><td>4</td><td>8</td><td><span class="sr-only">空格</span></td></tr>
+<tr><th scope="row">B</th><td><label><input type="checkbox" value="B1" aria-label="B1, 候選數 4·9"><span aria-hidden="true">4·9</span></label></td><td>6</td><td class="box-right">7</td><td>5</td><td><label><input type="checkbox" value="B5" aria-label="B5, 候選數 4·9"><span aria-hidden="true">4·9</span></label></td><td class="box-right">8</td><td>1</td><td>2</td><td>3</td></tr>
+<tr><th scope="row">C</th><td class="box-bottom"><span class="sr-only">空格</span></td><td class="box-bottom">8</td><td class="box-right box-bottom">1</td><td class="box-bottom">2</td><td class="box-bottom">3</td><td class="box-right box-bottom"><label><input type="checkbox" value="C6" aria-label="C6, 候選數 4·9"><span aria-hidden="true">4·9</span></label></td><td class="box-bottom">6</td><td class="box-bottom">7</td><td class="box-bottom"><span class="sr-only">空格</span></td></tr>
+<tr><th scope="row">D</th><td><span class="sr-only">空格</span></td><td>7</td><td class="box-right">5</td><td><span class="sr-only">空格</span></td><td><label><input type="checkbox" value="D5" aria-label="D5, 候選數 4"><span aria-hidden="true">4</span></label></td><td class="box-right">6</td><td>9</td><td><span class="sr-only">空格</span></td><td><span class="sr-only">空格</span></td></tr>
+<tr><th scope="row">E</th><td>2</td><td><span class="sr-only">空格</span></td><td class="box-right">8</td><td><span class="sr-only">空格</span></td><td>5</td><td class="box-right"><label><input type="checkbox" value="E6" aria-label="E6, 候選數 4·9"><span aria-hidden="true">4·9</span></label></td><td>7</td><td><span class="sr-only">空格</span></td><td>6</td></tr>
+<tr><th scope="row">F</th><td class="box-bottom">6</td><td class="box-bottom"><span class="sr-only">空格</span></td><td class="box-right box-bottom">3</td><td class="box-bottom"><span class="sr-only">空格</span></td><td class="box-bottom"><label><input type="checkbox" value="F5" aria-label="F5, 候選數 4·9"><span aria-hidden="true">4·9</span></label></td><td class="box-right box-bottom">7</td><td class="box-bottom">5</td><td class="box-bottom"><span class="sr-only">空格</span></td><td class="box-bottom"><span class="sr-only">空格</span></td></tr>
+<tr><th scope="row">G</th><td><span class="sr-only">空格</span></td><td><span class="sr-only">空格</span></td><td class="box-right">4</td><td>6</td><td>8</td><td class="box-right">2</td><td>3</td><td>9</td><td>7</td></tr>
+<tr><th scope="row">H</th><td>7</td><td>2</td><td class="box-right">6</td><td><label><input type="checkbox" value="H4" aria-label="H4, 候選數 4·9"><span aria-hidden="true">4·9</span></label></td><td><label><input type="checkbox" value="H5" aria-label="H5, 候選數 4·9"><span aria-hidden="true">4·9</span></label></td><td class="box-right">3</td><td>8</td><td>5</td><td>1</td></tr>
+<tr><th scope="row">I</th><td>8</td><td>3</td><td class="box-right">9</td><td>1</td><td>7</td><td class="box-right">5</td><td>2</td><td>6</td><td>4</td></tr>
+</tbody></table>
+        <p class="xwing-actions"><button type="button" data-xwing-check>核對選擇</button>
+          <button type="button" data-xwing-clear>清除選擇</button></p>
+        <p data-xwing-result role="status" aria-live="polite"></p>
+      </div>
+      <details><summary>睇完整解答</summary>
+        <p>擦走 D5 嘅 4，同埋 F5 嘅 4 同 9。</p>
+      </details>
+      <p><a href="/learn/sudoku/zh-Hant/candidate-checker/">用免費 AI 教練分步求解器</a> · <a href="/play/sudoku/zh-Hant/?daily9=today">玩今日 9×9 每日數獨</a></p>
+    </section>
+    <section aria-labelledby="why-remote-pairs">
+      <h2 id="why-remote-pairs">推理步驟詳解</h2>
+      <ul>
+        <li>E6、C6、B5 同 H5 四格嘅候選數全部只得 {4, 9}。</li>
+        <li>沿住第 6 欄（E6→C6）、第 2 宮（C6→B5）、第 5 欄（B5→H5），相鄰兩格必定一個係 4 一個係 9。</li>
+        <li>數到第 4 格（偶數），起點 E6 同終點 H5 一定係相反數字（一個係 4、另一個就係 9）。</li>
+        <li>D5 同 F5 同時處於第 5 宮（睇到 E6）同第 5 直欄（睇到 H5），因此同時撞到 4 同 9，D5 嘅 4 同 F5 嘅 4、9 全部刪除。</li>
+      </ul>
+    </section>
+    <section class="candidate-faq" aria-labelledby="faq-remote-pairs">
+      <h2 id="faq-remote-pairs">常見問題</h2>
+      <details><summary>遠端數對點解一定要連偶數格？</summary><p>假設第 1 格填 A、第 2 格填 B、第 3 格又變返 A，只有到第 4、6、8 等偶數格時，頭尾兩格先保證一個係 A、一個係 B。</p></details>
+      <details><summary>點解可以一口氣刪兩個數字？</summary><p>因為起點同終點入面一定一格係 4、一格係 9，同時看見頭尾嘅格會同時被 4 同 9 夾擊。</p></details>
+      <details><summary>擦走 D5 嘅 4 之後有咩效果？</summary><p>打開上面連結嘅原題棋盤即刻試，刪走之後 D5 同 F5 會即刻少一大堆干擾！</p></details>
+    </section>
+    <aside class="lesson-related">
+      <h2>繼續學習</h2>
+      <p><a href="/learn/sudoku/zh-Hant/simple-coloring/">Simple Coloring</a> · <a href="/learn/sudoku/zh-Hant/">數獨教學</a> · <a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">Smart Sudoku iOS App</a></p>
+      <p>切換語言 · <a lang="en" hreflang="en" href="/learn/sudoku/remote-pairs/">English</a> · <a lang="zh-Hans" hreflang="zh-Hans" href="/learn/sudoku/zh-Hans/remote-pairs/">简体中文</a> · <a lang="ja" hreflang="ja" href="/learn/sudoku/ja/remote-pairs/">日本語</a> · <a lang="ko" hreflang="ko" href="/learn/sudoku/ko/remote-pairs/">한국어</a></p>
+    </aside>
+  </article>
+</main>
+<footer class="shell footer"><span>© 2026 Smart Puzzles</span><nav aria-label="Footer"><a href="/sudoku/zh-Hant/">Smart Sudoku App</a><a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">iOS App</a><a href="/privacy/">私隱政策</a><a href="/terms/">使用條款</a></nav></footer>
+</body></html>

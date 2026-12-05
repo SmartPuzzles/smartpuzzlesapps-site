@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>數獨染色法（Simple Coloring / Color Wrap）教學與例題｜Smart Sudoku</title>
+  <meta name="description" content="學識數獨單一數字藍橙染色法。沿住候選 2 交替上色，睇下點解 C6 同 H6 撞欄可以直接擦走 C6、H6、I8 三個 2。">
+  <link rel="canonical" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/simple-coloring/">
+  <link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/sudoku/simple-coloring/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/simple-coloring/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/simple-coloring/">
+  <link rel="alternate" hreflang="ja" href="https://smartpuzzlesapps.online/learn/sudoku/ja/simple-coloring/">
+  <link rel="alternate" hreflang="ko" href="https://smartpuzzlesapps.online/learn/sudoku/ko/simple-coloring/">
+  <link rel="alternate" hreflang="x-default" href="https://smartpuzzlesapps.online/learn/sudoku/simple-coloring/">
+  <meta name="theme-color" content="#080f1a">
+  <link rel="icon" href="/apps/assets/studio-icon.svg">
+  <script src="/apps/assets/theme.js"></script>
+  <link rel="stylesheet" href="/apps/assets/site.css">
+  <link rel="stylesheet" href="/apps/assets/theme.css">
+  <link rel="stylesheet" href="/learn/assets/lessons.css">
+  <link rel="stylesheet" href="/learn/assets/x-wing-practice.css">
+  <script src="/learn/assets/x-wing-practice.js" defer></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Smart Puzzles">
+  <meta property="og:title" content="數獨染色法：兩個藍色嘅 2 可以同時成立嗎？">
+  <meta property="og:description" content="學識數獨單一數字藍橙染色法。沿住候選 2 交替上色，睇下點解 C6 同 H6 撞欄可以直接擦走 C6、H6、I8 三個 2。">
+  <meta property="og:url" content="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/simple-coloring/">
+  <meta property="og:image" content="https://smartpuzzlesapps.online/apps/assets/share-sudoku.png">
+  <meta name="google-adsense-account" content="ca-pub-2987859449523053">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "數獨染色法（Simple Coloring / Color Wrap）教學與例題｜Smart Sudoku", "description": "學識數獨單一數字藍橙染色法。沿住候選 2 交替上色，睇下點解 C6 同 H6 撞欄可以直接擦走 C6、H6、I8 三個 2。", "url": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/simple-coloring/", "mainEntityOfPage": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/simple-coloring/", "inLanguage": "zh-Hant", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "author": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/zh-Hant/"}, "publisher": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/zh-Hant/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Smart Puzzles", "item": "https://smartpuzzlesapps.online/apps/zh-Hant/"}, {"@type": "ListItem", "position": 2, "name": "數獨教學", "item": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/"}, {"@type": "ListItem", "position": 3, "name": "數獨染色法（Simple Coloring）", "item": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/simple-coloring/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "數獨染色法同摩天樓有咩唔同？", "acceptedAnswer": {"@type": "Answer", "text": "摩天樓只連兩條鏈；染色法可以將多於兩條強鏈連成一條長鏈或網狀結構，一次過解決多個格位。"}}, {"@type": "Question", "name": "撞色（Color Wrap）同陷阱（Color Trap）點分？", "acceptedAnswer": {"@type": "Answer", "text": "同一隻色有兩格彼此相見叫「撞色」，成色全刪；如果鏈外一格同時睇到藍同橙，就叫「顏色陷阱」，只刪該格候選數。"}}, {"@type": "Question", "name": "點解可以一口氣確定 C8、I5 同 H9 係 2？", "acceptedAnswer": {"@type": "Answer", "text": "當全組藍色都被推翻，由於強鏈另一端必定係真，所以成條鏈所有橙色格都直接鎖定為 2。"}}]}]}</script>
+</head>
+<body>
+<header class="header"><div class="shell nav"><a class="brand" href="/apps/zh-Hant/">Smart Puzzles</a><nav class="navlinks" aria-label="Smart Puzzles"><a href="/learn/sudoku/zh-Hant/">數獨教學</a><a href="/play/sudoku/zh-Hant/">玩數獨</a></nav></div></header>
+<main class="shell lesson-layout">
+  <article class="lesson-article">
+    <p class="breadcrumbs"><a href="/learn/sudoku/zh-Hant/">數獨教學</a> / 數獨染色法（Simple Coloring）</p>
+    <h1>數獨染色法：兩個藍色嘅 2 可以同時成立嗎？</h1>
+    <p>單數染色法將同一個數字嘅強鏈（該單位得兩個候選數）用藍、橙兩種顏色交替標記。只要同一隻色入面有兩格喺同行、同欄或同宮衝突，成隻顏色都唔成立，可以一次過全部刪除。</p>
+    <section id="practice-simple-coloring" class="xwing-practice">
+      <h2>數獨染色法（Simple Coloring）</h2>
+      <p>由 C6（藍）→ C8（橙）→ I8（藍）→ I5（橙）→ H6（藍）→ H9（橙）梅花間竹標色。揀出要刪除嘅三個藍色候選 2。</p>
+      <p><a class="button" data-reel-play href="/play/sudoku/zh-Hant/?puzzle=sudoku-9x9-reel-simple-coloring">打開同一盤 9×9 原題（已載入筆記）</a></p>
+      <div hidden data-xwing-board data-answer="C6 H6 I8"
+           data-right="完全正確！C6 同 H6 都係藍色又喺第 6 直欄撞埋，所以成組藍色（C6、H6、I8）都可以擦走 2。"
+           data-wrong="跟住藍橙鏈數一次：藍色格係 C6、I8 同 H6。揀齊呢三格再核對。"
+           data-count="請先揀齊三個衝突嘅藍色 2。">
+        <table aria-label="數獨染色法候選數 2 練習棋盤">
+<thead><tr><th scope="col"><span class="sr-only">行</span></th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead>
+<tbody>
+<tr><th scope="row">A</th><td>7</td><td><label><input type="checkbox" value="A2" aria-label="A2, 候選數 2"><span aria-hidden="true">2</span></label></td><td class="box-right">6</td><td>1</td><td><label><input type="checkbox" value="A5" aria-label="A5, 候選數 2"><span aria-hidden="true">2</span></label></td><td class="box-right">8</td><td><label><input type="checkbox" value="A7" aria-label="A7, 候選數 2"><span aria-hidden="true">2</span></label></td><td>3</td><td><label><input type="checkbox" value="A9" aria-label="A9, 候選數 2"><span aria-hidden="true">2</span></label></td></tr>
+<tr><th scope="row">B</th><td>4</td><td><label><input type="checkbox" value="B2" aria-label="B2, 候選數 2"><span aria-hidden="true">2</span></label></td><td class="box-right">3</td><td>6</td><td><label><input type="checkbox" value="B5" aria-label="B5, 候選數 2"><span aria-hidden="true">2</span></label></td><td class="box-right"><label><input type="checkbox" value="B6" aria-label="B6, 候選數 2"><span aria-hidden="true">2</span></label></td><td><label><input type="checkbox" value="B7" aria-label="B7, 候選數 2"><span aria-hidden="true">2</span></label></td><td>1</td><td><label><input type="checkbox" value="B9" aria-label="B9, 候選數 2"><span aria-hidden="true">2</span></label></td></tr>
+<tr><th scope="row">C</th><td class="box-bottom">5</td><td class="box-bottom">1</td><td class="box-right box-bottom">8</td><td class="box-bottom">4</td><td class="box-bottom">3</td><td class="box-right box-bottom"><label><input type="checkbox" value="C6" aria-label="C6, 候選數 2"><span aria-hidden="true">2</span></label></td><td class="box-bottom">9</td><td class="box-bottom"><label><input type="checkbox" value="C8" aria-label="C8, 候選數 2"><span aria-hidden="true">2</span></label></td><td class="box-bottom">6</td></tr>
+<tr><th scope="row">D</th><td>6</td><td>3</td><td class="box-right">2</td><td>8</td><td><span class="sr-only">空格</span></td><td class="box-right">1</td><td>5</td><td><span class="sr-only">空格</span></td><td>9</td></tr>
+<tr><th scope="row">E</th><td>1</td><td>8</td><td class="box-right">5</td><td>2</td><td><span class="sr-only">空格</span></td><td class="box-right">9</td><td><span class="sr-only">空格</span></td><td>6</td><td><span class="sr-only">空格</span></td></tr>
+<tr><th scope="row">F</th><td class="box-bottom">9</td><td class="box-bottom">7</td><td class="box-right box-bottom">4</td><td class="box-bottom">5</td><td class="box-bottom">6</td><td class="box-right box-bottom">3</td><td class="box-bottom"><label><input type="checkbox" value="F7" aria-label="F7, 候選數 2"><span aria-hidden="true">2</span></label></td><td class="box-bottom">8</td><td class="box-bottom"><label><input type="checkbox" value="F9" aria-label="F9, 候選數 2"><span aria-hidden="true">2</span></label></td></tr>
+<tr><th scope="row">G</th><td>2</td><td>6</td><td class="box-right">1</td><td>9</td><td>8</td><td class="box-right">4</td><td><span class="sr-only">空格</span></td><td>5</td><td><span class="sr-only">空格</span></td></tr>
+<tr><th scope="row">H</th><td>8</td><td><span class="sr-only">空格</span></td><td class="box-right">7</td><td>3</td><td>1</td><td class="box-right"><label><input type="checkbox" value="H6" aria-label="H6, 候選數 2"><span aria-hidden="true">2</span></label></td><td>6</td><td>9</td><td><label><input type="checkbox" value="H9" aria-label="H9, 候選數 2"><span aria-hidden="true">2</span></label></td></tr>
+<tr><th scope="row">I</th><td>3</td><td><span class="sr-only">空格</span></td><td class="box-right">9</td><td>7</td><td><label><input type="checkbox" value="I5" aria-label="I5, 候選數 2"><span aria-hidden="true">2</span></label></td><td class="box-right">6</td><td><span class="sr-only">空格</span></td><td><label><input type="checkbox" value="I8" aria-label="I8, 候選數 2"><span aria-hidden="true">2</span></label></td><td><span class="sr-only">空格</span></td></tr>
+</tbody></table>
+        <p class="xwing-actions"><button type="button" data-xwing-check>核對選擇</button>
+          <button type="button" data-xwing-clear>清除選擇</button></p>
+        <p data-xwing-result role="status" aria-live="polite"></p>
+      </div>
+      <details><summary>睇完整解答</summary>
+        <p>擦走 C6、H6 同 I8 嘅候選數 2，同時確定所有橙色格（C8、I5、H9）都要填 2。</p>
+      </details>
+      <p><a href="/learn/sudoku/zh-Hant/candidate-checker/">用免費 AI 教練分步求解器</a> · <a href="/play/sudoku/zh-Hant/?daily9=today">玩今日 9×9 每日數獨</a></p>
+    </section>
+    <section aria-labelledby="why-simple-coloring">
+      <h2 id="why-simple-coloring">推理步驟詳解</h2>
+      <ul>
+        <li>C 橫行得 C6/C8（藍/橙）、第 8 欄得 C8/I8（橙/藍）、第 8 宮得 I5/H6（橙/藍）、H 橫行得 H6/H9（藍/橙）。</li>
+        <li>每一對強鏈都必然一真一假，所以同一顏色一榮俱榮、一損俱損。</li>
+        <li>但係 C6（藍）同 H6（藍）同時出現喺第 6 直欄，兩者唔可能同時係 2。</li>
+        <li>所以成組藍色都係假，C6、H6、I8 嘅候選 2 全部刪除。</li>
+      </ul>
+    </section>
+    <section class="candidate-faq" aria-labelledby="faq-simple-coloring">
+      <h2 id="faq-simple-coloring">常見問題</h2>
+      <details><summary>數獨染色法同摩天樓有咩唔同？</summary><p>摩天樓只連兩條鏈；染色法可以將多於兩條強鏈連成一條長鏈或網狀結構，一次過解決多個格位。</p></details>
+      <details><summary>撞色（Color Wrap）同陷阱（Color Trap）點分？</summary><p>同一隻色有兩格彼此相見叫「撞色」，成色全刪；如果鏈外一格同時睇到藍同橙，就叫「顏色陷阱」，只刪該格候選數。</p></details>
+      <details><summary>點解可以一口氣確定 C8、I5 同 H9 係 2？</summary><p>當全組藍色都被推翻，由於強鏈另一端必定係真，所以成條鏈所有橙色格都直接鎖定為 2。</p></details>
+    </section>
+    <aside class="lesson-related">
+      <h2>繼續學習</h2>
+      <p><a href="/learn/sudoku/zh-Hant/two-string-kite/">Two String Kite</a> · <a href="/learn/sudoku/zh-Hant/">數獨教學</a> · <a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">Smart Sudoku iOS App</a></p>
+      <p>切換語言 · <a lang="en" hreflang="en" href="/learn/sudoku/simple-coloring/">English</a> · <a lang="zh-Hans" hreflang="zh-Hans" href="/learn/sudoku/zh-Hans/simple-coloring/">简体中文</a> · <a lang="ja" hreflang="ja" href="/learn/sudoku/ja/simple-coloring/">日本語</a> · <a lang="ko" hreflang="ko" href="/learn/sudoku/ko/simple-coloring/">한국어</a></p>
+    </aside>
+  </article>
+</main>
+<footer class="shell footer"><span>© 2026 Smart Puzzles</span><nav aria-label="Footer"><a href="/sudoku/zh-Hant/">Smart Sudoku App</a><a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">iOS App</a><a href="/privacy/">私隱政策</a><a href="/terms/">使用條款</a></nav></footer>
+</body></html>

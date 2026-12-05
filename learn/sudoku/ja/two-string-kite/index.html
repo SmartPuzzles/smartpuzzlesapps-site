@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ナンプレ 2ストリングカイトの解き方｜I4の2が消える理由 | Smart Sudoku</title>
+  <meta name="description" content="F行と7列の強いリンクをブロック6でつなぐ2ストリングカイトの実戦例題。I4の候補2を消せる理由を盤面で練習できます。">
+  <link rel="canonical" href="https://smartpuzzlesapps.online/learn/sudoku/ja/two-string-kite/">
+  <link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/sudoku/two-string-kite/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/two-string-kite/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/two-string-kite/">
+  <link rel="alternate" hreflang="ja" href="https://smartpuzzlesapps.online/learn/sudoku/ja/two-string-kite/">
+  <link rel="alternate" hreflang="ko" href="https://smartpuzzlesapps.online/learn/sudoku/ko/two-string-kite/">
+  <link rel="alternate" hreflang="x-default" href="https://smartpuzzlesapps.online/learn/sudoku/two-string-kite/">
+  <meta name="theme-color" content="#080f1a">
+  <link rel="icon" href="/apps/assets/studio-icon.svg">
+  <script src="/apps/assets/theme.js"></script>
+  <link rel="stylesheet" href="/apps/assets/site.css">
+  <link rel="stylesheet" href="/apps/assets/theme.css">
+  <link rel="stylesheet" href="/learn/assets/lessons.css">
+  <link rel="stylesheet" href="/learn/assets/x-wing-practice.css">
+  <script src="/learn/assets/x-wing-practice.js" defer></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Smart Puzzles">
+  <meta property="og:title" content="2ストリングカイト：I4に2は入る？">
+  <meta property="og:description" content="F行と7列の強いリンクをブロック6でつなぐ2ストリングカイトの実戦例題。I4の候補2を消せる理由を盤面で練習できます。">
+  <meta property="og:url" content="https://smartpuzzlesapps.online/learn/sudoku/ja/two-string-kite/">
+  <meta property="og:image" content="https://smartpuzzlesapps.online/apps/assets/share-sudoku.png">
+  <meta name="google-adsense-account" content="ca-pub-2987859449523053">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "ナンプレ 2ストリングカイトの解き方｜I4の2が消える理由 | Smart Sudoku", "description": "F行と7列の強いリンクをブロック6でつなぐ2ストリングカイトの実戦例題。I4の候補2を消せる理由を盤面で練習できます。", "url": "https://smartpuzzlesapps.online/learn/sudoku/ja/two-string-kite/", "mainEntityOfPage": "https://smartpuzzlesapps.online/learn/sudoku/ja/two-string-kite/", "inLanguage": "ja", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "author": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/ja/"}, "publisher": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/ja/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Smart Puzzles", "item": "https://smartpuzzlesapps.online/apps/ja/"}, {"@type": "ListItem", "position": 2, "name": "ナンプレの解説", "item": "https://smartpuzzlesapps.online/learn/sudoku/ja/"}, {"@type": "ListItem", "position": 3, "name": "2ストリングカイト", "item": "https://smartpuzzlesapps.online/learn/sudoku/ja/two-string-kite/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2ストリングカイトの見つけ方は？", "acceptedAnswer": {"@type": "Answer", "text": "同じ数字の候補が2か所しかない「行」と「列」を1本ずつ探し、それぞれの1か所が同じ3×3ブロックに入っているか確かめます。"}}, {"@type": "Question", "name": "どの候補を消せますか？", "acceptedAnswer": {"@type": "Answer", "text": "ブロック外に残った行の端（F4）と列の端（I7）の両方から見える交差点（I4）の候補を1つ消せます。"}}, {"@type": "Question", "name": "Web版でも同じ問題を開けますか？", "acceptedAnswer": {"@type": "Answer", "text": "下のリンクから動画・解説と同じ候補メモが入った盤面をそのまま遊べます。"}}]}]}</script>
+</head>
+<body>
+<header class="header"><div class="shell nav"><a class="brand" href="/apps/ja/">Smart Puzzles</a><nav class="navlinks" aria-label="Smart Puzzles"><a href="/learn/sudoku/ja/">ナンプレの解説</a><a href="/play/sudoku/ja/">盤面で遊ぶ</a></nav></div></header>
+<main class="shell lesson-layout">
+  <article class="lesson-article">
+    <p class="breadcrumbs"><a href="/learn/sudoku/ja/">ナンプレの解説</a> / 2ストリングカイト</p>
+    <h1>2ストリングカイト：I4に2は入る？</h1>
+    <p>2ストリングカイトは、同じ数字の「行の強いリンク」と「列の強いリンク」を1つの3×3ブロックで橋渡しする手筋です。外側の2つの端が交差するマスからその候補を消せます。</p>
+    <section id="practice-two-string-kite" class="xwing-practice">
+      <h2>2ストリングカイト</h2>
+      <p>F行（F4・F9）と7列目（D7・I7）に注目し、候補2を消せる1マスを選んでください。</p>
+      <p><a class="button" data-reel-play href="/play/sudoku/ja/?puzzle=sudoku-9x9-reel-two-string-kite-i4">この9×9の問題を候補メモ付きで開く</a></p>
+      <div hidden data-xwing-board data-answer="I4"
+           data-right="正解です！F9とD7が同じブロック6にあるため、F4かI7のどちらかは必ず2になり、I4の2を消せます。"
+           data-wrong="F4と同じ列（4列目）かつI7と同じ行（I行）にあるマスを1つ見つけましょう。"
+           data-count="消せる1マスを選んでから確認してください。">
+        <table aria-label="2ストリングカイトの候補2練習盤面">
+<thead><tr><th scope="col"><span class="sr-only">行</span></th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead>
+<tbody>
+<tr><th scope="row">A</th><td><span class="sr-only">空欄</span></td><td><span class="sr-only">空欄</span></td><td class="box-right"><span class="sr-only">空欄</span></td><td><span class="sr-only">空欄</span></td><td><span class="sr-only">空欄</span></td><td class="box-right">9</td><td><span class="sr-only">空欄</span></td><td>2</td><td>3</td></tr>
+<tr><th scope="row">B</th><td><span class="sr-only">空欄</span></td><td>5</td><td class="box-right"><label><input type="checkbox" value="B3" aria-label="B3, 候補 2"><span aria-hidden="true">2</span></label></td><td><label><input type="checkbox" value="B4" aria-label="B4, 候補 2"><span aria-hidden="true">2</span></label></td><td><label><input type="checkbox" value="B5" aria-label="B5, 候補 2"><span aria-hidden="true">2</span></label></td><td class="box-right"><label><input type="checkbox" value="B6" aria-label="B6, 候補 2"><span aria-hidden="true">2</span></label></td><td><span class="sr-only">空欄</span></td><td><span class="sr-only">空欄</span></td><td><span class="sr-only">空欄</span></td></tr>
+<tr><th scope="row">C</th><td class="box-bottom">9</td><td class="box-bottom"><label><input type="checkbox" value="C2" aria-label="C2, 候補 2"><span aria-hidden="true">2</span></label></td><td class="box-right box-bottom">7</td><td class="box-bottom"><label><input type="checkbox" value="C4" aria-label="C4, 候補 2"><span aria-hidden="true">2</span></label></td><td class="box-bottom"><label><input type="checkbox" value="C5" aria-label="C5, 候補 2"><span aria-hidden="true">2</span></label></td><td class="box-right box-bottom"><label><input type="checkbox" value="C6" aria-label="C6, 候補 2"><span aria-hidden="true">2</span></label></td><td class="box-bottom"><span class="sr-only">空欄</span></td><td class="box-bottom"><span class="sr-only">空欄</span></td><td class="box-bottom">4</td></tr>
+<tr><th scope="row">D</th><td><span class="sr-only">空欄</span></td><td><span class="sr-only">空欄</span></td><td class="box-right"><span class="sr-only">空欄</span></td><td><label><input type="checkbox" value="D4" aria-label="D4, 候補 2"><span aria-hidden="true">2</span></label></td><td><label><input type="checkbox" value="D5" aria-label="D5, 候補 2"><span aria-hidden="true">2</span></label></td><td class="box-right"><label><input type="checkbox" value="D6" aria-label="D6, 候補 2"><span aria-hidden="true">2</span></label></td><td><label><input type="checkbox" value="D7" aria-label="D7, 候補 2"><span aria-hidden="true">2</span></label></td><td>3</td><td>9</td></tr>
+<tr><th scope="row">E</th><td>2</td><td><span class="sr-only">空欄</span></td><td class="box-right"><span class="sr-only">空欄</span></td><td><span class="sr-only">空欄</span></td><td>1</td><td class="box-right"><span class="sr-only">空欄</span></td><td>4</td><td><span class="sr-only">空欄</span></td><td><span class="sr-only">空欄</span></td></tr>
+<tr><th scope="row">F</th><td class="box-bottom"><span class="sr-only">空欄</span></td><td class="box-bottom"><span class="sr-only">空欄</span></td><td class="box-right box-bottom"><span class="sr-only">空欄</span></td><td class="box-bottom"><label><input type="checkbox" value="F4" aria-label="F4, 候補 2"><span aria-hidden="true">2</span></label></td><td class="box-bottom">5</td><td class="box-right box-bottom">4</td><td class="box-bottom">6</td><td class="box-bottom"><span class="sr-only">空欄</span></td><td class="box-bottom"><label><input type="checkbox" value="F9" aria-label="F9, 候補 2"><span aria-hidden="true">2</span></label></td></tr>
+<tr><th scope="row">G</th><td>8</td><td>4</td><td class="box-right"><label><input type="checkbox" value="G3" aria-label="G3, 候補 2"><span aria-hidden="true">2</span></label></td><td><label><input type="checkbox" value="G4" aria-label="G4, 候補 2"><span aria-hidden="true">2</span></label></td><td><label><input type="checkbox" value="G5" aria-label="G5, 候補 2"><span aria-hidden="true">2</span></label></td><td class="box-right">7</td><td>1</td><td><span class="sr-only">空欄</span></td><td>5</td></tr>
+<tr><th scope="row">H</th><td><span class="sr-only">空欄</span></td><td>6</td><td class="box-right"><label><input type="checkbox" value="H3" aria-label="H3, 候補 2"><span aria-hidden="true">2</span></label></td><td><label><input type="checkbox" value="H4" aria-label="H4, 候補 2"><span aria-hidden="true">2</span></label></td><td><label><input type="checkbox" value="H5" aria-label="H5, 候補 2"><span aria-hidden="true">2</span></label></td><td class="box-right"><label><input type="checkbox" value="H6" aria-label="H6, 候補 2"><span aria-hidden="true">2</span></label></td><td>3</td><td><span class="sr-only">空欄</span></td><td><label><input type="checkbox" value="H9" aria-label="H9, 候補 2"><span aria-hidden="true">2</span></label></td></tr>
+<tr><th scope="row">I</th><td><span class="sr-only">空欄</span></td><td><label><input type="checkbox" value="I2" aria-label="I2, 候補 2"><span aria-hidden="true">2</span></label></td><td class="box-right">3</td><td><label><input type="checkbox" value="I4" aria-label="I4, 候補 2"><span aria-hidden="true">2</span></label></td><td>8</td><td class="box-right"><label><input type="checkbox" value="I6" aria-label="I6, 候補 2"><span aria-hidden="true">2</span></label></td><td><label><input type="checkbox" value="I7" aria-label="I7, 候補 2"><span aria-hidden="true">2</span></label></td><td><span class="sr-only">空欄</span></td><td><label><input type="checkbox" value="I9" aria-label="I9, 候補 2"><span aria-hidden="true">2</span></label></td></tr>
+</tbody></table>
+        <p class="xwing-actions"><button type="button" data-xwing-check>答えを確認</button>
+          <button type="button" data-xwing-clear>クリア</button></p>
+        <p data-xwing-result role="status" aria-live="polite"></p>
+      </div>
+      <details><summary>解答を見る</summary>
+        <p>I4の候補2を消します。F4=2でもI7=2でもI4には2を入れられません。</p>
+      </details>
+      <p><a href="/learn/sudoku/ja/candidate-checker/">AIコーチのステップ解説ツールを使う</a> · <a href="/play/sudoku/ja/?daily9=today">今日の9×9ナンプレを解く</a></p>
+    </section>
+    <section aria-labelledby="why-two-string-kite">
+      <h2 id="why-two-string-kite">この手筋が成り立つ理由</h2>
+      <ul>
+        <li>F行で2の候補があるのはF4とF9の2マスだけです。</li>
+        <li>7列目で2の候補があるのはD7とI7の2マスだけです。</li>
+        <li>F9とD7は同じブロック6にあるため両方とも2にはなれません。よってF4かI7の少なくとも一方が2になります。</li>
+        <li>I4はF4と同じ列、I7と同じ行にあるため、どちらの場合もI4の2を消せます。</li>
+      </ul>
+    </section>
+    <section class="candidate-faq" aria-labelledby="faq-two-string-kite">
+      <h2 id="faq-two-string-kite">よくある質問</h2>
+      <details><summary>2ストリングカイトの見つけ方は？</summary><p>同じ数字の候補が2か所しかない「行」と「列」を1本ずつ探し、それぞれの1か所が同じ3×3ブロックに入っているか確かめます。</p></details>
+      <details><summary>どの候補を消せますか？</summary><p>ブロック外に残った行の端（F4）と列の端（I7）の両方から見える交差点（I4）の候補を1つ消せます。</p></details>
+      <details><summary>Web版でも同じ問題を開けますか？</summary><p>下のリンクから動画・解説と同じ候補メモが入った盤面をそのまま遊べます。</p></details>
+    </section>
+    <aside class="lesson-related">
+      <h2>さらに学ぶ</h2>
+      <p><a href="/learn/sudoku/ja/skyscraper/">Skyscraper</a> · <a href="/learn/sudoku/ja/">ナンプレの解説</a> · <a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">Smart Sudoku iOSアプリ</a></p>
+      <p>ほかの言語で読む · <a lang="en" hreflang="en" href="/learn/sudoku/two-string-kite/">English</a> · <a lang="zh-Hant" hreflang="zh-Hant" href="/learn/sudoku/zh-Hant/two-string-kite/">繁體中文</a> · <a lang="zh-Hans" hreflang="zh-Hans" href="/learn/sudoku/zh-Hans/two-string-kite/">简体中文</a> · <a lang="ko" hreflang="ko" href="/learn/sudoku/ko/two-string-kite/">한국어</a></p>
+    </aside>
+  </article>
+</main>
+<footer class="shell footer"><span>© 2026 Smart Puzzles</span><nav aria-label="Footer"><a href="/sudoku/ja/">Smart Sudoku App</a><a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">iOS App</a><a href="/privacy/">プライバシー</a><a href="/terms/">利用規約</a></nav></footer>
+</body></html>

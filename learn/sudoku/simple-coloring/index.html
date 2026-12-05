@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sudoku Simple Coloring (Color Wrap): Eliminate All 3 False 2s | Smart Sudoku</title>
+  <meta name="description" content="Learn Sudoku Simple Coloring with alternating blue and orange chains on candidate 2. Spot why C6 and H6 collide in column 6 to erase C6, H6 and I8.">
+  <link rel="canonical" href="https://smartpuzzlesapps.online/learn/sudoku/simple-coloring/">
+  <link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/sudoku/simple-coloring/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/simple-coloring/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/simple-coloring/">
+  <link rel="alternate" hreflang="ja" href="https://smartpuzzlesapps.online/learn/sudoku/ja/simple-coloring/">
+  <link rel="alternate" hreflang="ko" href="https://smartpuzzlesapps.online/learn/sudoku/ko/simple-coloring/">
+  <link rel="alternate" hreflang="x-default" href="https://smartpuzzlesapps.online/learn/sudoku/simple-coloring/">
+  <meta name="theme-color" content="#080f1a">
+  <link rel="icon" href="/apps/assets/studio-icon.svg">
+  <script src="/apps/assets/theme.js"></script>
+  <link rel="stylesheet" href="/apps/assets/site.css">
+  <link rel="stylesheet" href="/apps/assets/theme.css">
+  <link rel="stylesheet" href="/learn/assets/lessons.css">
+  <link rel="stylesheet" href="/learn/assets/x-wing-practice.css">
+  <script src="/learn/assets/x-wing-practice.js" defer></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Smart Puzzles">
+  <meta property="og:title" content="Sudoku Simple Coloring: can both blue 2s be right?">
+  <meta property="og:description" content="Learn Sudoku Simple Coloring with alternating blue and orange chains on candidate 2. Spot why C6 and H6 collide in column 6 to erase C6, H6 and I8.">
+  <meta property="og:url" content="https://smartpuzzlesapps.online/learn/sudoku/simple-coloring/">
+  <meta property="og:image" content="https://smartpuzzlesapps.online/apps/assets/share-sudoku.png">
+  <meta name="google-adsense-account" content="ca-pub-2987859449523053">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Sudoku Simple Coloring (Color Wrap): Eliminate All 3 False 2s | Smart Sudoku", "description": "Learn Sudoku Simple Coloring with alternating blue and orange chains on candidate 2. Spot why C6 and H6 collide in column 6 to erase C6, H6 and I8.", "url": "https://smartpuzzlesapps.online/learn/sudoku/simple-coloring/", "mainEntityOfPage": "https://smartpuzzlesapps.online/learn/sudoku/simple-coloring/", "inLanguage": "en", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "author": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/"}, "publisher": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Smart Puzzles", "item": "https://smartpuzzlesapps.online/apps/"}, {"@type": "ListItem", "position": 2, "name": "Sudoku lessons", "item": "https://smartpuzzlesapps.online/learn/sudoku/"}, {"@type": "ListItem", "position": 3, "name": "Simple Coloring", "item": "https://smartpuzzlesapps.online/learn/sudoku/simple-coloring/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are the two rules of Sudoku Simple Coloring?", "acceptedAnswer": {"@type": "Answer", "text": "Rule 2 (Color Wrap): if two same-color cells see each other, eliminate that entire color. Rule 4 (Color Trap): if an uncolored cell sees both colors, eliminate that candidate from it."}}, {"@type": "Question", "name": "What does a Color Wrap contradiction solve?", "acceptedAnswer": {"@type": "Answer", "text": "It removes the digit from every cell in the false color and immediately confirms every cell in the opposite color—often cracking an entire puzzle open."}}, {"@type": "Question", "name": "Which cells trigger the contradiction on this board?", "acceptedAnswer": {"@type": "Answer", "text": "C6 and H6 are both Blue and share column 6, proving C6, H6 and I8 cannot be 2."}}]}]}</script>
+</head>
+<body>
+<header class="header"><div class="shell nav"><a class="brand" href="/apps/">Smart Puzzles</a><nav class="navlinks" aria-label="Smart Puzzles"><a href="/learn/sudoku/">Sudoku lessons</a><a href="/play/sudoku/">Practise online</a></nav></div></header>
+<main class="shell lesson-layout">
+  <article class="lesson-article">
+    <p class="breadcrumbs"><a href="/learn/sudoku/">Sudoku lessons</a> / Simple Coloring</p>
+    <h1>Sudoku Simple Coloring: can both blue 2s be right?</h1>
+    <p>Simple Coloring links conjugate pairs of one digit with two alternating colors (Blue and Orange). When two cells of the same color see each other, that entire color cannot contain the digit—a Color Wrap contradiction.</p>
+    <section id="practice-simple-coloring" class="xwing-practice">
+      <h2>Simple Coloring</h2>
+      <p>Color C6 (Blue) → C8 (Orange) → I8 (Blue) → I5 (Orange) → H6 (Blue) → H9 (Orange). Pick the three Blue candidate 2s eliminated by the column-6 clash.</p>
+      <p><a class="button" data-reel-play href="/play/sudoku/?puzzle=sudoku-9x9-reel-simple-coloring">Open this exact 9×9 puzzle with pencil marks</a></p>
+      <div hidden data-xwing-board data-answer="C6 H6 I8"
+           data-right="Yes! Because C6 and H6 are both Blue and share column 6, the entire Blue group fails—erasing 2 from C6, H6 and I8."
+           data-wrong="Follow C6 (Blue) → C8 (Orange) → I8 (Blue) → I5 (Orange) → H6 (Blue). Which three cells carry the colliding Blue label?"
+           data-count="Select the three colliding Blue candidate 2s, then check.">
+        <table aria-label="Simple Coloring Sudoku board showing candidate 2s">
+<thead><tr><th scope="col"><span class="sr-only">Row</span></th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead>
+<tbody>
+<tr><th scope="row">A</th><td>7</td><td><label><input type="checkbox" value="A2" aria-label="A2, candidate 2"><span aria-hidden="true">2</span></label></td><td class="box-right">6</td><td>1</td><td><label><input type="checkbox" value="A5" aria-label="A5, candidate 2"><span aria-hidden="true">2</span></label></td><td class="box-right">8</td><td><label><input type="checkbox" value="A7" aria-label="A7, candidate 2"><span aria-hidden="true">2</span></label></td><td>3</td><td><label><input type="checkbox" value="A9" aria-label="A9, candidate 2"><span aria-hidden="true">2</span></label></td></tr>
+<tr><th scope="row">B</th><td>4</td><td><label><input type="checkbox" value="B2" aria-label="B2, candidate 2"><span aria-hidden="true">2</span></label></td><td class="box-right">3</td><td>6</td><td><label><input type="checkbox" value="B5" aria-label="B5, candidate 2"><span aria-hidden="true">2</span></label></td><td class="box-right"><label><input type="checkbox" value="B6" aria-label="B6, candidate 2"><span aria-hidden="true">2</span></label></td><td><label><input type="checkbox" value="B7" aria-label="B7, candidate 2"><span aria-hidden="true">2</span></label></td><td>1</td><td><label><input type="checkbox" value="B9" aria-label="B9, candidate 2"><span aria-hidden="true">2</span></label></td></tr>
+<tr><th scope="row">C</th><td class="box-bottom">5</td><td class="box-bottom">1</td><td class="box-right box-bottom">8</td><td class="box-bottom">4</td><td class="box-bottom">3</td><td class="box-right box-bottom"><label><input type="checkbox" value="C6" aria-label="C6, candidate 2"><span aria-hidden="true">2</span></label></td><td class="box-bottom">9</td><td class="box-bottom"><label><input type="checkbox" value="C8" aria-label="C8, candidate 2"><span aria-hidden="true">2</span></label></td><td class="box-bottom">6</td></tr>
+<tr><th scope="row">D</th><td>6</td><td>3</td><td class="box-right">2</td><td>8</td><td><span class="sr-only">Empty</span></td><td class="box-right">1</td><td>5</td><td><span class="sr-only">Empty</span></td><td>9</td></tr>
+<tr><th scope="row">E</th><td>1</td><td>8</td><td class="box-right">5</td><td>2</td><td><span class="sr-only">Empty</span></td><td class="box-right">9</td><td><span class="sr-only">Empty</span></td><td>6</td><td><span class="sr-only">Empty</span></td></tr>
+<tr><th scope="row">F</th><td class="box-bottom">9</td><td class="box-bottom">7</td><td class="box-right box-bottom">4</td><td class="box-bottom">5</td><td class="box-bottom">6</td><td class="box-right box-bottom">3</td><td class="box-bottom"><label><input type="checkbox" value="F7" aria-label="F7, candidate 2"><span aria-hidden="true">2</span></label></td><td class="box-bottom">8</td><td class="box-bottom"><label><input type="checkbox" value="F9" aria-label="F9, candidate 2"><span aria-hidden="true">2</span></label></td></tr>
+<tr><th scope="row">G</th><td>2</td><td>6</td><td class="box-right">1</td><td>9</td><td>8</td><td class="box-right">4</td><td><span class="sr-only">Empty</span></td><td>5</td><td><span class="sr-only">Empty</span></td></tr>
+<tr><th scope="row">H</th><td>8</td><td><span class="sr-only">Empty</span></td><td class="box-right">7</td><td>3</td><td>1</td><td class="box-right"><label><input type="checkbox" value="H6" aria-label="H6, candidate 2"><span aria-hidden="true">2</span></label></td><td>6</td><td>9</td><td><label><input type="checkbox" value="H9" aria-label="H9, candidate 2"><span aria-hidden="true">2</span></label></td></tr>
+<tr><th scope="row">I</th><td>3</td><td><span class="sr-only">Empty</span></td><td class="box-right">9</td><td>7</td><td><label><input type="checkbox" value="I5" aria-label="I5, candidate 2"><span aria-hidden="true">2</span></label></td><td class="box-right">6</td><td><span class="sr-only">Empty</span></td><td><label><input type="checkbox" value="I8" aria-label="I8, candidate 2"><span aria-hidden="true">2</span></label></td><td><span class="sr-only">Empty</span></td></tr>
+</tbody></table>
+        <p class="xwing-actions"><button type="button" data-xwing-check>Check my pick</button>
+          <button type="button" data-xwing-clear>Clear</button></p>
+        <p data-xwing-result role="status" aria-live="polite"></p>
+      </div>
+      <details><summary>Show full answer</summary>
+        <p>Erase candidate 2 from C6, H6 and I8. That simultaneously locks Orange cells C8, I5 and H9 as 2.</p>
+      </details>
+      <p><a href="/learn/sudoku/candidate-checker/">Try the step-by-step AI solver</a> · <a href="/play/sudoku/?daily9=today">Play today’s 9×9 daily puzzle</a></p>
+    </section>
+    <section aria-labelledby="why-simple-coloring">
+      <h2 id="why-simple-coloring">Why this logic works</h2>
+      <ul>
+        <li>Along every conjugate pair (two 2s in a row, column, or box), one cell is True and the other is False.</li>
+        <li>Alternating colors along C6(B) → C8(O) → I8(B) → I5(O) → H6(B) → H9(O) locks all Blue cells together.</li>
+        <li>C6 and H6 are both Blue yet sit together in column 6—both cannot hold a 2 at once.</li>
+        <li>Therefore every Blue cell in that cluster (C6, H6, I8) is false and loses candidate 2.</li>
+      </ul>
+    </section>
+    <section class="candidate-faq" aria-labelledby="faq-simple-coloring">
+      <h2 id="faq-simple-coloring">Frequently asked questions</h2>
+      <details><summary>What are the two rules of Sudoku Simple Coloring?</summary><p>Rule 2 (Color Wrap): if two same-color cells see each other, eliminate that entire color. Rule 4 (Color Trap): if an uncolored cell sees both colors, eliminate that candidate from it.</p></details>
+      <details><summary>What does a Color Wrap contradiction solve?</summary><p>It removes the digit from every cell in the false color and immediately confirms every cell in the opposite color—often cracking an entire puzzle open.</p></details>
+      <details><summary>Which cells trigger the contradiction on this board?</summary><p>C6 and H6 are both Blue and share column 6, proving C6, H6 and I8 cannot be 2.</p></details>
+    </section>
+    <aside class="lesson-related">
+      <h2>Keep learning</h2>
+      <p><a href="/learn/sudoku/two-string-kite/">Two String Kite</a> · <a href="/learn/sudoku/">Sudoku lessons</a> · <a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">Smart Sudoku iOS app</a></p>
+      <p>Read in another language · <a lang="zh-Hant" hreflang="zh-Hant" href="/learn/sudoku/zh-Hant/simple-coloring/">繁體中文</a> · <a lang="zh-Hans" hreflang="zh-Hans" href="/learn/sudoku/zh-Hans/simple-coloring/">简体中文</a> · <a lang="ja" hreflang="ja" href="/learn/sudoku/ja/simple-coloring/">日本語</a> · <a lang="ko" hreflang="ko" href="/learn/sudoku/ko/simple-coloring/">한국어</a></p>
+    </aside>
+  </article>
+</main>
+<footer class="shell footer"><span>© 2026 Smart Puzzles</span><nav aria-label="Footer"><a href="/sudoku/">Smart Sudoku App</a><a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">iOS App</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></footer>
+</body></html>

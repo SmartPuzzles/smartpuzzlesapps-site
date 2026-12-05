@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>스도쿠 심플 컬러링(Simple Coloring) 공략과 실전 연습 | Smart Sudoku</title>
+  <meta name="description" content="후보 2의 강한 링크를 파란색과 주황색으로 번갈아 칠해 모순을 찾는 심플 컬러링 가이드. C6, H6, I8에서 2를 지우는 이유를 익혀 보세요.">
+  <link rel="canonical" href="https://smartpuzzlesapps.online/learn/sudoku/ko/simple-coloring/">
+  <link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/sudoku/simple-coloring/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/simple-coloring/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/simple-coloring/">
+  <link rel="alternate" hreflang="ja" href="https://smartpuzzlesapps.online/learn/sudoku/ja/simple-coloring/">
+  <link rel="alternate" hreflang="ko" href="https://smartpuzzlesapps.online/learn/sudoku/ko/simple-coloring/">
+  <link rel="alternate" hreflang="x-default" href="https://smartpuzzlesapps.online/learn/sudoku/simple-coloring/">
+  <meta name="theme-color" content="#080f1a">
+  <link rel="icon" href="/apps/assets/studio-icon.svg">
+  <script src="/apps/assets/theme.js"></script>
+  <link rel="stylesheet" href="/apps/assets/site.css">
+  <link rel="stylesheet" href="/apps/assets/theme.css">
+  <link rel="stylesheet" href="/learn/assets/lessons.css">
+  <link rel="stylesheet" href="/learn/assets/x-wing-practice.css">
+  <script src="/learn/assets/x-wing-practice.js" defer></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Smart Puzzles">
+  <meta property="og:title" content="심플 컬러링: 파란색 두 칸에 모두 2가 들어갈까요?">
+  <meta property="og:description" content="후보 2의 강한 링크를 파란색과 주황색으로 번갈아 칠해 모순을 찾는 심플 컬러링 가이드. C6, H6, I8에서 2를 지우는 이유를 익혀 보세요.">
+  <meta property="og:url" content="https://smartpuzzlesapps.online/learn/sudoku/ko/simple-coloring/">
+  <meta property="og:image" content="https://smartpuzzlesapps.online/apps/assets/share-sudoku.png">
+  <meta name="google-adsense-account" content="ca-pub-2987859449523053">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "스도쿠 심플 컬러링(Simple Coloring) 공략과 실전 연습 | Smart Sudoku", "description": "후보 2의 강한 링크를 파란색과 주황색으로 번갈아 칠해 모순을 찾는 심플 컬러링 가이드. C6, H6, I8에서 2를 지우는 이유를 익혀 보세요.", "url": "https://smartpuzzlesapps.online/learn/sudoku/ko/simple-coloring/", "mainEntityOfPage": "https://smartpuzzlesapps.online/learn/sudoku/ko/simple-coloring/", "inLanguage": "ko", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "author": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/ko/"}, "publisher": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/ko/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Smart Puzzles", "item": "https://smartpuzzlesapps.online/apps/ko/"}, {"@type": "ListItem", "position": 2, "name": "스도쿠 풀이", "item": "https://smartpuzzlesapps.online/learn/sudoku/ko/"}, {"@type": "ListItem", "position": 3, "name": "심플 컬러링", "item": "https://smartpuzzlesapps.online/learn/sudoku/ko/simple-coloring/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "심플 컬러링의 컬러 랩(Color Wrap)과 컬러 트랩(Color Trap)은 어떻게 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "같은 색 두 칸이 서로를 보면 그 색 전체를 지우는 것이 컬러 랩이고, 파랑과 주황을 동시에 보는 바깥 칸의 후보를 지우는 것이 컬러 트랩입니다."}}, {"@type": "Question", "name": "모순이 나면 왜 반대쪽 색이 바로 정답이 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "강한 링크는 둘 중 하나가 반드시 참이어야 하므로 한 색이 모두 탈락하면 반대 색이 전부 확정됩니다."}}, {"@type": "Question", "name": "앱에서도 셀 색상 칠하기 기능을 지원하나요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 웹 보드와 iOS Smart Sudoku 앱 모두에서 칸 색상 칠하기를 바로 써 볼 수 있습니다."}}]}]}</script>
+</head>
+<body>
+<header class="header"><div class="shell nav"><a class="brand" href="/apps/ko/">Smart Puzzles</a><nav class="navlinks" aria-label="Smart Puzzles"><a href="/learn/sudoku/ko/">스도쿠 풀이</a><a href="/play/sudoku/ko/">온라인 플레이</a></nav></div></header>
+<main class="shell lesson-layout">
+  <article class="lesson-article">
+    <p class="breadcrumbs"><a href="/learn/sudoku/ko/">스도쿠 풀이</a> / 심플 컬러링</p>
+    <h1>심플 컬러링: 파란색 두 칸에 모두 2가 들어갈까요?</h1>
+    <p>심플 컬러링은 한 숫자의 강한 링크를 두 색(파랑·주황)으로 번갈아 표시하는 기법입니다. 같은 색 두 칸이 한 행·열·상자 안에서 만나면 그 색 전체가 거짓이 되어 모두 지울 수 있습니다.</p>
+    <section id="practice-simple-coloring" class="xwing-practice">
+      <h2>심플 컬러링</h2>
+      <p>C6(파랑) → C8(주황) → I8(파랑) → I5(주황) → H6(파랑) → H9(주황) 순서로 색칠한 뒤 모순되는 파란색 3칸을 고르세요.</p>
+      <p><a class="button" data-reel-play href="/play/sudoku/ko/?puzzle=sudoku-9x9-reel-simple-coloring">같은 9×9 퍼즐 열기 (후보 메모 포함)</a></p>
+      <div hidden data-xwing-board data-answer="C6 H6 I8"
+           data-right="정답입니다! C6과 H6이 모두 파란색인데 같은 6열에 있어, 파란색 그룹인 C6, H6, I8에서 모두 2를 지울 수 있습니다."
+           data-wrong="체인을 따라 파란색으로 표시되는 C6, I8, H6 세 칸을 모두 선택해 보세요."
+           data-count="충돌하는 파란색 후보 2를 세 칸 고른 뒤 확인하세요.">
+        <table aria-label="심플 컬러링 후보 2 연습 보드">
+<thead><tr><th scope="col"><span class="sr-only">행</span></th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead>
+<tbody>
+<tr><th scope="row">A</th><td>7</td><td><label><input type="checkbox" value="A2" aria-label="A2, 후보 2"><span aria-hidden="true">2</span></label></td><td class="box-right">6</td><td>1</td><td><label><input type="checkbox" value="A5" aria-label="A5, 후보 2"><span aria-hidden="true">2</span></label></td><td class="box-right">8</td><td><label><input type="checkbox" value="A7" aria-label="A7, 후보 2"><span aria-hidden="true">2</span></label></td><td>3</td><td><label><input type="checkbox" value="A9" aria-label="A9, 후보 2"><span aria-hidden="true">2</span></label></td></tr>
+<tr><th scope="row">B</th><td>4</td><td><label><input type="checkbox" value="B2" aria-label="B2, 후보 2"><span aria-hidden="true">2</span></label></td><td class="box-right">3</td><td>6</td><td><label><input type="checkbox" value="B5" aria-label="B5, 후보 2"><span aria-hidden="true">2</span></label></td><td class="box-right"><label><input type="checkbox" value="B6" aria-label="B6, 후보 2"><span aria-hidden="true">2</span></label></td><td><label><input type="checkbox" value="B7" aria-label="B7, 후보 2"><span aria-hidden="true">2</span></label></td><td>1</td><td><label><input type="checkbox" value="B9" aria-label="B9, 후보 2"><span aria-hidden="true">2</span></label></td></tr>
+<tr><th scope="row">C</th><td class="box-bottom">5</td><td class="box-bottom">1</td><td class="box-right box-bottom">8</td><td class="box-bottom">4</td><td class="box-bottom">3</td><td class="box-right box-bottom"><label><input type="checkbox" value="C6" aria-label="C6, 후보 2"><span aria-hidden="true">2</span></label></td><td class="box-bottom">9</td><td class="box-bottom"><label><input type="checkbox" value="C8" aria-label="C8, 후보 2"><span aria-hidden="true">2</span></label></td><td class="box-bottom">6</td></tr>
+<tr><th scope="row">D</th><td>6</td><td>3</td><td class="box-right">2</td><td>8</td><td><span class="sr-only">빈칸</span></td><td class="box-right">1</td><td>5</td><td><span class="sr-only">빈칸</span></td><td>9</td></tr>
+<tr><th scope="row">E</th><td>1</td><td>8</td><td class="box-right">5</td><td>2</td><td><span class="sr-only">빈칸</span></td><td class="box-right">9</td><td><span class="sr-only">빈칸</span></td><td>6</td><td><span class="sr-only">빈칸</span></td></tr>
+<tr><th scope="row">F</th><td class="box-bottom">9</td><td class="box-bottom">7</td><td class="box-right box-bottom">4</td><td class="box-bottom">5</td><td class="box-bottom">6</td><td class="box-right box-bottom">3</td><td class="box-bottom"><label><input type="checkbox" value="F7" aria-label="F7, 후보 2"><span aria-hidden="true">2</span></label></td><td class="box-bottom">8</td><td class="box-bottom"><label><input type="checkbox" value="F9" aria-label="F9, 후보 2"><span aria-hidden="true">2</span></label></td></tr>
+<tr><th scope="row">G</th><td>2</td><td>6</td><td class="box-right">1</td><td>9</td><td>8</td><td class="box-right">4</td><td><span class="sr-only">빈칸</span></td><td>5</td><td><span class="sr-only">빈칸</span></td></tr>
+<tr><th scope="row">H</th><td>8</td><td><span class="sr-only">빈칸</span></td><td class="box-right">7</td><td>3</td><td>1</td><td class="box-right"><label><input type="checkbox" value="H6" aria-label="H6, 후보 2"><span aria-hidden="true">2</span></label></td><td>6</td><td>9</td><td><label><input type="checkbox" value="H9" aria-label="H9, 후보 2"><span aria-hidden="true">2</span></label></td></tr>
+<tr><th scope="row">I</th><td>3</td><td><span class="sr-only">빈칸</span></td><td class="box-right">9</td><td>7</td><td><label><input type="checkbox" value="I5" aria-label="I5, 후보 2"><span aria-hidden="true">2</span></label></td><td class="box-right">6</td><td><span class="sr-only">빈칸</span></td><td><label><input type="checkbox" value="I8" aria-label="I8, 후보 2"><span aria-hidden="true">2</span></label></td><td><span class="sr-only">빈칸</span></td></tr>
+</tbody></table>
+        <p class="xwing-actions"><button type="button" data-xwing-check>정답 확인</button>
+          <button type="button" data-xwing-clear>지우기</button></p>
+        <p data-xwing-result role="status" aria-live="polite"></p>
+      </div>
+      <details><summary>정답 해설 보기</summary>
+        <p>C6, H6, I8에서 후보 2를 지우고, 동시에 주황색 칸인 C8, I5, H9에 2를 확정할 수 있습니다.</p>
+      </details>
+      <p><a href="/learn/sudoku/ko/candidate-checker/">무료 AI 코치 단계별 풀이기 쓰기</a> · <a href="/play/sudoku/ko/?daily9=today">오늘의 9×9 스도쿠 풀기</a></p>
+    </section>
+    <section aria-labelledby="why-simple-coloring">
+      <h2 id="why-simple-coloring">왜 지울 수 있을까?</h2>
+      <ul>
+        <li>각 강한 링크의 양 끝은 하나가 참이면 다른 하나는 거짓이므로 교대로 색이 결정됩니다.</li>
+        <li>C6(파랑) → C8(주황) → I8(파랑) → I5(주황) → H6(파랑) → H9(주황)으로 이어 보면 C6과 H6이 모두 파란색입니다.</li>
+        <li>같은 6열에 2가 두 번 들어갈 수 없으므로 파란색 가정은 모순입니다.</li>
+        <li>따라서 연결된 파란색 칸(C6, H6, I8) 모두에서 후보 2를 제거합니다.</li>
+      </ul>
+    </section>
+    <section class="candidate-faq" aria-labelledby="faq-simple-coloring">
+      <h2 id="faq-simple-coloring">자주 묻는 질문</h2>
+      <details><summary>심플 컬러링의 컬러 랩(Color Wrap)과 컬러 트랩(Color Trap)은 어떻게 다른가요?</summary><p>같은 색 두 칸이 서로를 보면 그 색 전체를 지우는 것이 컬러 랩이고, 파랑과 주황을 동시에 보는 바깥 칸의 후보를 지우는 것이 컬러 트랩입니다.</p></details>
+      <details><summary>모순이 나면 왜 반대쪽 색이 바로 정답이 되나요?</summary><p>강한 링크는 둘 중 하나가 반드시 참이어야 하므로 한 색이 모두 탈락하면 반대 색이 전부 확정됩니다.</p></details>
+      <details><summary>앱에서도 셀 색상 칠하기 기능을 지원하나요?</summary><p>네, 웹 보드와 iOS Smart Sudoku 앱 모두에서 칸 색상 칠하기를 바로 써 볼 수 있습니다.</p></details>
+    </section>
+    <aside class="lesson-related">
+      <h2>계속 연습하기</h2>
+      <p><a href="/learn/sudoku/ko/two-string-kite/">Two String Kite</a> · <a href="/learn/sudoku/ko/">스도쿠 풀이</a> · <a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">Smart Sudoku iOS 앱</a></p>
+      <p>다른 언어로 읽기 · <a lang="en" hreflang="en" href="/learn/sudoku/simple-coloring/">English</a> · <a lang="zh-Hant" hreflang="zh-Hant" href="/learn/sudoku/zh-Hant/simple-coloring/">繁體中文</a> · <a lang="zh-Hans" hreflang="zh-Hans" href="/learn/sudoku/zh-Hans/simple-coloring/">简体中文</a> · <a lang="ja" hreflang="ja" href="/learn/sudoku/ja/simple-coloring/">日本語</a></p>
+    </aside>
+  </article>
+</main>
+<footer class="shell footer"><span>© 2026 Smart Puzzles</span><nav aria-label="Footer"><a href="/sudoku/ko/">Smart Sudoku App</a><a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">iOS App</a><a href="/privacy/">개인정보 처리방침</a><a href="/terms/">이용약관</a></nav></footer>
+</body></html>

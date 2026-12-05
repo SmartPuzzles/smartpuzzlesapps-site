@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hans" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>数独摩天楼技巧（Skyscraper）教学与实战例题 | Smart Sudoku</title>
+  <meta name="description" content="用真实 9×9 棋盘学会摩天楼技巧。比较 C 行与 H 行的候选数 2，互动选出为什么 A9、B9 和 I8 的 2 可以删除。">
+  <link rel="canonical" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/skyscraper/">
+  <link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/sudoku/skyscraper/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/skyscraper/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/skyscraper/">
+  <link rel="alternate" hreflang="ja" href="https://smartpuzzlesapps.online/learn/sudoku/ja/skyscraper/">
+  <link rel="alternate" hreflang="ko" href="https://smartpuzzlesapps.online/learn/sudoku/ko/skyscraper/">
+  <link rel="alternate" hreflang="x-default" href="https://smartpuzzlesapps.online/learn/sudoku/skyscraper/">
+  <meta name="theme-color" content="#080f1a">
+  <link rel="icon" href="/apps/assets/studio-icon.svg">
+  <script src="/apps/assets/theme.js"></script>
+  <link rel="stylesheet" href="/apps/assets/site.css">
+  <link rel="stylesheet" href="/apps/assets/theme.css">
+  <link rel="stylesheet" href="/learn/assets/lessons.css">
+  <link rel="stylesheet" href="/learn/assets/x-wing-practice.css">
+  <script src="/learn/assets/x-wing-practice.js" defer></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Smart Puzzles">
+  <meta property="og:title" content="数独摩天楼（Skyscraper）：哪三个 2 可以删掉？">
+  <meta property="og:description" content="用真实 9×9 棋盘学会摩天楼技巧。比较 C 行与 H 行的候选数 2，互动选出为什么 A9、B9 和 I8 的 2 可以删除。">
+  <meta property="og:url" content="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/skyscraper/">
+  <meta property="og:image" content="https://smartpuzzlesapps.online/apps/assets/share-sudoku.png">
+  <meta name="google-adsense-account" content="ca-pub-2987859449523053">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "数独摩天楼技巧（Skyscraper）教学与实战例题 | Smart Sudoku", "description": "用真实 9×9 棋盘学会摩天楼技巧。比较 C 行与 H 行的候选数 2，互动选出为什么 A9、B9 和 I8 的 2 可以删除。", "url": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/skyscraper/", "mainEntityOfPage": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/skyscraper/", "inLanguage": "zh-Hans", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "author": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/zh-Hans/"}, "publisher": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/zh-Hans/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Smart Puzzles", "item": "https://smartpuzzlesapps.online/apps/zh-Hans/"}, {"@type": "ListItem", "position": 2, "name": "数独教程", "item": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/"}, {"@type": "ListItem", "position": 3, "name": "摩天楼（Skyscraper）", "item": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/skyscraper/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "什么是数独摩天楼（Skyscraper）？", "acceptedAnswer": {"@type": "Answer", "text": "摩天楼是一种单数字强链技巧，利用共享一列（或一行）的两组共轭对，消除同时看见两个外露端点的同数字候选。"}}, {"@type": "Question", "name": "摩天楼和 X-Wing 有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "X-Wing 四个角对齐成矩形；摩天楼只有一端对齐、另一端错位，像两栋高低不同的楼顶。"}}, {"@type": "Question", "name": "如何在解题时快速发现摩天楼？", "acceptedAnswer": {"@type": "Answer", "text": "先扫描只剩两个候选位置的同数字行或列，配对共享同一直线的组合，或使用本网站的 AI 教练工具辅助检查。"}}]}]}</script>
+</head>
+<body>
+<header class="header"><div class="shell nav"><a class="brand" href="/apps/zh-Hans/">Smart Puzzles</a><nav class="navlinks" aria-label="Smart Puzzles"><a href="/learn/sudoku/zh-Hans/">数独教程</a><a href="/play/sudoku/zh-Hans/">在线玩数独</a></nav></div></header>
+<main class="shell lesson-layout">
+  <article class="lesson-article">
+    <p class="breadcrumbs"><a href="/learn/sudoku/zh-Hans/">数独教程</a> / 摩天楼（Skyscraper）</p>
+    <h1>数独摩天楼（Skyscraper）：哪三个 2 可以删掉？</h1>
+    <p>摩天楼就像“只对齐一边的 X-Wing”。当两行各自只有两个候选数 2，且共用了同一列作“底座”，另一端高低错开形成两个“屋顶”，同时看见两个屋顶的 2 就能消除。</p>
+    <section id="practice-skyscraper" class="xwing-practice">
+      <h2>摩天楼（Skyscraper）</h2>
+      <p>棋盘标出了候选数 2。选出能同时看见 C8 和 H9 两个屋顶的三个 2。</p>
+      <p><a class="button" data-reel-play href="/play/sudoku/zh-Hans/?puzzle=sudoku-9x9-reel-skyscraper">打开同一盘 9×9 原题（已载入笔记）</a></p>
+      <div hidden data-xwing-board data-answer="A9 B9 I8"
+           data-right="正确！A9、B9 和 I8 都能同时看见 C8 与 H9，因此都可以删除候选数 2。"
+           data-wrong="C6、C8、H6、H9 四格保留不动。找找看哪三个 2 同时受 C8 和 H9 影响。"
+           data-count="请选满三个要删除的 2 后再核对。">
+        <table aria-label="数独摩天楼候选数 2 练习棋盘">
+<thead><tr><th scope="col"><span class="sr-only">行</span></th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead>
+<tbody>
+<tr><th scope="row">A</th><td>7</td><td><label><input type="checkbox" value="A2" aria-label="A2, 候选数 2"><span aria-hidden="true">2</span></label></td><td class="box-right">6</td><td>1</td><td><label><input type="checkbox" value="A5" aria-label="A5, 候选数 2"><span aria-hidden="true">2</span></label></td><td class="box-right">8</td><td><label><input type="checkbox" value="A7" aria-label="A7, 候选数 2"><span aria-hidden="true">2</span></label></td><td>3</td><td><label><input type="checkbox" value="A9" aria-label="A9, 候选数 2"><span aria-hidden="true">2</span></label></td></tr>
+<tr><th scope="row">B</th><td>4</td><td><label><input type="checkbox" value="B2" aria-label="B2, 候选数 2"><span aria-hidden="true">2</span></label></td><td class="box-right">3</td><td>6</td><td><label><input type="checkbox" value="B5" aria-label="B5, 候选数 2"><span aria-hidden="true">2</span></label></td><td class="box-right"><label><input type="checkbox" value="B6" aria-label="B6, 候选数 2"><span aria-hidden="true">2</span></label></td><td><label><input type="checkbox" value="B7" aria-label="B7, 候选数 2"><span aria-hidden="true">2</span></label></td><td>1</td><td><label><input type="checkbox" value="B9" aria-label="B9, 候选数 2"><span aria-hidden="true">2</span></label></td></tr>
+<tr><th scope="row">C</th><td class="box-bottom">5</td><td class="box-bottom">1</td><td class="box-right box-bottom">8</td><td class="box-bottom">4</td><td class="box-bottom">3</td><td class="box-right box-bottom"><label><input type="checkbox" value="C6" aria-label="C6, 候选数 2"><span aria-hidden="true">2</span></label></td><td class="box-bottom">9</td><td class="box-bottom"><label><input type="checkbox" value="C8" aria-label="C8, 候选数 2"><span aria-hidden="true">2</span></label></td><td class="box-bottom">6</td></tr>
+<tr><th scope="row">D</th><td>6</td><td>3</td><td class="box-right">2</td><td>8</td><td><span class="sr-only">空格</span></td><td class="box-right">1</td><td>5</td><td><span class="sr-only">空格</span></td><td>9</td></tr>
+<tr><th scope="row">E</th><td>1</td><td>8</td><td class="box-right">5</td><td>2</td><td><span class="sr-only">空格</span></td><td class="box-right">9</td><td><span class="sr-only">空格</span></td><td>6</td><td><span class="sr-only">空格</span></td></tr>
+<tr><th scope="row">F</th><td class="box-bottom">9</td><td class="box-bottom">7</td><td class="box-right box-bottom">4</td><td class="box-bottom">5</td><td class="box-bottom">6</td><td class="box-right box-bottom">3</td><td class="box-bottom"><label><input type="checkbox" value="F7" aria-label="F7, 候选数 2"><span aria-hidden="true">2</span></label></td><td class="box-bottom">8</td><td class="box-bottom"><label><input type="checkbox" value="F9" aria-label="F9, 候选数 2"><span aria-hidden="true">2</span></label></td></tr>
+<tr><th scope="row">G</th><td>2</td><td>6</td><td class="box-right">1</td><td>9</td><td>8</td><td class="box-right">4</td><td><span class="sr-only">空格</span></td><td>5</td><td><span class="sr-only">空格</span></td></tr>
+<tr><th scope="row">H</th><td>8</td><td><span class="sr-only">空格</span></td><td class="box-right">7</td><td>3</td><td>1</td><td class="box-right"><label><input type="checkbox" value="H6" aria-label="H6, 候选数 2"><span aria-hidden="true">2</span></label></td><td>6</td><td>9</td><td><label><input type="checkbox" value="H9" aria-label="H9, 候选数 2"><span aria-hidden="true">2</span></label></td></tr>
+<tr><th scope="row">I</th><td>3</td><td><span class="sr-only">空格</span></td><td class="box-right">9</td><td>7</td><td><label><input type="checkbox" value="I5" aria-label="I5, 候选数 2"><span aria-hidden="true">2</span></label></td><td class="box-right">6</td><td><span class="sr-only">空格</span></td><td><label><input type="checkbox" value="I8" aria-label="I8, 候选数 2"><span aria-hidden="true">2</span></label></td><td><span class="sr-only">空格</span></td></tr>
+</tbody></table>
+        <p class="xwing-actions"><button type="button" data-xwing-check>核对选择</button>
+          <button type="button" data-xwing-clear>清除选择</button></p>
+        <p data-xwing-result role="status" aria-live="polite"></p>
+      </div>
+      <details><summary>查看完整解答</summary>
+        <p>删除 A9、B9 和 I8 的候选数 2，因为 C8 和 H9 至少有一格必须填 2。</p>
+      </details>
+      <p><a href="/learn/sudoku/zh-Hans/candidate-checker/">使用免费 AI 教练分步求解器</a> · <a href="/play/sudoku/zh-Hans/?daily9=today">玩今日 9×9 每日数独</a></p>
+    </section>
+    <section aria-labelledby="why-skyscraper">
+      <h2 id="why-skyscraper">推理步骤详解</h2>
+      <ul>
+        <li>C 行的 2 只能在 C6 或 C8；H 行的 2 只能在 H6 或 H9。</li>
+        <li>C6 和 H6 同在第 6 列，不能同时填 2，因此 C8 和 H9 中至少有一格必须是 2。</li>
+        <li>A9、B9 同时位于右上宫（见 C8）与第 9 列（见 H9）；I8 同时位于第 8 列（见 C8）与右下宫（见 H9）。</li>
+        <li>因此无论哪一个是 2，A9、B9 和 I8 都不能再填 2。</li>
+      </ul>
+    </section>
+    <section class="candidate-faq" aria-labelledby="faq-skyscraper">
+      <h2 id="faq-skyscraper">常见问题</h2>
+      <details><summary>什么是数独摩天楼（Skyscraper）？</summary><p>摩天楼是一种单数字强链技巧，利用共享一列（或一行）的两组共轭对，消除同时看见两个外露端点的同数字候选。</p></details>
+      <details><summary>摩天楼和 X-Wing 有什么区别？</summary><p>X-Wing 四个角对齐成矩形；摩天楼只有一端对齐、另一端错位，像两栋高低不同的楼顶。</p></details>
+      <details><summary>如何在解题时快速发现摩天楼？</summary><p>先扫描只剩两个候选位置的同数字行或列，配对共享同一直线的组合，或使用本网站的 AI 教练工具辅助检查。</p></details>
+    </section>
+    <aside class="lesson-related">
+      <h2>继续学习</h2>
+      <p><a href="/learn/sudoku/zh-Hans/x-wing/">X Wing</a> · <a href="/learn/sudoku/zh-Hans/">数独教程</a> · <a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">Smart Sudoku iOS App</a></p>
+      <p>切换语言 · <a lang="en" hreflang="en" href="/learn/sudoku/skyscraper/">English</a> · <a lang="zh-Hant" hreflang="zh-Hant" href="/learn/sudoku/zh-Hant/skyscraper/">繁體中文</a> · <a lang="ja" hreflang="ja" href="/learn/sudoku/ja/skyscraper/">日本語</a> · <a lang="ko" hreflang="ko" href="/learn/sudoku/ko/skyscraper/">한국어</a></p>
+    </aside>
+  </article>
+</main>
+<footer class="shell footer"><span>© 2026 Smart Puzzles</span><nav aria-label="Footer"><a href="/sudoku/zh-Hans/">Smart Sudoku App</a><a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">iOS App</a><a href="/privacy/">隐私政策</a><a href="/terms/">使用条款</a></nav></footer>
+</body></html>

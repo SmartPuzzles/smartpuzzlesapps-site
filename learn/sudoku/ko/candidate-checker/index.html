@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>스도쿠 단계별 AI 코치 및 후보 숫자 확인기 | 6×6·9×9</title>
-<meta name="description" content="6×6 또는 9×9 스도쿠를 붙여넣어 후보 숫자를 계산하고, 싱글·페어·잠긴 후보·X-윙까지 정답 스포일러 없이 다음 한 수의 이유를 확인하세요.">
+<title>무료 스도쿠 단계별 풀이 및 AI 코치 | 6×6·9×9</title>
+<meta name="description" content="칸을 눌러 직접 숫자를 입력하거나 퍼즐 문자열을 붙여넣으면 후보 숫자를 계산하고, 싱글·배열·잠긴 후보·X-윙까지 스포일러 없이 다음 한 수를 설명해 줍니다.">
 <link rel="canonical" href="https://smartpuzzlesapps.online/learn/sudoku/ko/candidate-checker/">
 <link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/sudoku/candidate-checker/">
 <link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/candidate-checker/">
@@ -14,7 +14,7 @@
 <link rel="alternate" hreflang="x-default" href="https://smartpuzzlesapps.online/learn/sudoku/candidate-checker/">
 <link rel="stylesheet" href="/apps/assets/site.css">
 <link rel="stylesheet" href="/apps/assets/theme.css">
-<link rel="stylesheet" href="/learn/assets/sudoku-candidate-checker.css?v=20261204-coach-tool">
+<link rel="stylesheet" href="/learn/assets/sudoku-candidate-checker.css?v=20261205-visual-solver">
 <link rel="icon" href="/sudoku/assets/icon.webp">
 <script src="/apps/assets/theme.js"></script>
 <meta property="og:type" content="website">
@@ -24,7 +24,7 @@
 <meta property="og:image" content="https://smartpuzzlesapps.online/sudoku/assets/share.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "스도쿠 단계별 AI 코치 및 후보 숫자 확인기", "url": "https://smartpuzzlesapps.online/learn/sudoku/ko/candidate-checker/", "description": "6×6 또는 9×9 스도쿠를 붙여넣고 싱글부터 X-윙까지 다음 논리적 단계의 해설을 확인하세요.", "inLanguage": "ko", "applicationCategory": "EducationalApplication", "operatingSystem": "Web browser", "isAccessibleForFree": true}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "어떤 스도쿠 풀이 기법을 설명해 주나요?", "acceptedAnswer": {"@type": "Answer", "text": "브라우저 안에서 싱글, 페어·트리플·쿼드, 포인팅·박스라인 제거, X-윙까지 관련 칸을 강조하며 단계별로 설명합니다."}}]}]}</script>
 <script type="application/json" data-candidate-words>{"invalid": "숫자, 점 또는 안내에 나온 구분 기호만 사용하세요.", "length": "6×6은 36칸, 9×9는 81칸을 입력하세요.", "range": "6×6에서 채운 칸은 1부터 6까지만 사용할 수 있습니다.", "none": "없음", "candidates": "후보", "row": "같은 행에 있는 숫자", "column": "같은 열에 있는 숫자", "box": "같은 구역에 있는 숫자", "conflictCell": "중복된 숫자", "conflicts": "같은 행, 열 또는 구역에 중복된 숫자가 있습니다. 다음 칸을 확인하세요:", "complete": "모든 칸이 채워져 있고 행, 열, 구역의 규칙을 충족합니다.", "blocked": "! 표시가 있는 칸에는 후보가 없습니다. 입력한 숫자를 확인하세요.", "ready": "빈칸을 선택하면 후보 숫자를 확인할 수 있습니다.", "tap": "작은 숫자는 현재 행, 열, 구역을 기준으로 계산한 후보입니다.", "shareCopied": "퍼즐 링크를 복사했어요.", "shareFallback": "선택된 링크를 복사해 이 퍼즐을 공유할 수 있어요.", "hint": {"single": "{cell}에는 {number}만 들어갈 수 있어요. 다른 숫자는 같은 행, 열 또는 구역에 이미 있어요.", "hidden": "{unit}에서 {number}를 넣을 수 있는 칸은 {cell}뿐이에요.", "units": {"row": "{index}행", "column": "{index}열", "box": "{index}번 구역"}, "none": "후보가 하나인 칸이나 숫자가 들어갈 자리가 하나뿐인 곳을 찾지 못했어요. 빈칸을 선택하면 후보 숫자를 확인할 수 있어요."}}</script>
-<script type="module" src="/learn/assets/sudoku-candidate-checker.js?v=20261204-coach-tool"></script>
+<script type="module" src="/learn/assets/sudoku-candidate-checker.js?v=20261205-visual-solver"></script>
 <meta name="google-adsense-account" content="ca-pub-2987859449523053">
 </head>
 <body>
@@ -32,16 +32,22 @@
 <header class="header"><div class="shell nav"><a class="brand" href="/apps/ko/">Smart Puzzles</a>
 <nav class="navlinks"><a href="/learn/sudoku/ko/">스도쿠 풀이</a></nav></div></header>
 <main id="content" class="shell candidate-page">
-<h1>스도쿠 단계별 AI 코치 &amp; 후보 숫자 확인기</h1>
-<p class="candidate-intro">6×6 또는 9×9 스도쿠를 붙여넣어 후보 숫자를 확인하고, 싱글·페어·잠긴 후보·X-윙 등 다음 논리적 단계의 해설을 확인해 보세요.</p>
+<h1>단계별 스도쿠 풀이 &amp; AI 코치</h1>
+<p class="candidate-intro">아래 보드의 칸을 눌러 숫자를 입력하거나 36/81자리 문자열을 붙여넣으면 모든 후보 숫자를 계산하고 다음 논리적 단계(싱글·페어·잠긴 후보·X-윙)를 이유와 함께 보여 줍니다.</p>
 <div class="candidate-workspace">
 <form class="candidate-panel" data-candidate-form novalidate>
 <fieldset disabled>
+<div data-candidate-editor></div>
+<details class="candidate-paste-box">
+<summary>또는 36 / 81자리 숫자 문자열 붙여넣기</summary>
 <label for="candidate-board">스도쿠 판 붙여 넣기</label>
 <textarea id="candidate-board" rows="9" cols="18" maxlength="512" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="candidate-help candidate-status"></textarea>
 <p id="candidate-help">빈칸에는 0이나 점을 넣으세요. 6×6은 36칸, 9×9는 81칸입니다. 공백, 쉼표, 세로줄 또는 줄바꿈으로 구분할 수 있습니다.</p>
-<div class="candidate-actions"><button class="button" type="submit">후보 숫자 보기</button>
+<div class="candidate-actions"><button class="button" type="submit">후보 숫자 보기</button></div>
+</details>
+<div class="candidate-actions">
 <button class="button light" type="button" data-candidate-sample>9×9 예제 열기</button>
+<button class="button light" type="button" data-candidate-sample="coach">고급 코치 예제</button>
 <button class="button light" type="button" data-candidate-sample="6x6">6×6 연습 문제 열기</button></div>
 <p id="candidate-status" class="candidate-status" data-candidate-status role="status"></p>
 <p class="small">퍼즐은 브라우저 안에서만 처리됩니다. 이 도구는 퍼즐을 보내거나 저장하지 않습니다.</p>
@@ -61,6 +67,11 @@
 <section class="candidate-next">
 <h2>예제에서 다음 칸 채우기</h2><p>예제에서 A7은 빈칸입니다. A행에 빠진 숫자를 찾고 7열과 오른쪽 위 구역을 확인해 보세요. 같은 퍼즐을 열어 이어서 풀 수 있습니다.</p>
 <p><a data-play-example href="/play/sudoku/ko/?puzzle=sudoku-9x9-AMATEUR-1">같은 예제 풀기</a> · <a data-play-example-six href="/play/sudoku/ko/?puzzle=sudoku-6x6-AMATEUR-2">6×6 연습 문제 풀기</a> · <a href="/play/sudoku/ko/">오늘의 스도쿠 풀기</a> · <a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_coach_tool&mt=8">Smart Sudoku iOS 앱 다운로드 ↗</a></p>
+</section>
+<section class="candidate-faq" aria-labelledby="candidate-faq-title">
+<h2 id="candidate-faq-title">자주 묻는 질문</h2>
+<details open><summary>전체 정답을 바로 보여주는 풀이기와 무엇이 다른가요?</summary><p>81칸 정답을 한꺼번에 스포일러하지 않고, 파란색 패턴과 주황색 목표 칸으로 다음 논리적 한 수만 설명합니다. 「이 단계 적용 후 계속」으로 한 수씩 이어 갈 수 있습니다.</p></details>
+<details><summary>어떤 스도쿠 기법을 지원하나요?</summary><p>네이키드 싱글, 히든 싱글, 네이키드·히든 페어/트리플/쿼드, 포인팅·박스라인 제거, X-윙을 지원합니다.</p></details>
 </section>
 </main>
 <footer class="shell footer"><nav aria-label="언어"><a href="/learn/sudoku/candidate-checker/" hreflang="en" lang="en">English</a> <a href="/learn/sudoku/zh-Hant/candidate-checker/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/learn/sudoku/zh-Hans/candidate-checker/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> <a href="/learn/sudoku/ja/candidate-checker/" hreflang="ja" lang="ja">日本語</a> <a href="/learn/sudoku/ko/candidate-checker/" hreflang="ko" lang="ko" aria-current="page">한국어</a></nav></footer>

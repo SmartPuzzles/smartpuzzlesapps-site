@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ナンプレ シンプルカラーリングの解き方｜青の2が消える理由 | Smart Sudoku</title>
+  <meta name="description" content="候補2の強いリンクを青とオレンジで交互に塗るシンプルカラーリング。C6とH6が同じ6列目でぶつかり、3つの2を消せる理由を練習できます。">
+  <link rel="canonical" href="https://smartpuzzlesapps.online/learn/sudoku/ja/simple-coloring/">
+  <link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/sudoku/simple-coloring/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/simple-coloring/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/simple-coloring/">
+  <link rel="alternate" hreflang="ja" href="https://smartpuzzlesapps.online/learn/sudoku/ja/simple-coloring/">
+  <link rel="alternate" hreflang="ko" href="https://smartpuzzlesapps.online/learn/sudoku/ko/simple-coloring/">
+  <link rel="alternate" hreflang="x-default" href="https://smartpuzzlesapps.online/learn/sudoku/simple-coloring/">
+  <meta name="theme-color" content="#080f1a">
+  <link rel="icon" href="/apps/assets/studio-icon.svg">
+  <script src="/apps/assets/theme.js"></script>
+  <link rel="stylesheet" href="/apps/assets/site.css">
+  <link rel="stylesheet" href="/apps/assets/theme.css">
+  <link rel="stylesheet" href="/learn/assets/lessons.css">
+  <link rel="stylesheet" href="/learn/assets/x-wing-practice.css">
+  <script src="/learn/assets/x-wing-practice.js" defer></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Smart Puzzles">
+  <meta property="og:title" content="シンプルカラーリング：青の2は両方入る？">
+  <meta property="og:description" content="候補2の強いリンクを青とオレンジで交互に塗るシンプルカラーリング。C6とH6が同じ6列目でぶつかり、3つの2を消せる理由を練習できます。">
+  <meta property="og:url" content="https://smartpuzzlesapps.online/learn/sudoku/ja/simple-coloring/">
+  <meta property="og:image" content="https://smartpuzzlesapps.online/apps/assets/share-sudoku.png">
+  <meta name="google-adsense-account" content="ca-pub-2987859449523053">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "ナンプレ シンプルカラーリングの解き方｜青の2が消える理由 | Smart Sudoku", "description": "候補2の強いリンクを青とオレンジで交互に塗るシンプルカラーリング。C6とH6が同じ6列目でぶつかり、3つの2を消せる理由を練習できます。", "url": "https://smartpuzzlesapps.online/learn/sudoku/ja/simple-coloring/", "mainEntityOfPage": "https://smartpuzzlesapps.online/learn/sudoku/ja/simple-coloring/", "inLanguage": "ja", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "author": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/ja/"}, "publisher": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/ja/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Smart Puzzles", "item": "https://smartpuzzlesapps.online/apps/ja/"}, {"@type": "ListItem", "position": 2, "name": "ナンプレの解説", "item": "https://smartpuzzlesapps.online/learn/sudoku/ja/"}, {"@type": "ListItem", "position": 3, "name": "シンプルカラーリング", "item": "https://smartpuzzlesapps.online/learn/sudoku/ja/simple-coloring/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "カラーラップとカラートラップの違いは？", "acceptedAnswer": {"@type": "Answer", "text": "同じ色同士がぶつかってその色を全部消すのがカラーラップ、青とオレンジの両方を見る未着色マスの候補を1つ消すのがカラートラップです。"}}, {"@type": "Question", "name": "青が全部消えたらオレンジはどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "強いリンクの反対側であるため、同じ鎖のオレンジのマス（C8・I5・H9）すべてに2が確定します。"}}, {"@type": "Question", "name": "スマホで色分けを練習できますか？", "acceptedAnswer": {"@type": "Answer", "text": "Smart Sudokuの盤面ではセルの背景色を塗り分けながら直感的にチェーンを確認できます。"}}]}]}</script>
+</head>
+<body>
+<header class="header"><div class="shell nav"><a class="brand" href="/apps/ja/">Smart Puzzles</a><nav class="navlinks" aria-label="Smart Puzzles"><a href="/learn/sudoku/ja/">ナンプレの解説</a><a href="/play/sudoku/ja/">盤面で遊ぶ</a></nav></div></header>
+<main class="shell lesson-layout">
+  <article class="lesson-article">
+    <p class="breadcrumbs"><a href="/learn/sudoku/ja/">ナンプレの解説</a> / シンプルカラーリング</p>
+    <h1>シンプルカラーリング：青の2は両方入る？</h1>
+    <p>シンプルカラーリングは、1つの数字の強いリンクを青とオレンジで交互に色分けする手筋です。同じ色同士が同じ行・列・ブロックに入ると矛盾（カラーラップ）となり、その色の候補をまとめて消せます。</p>
+    <section id="practice-simple-coloring" class="xwing-practice">
+      <h2>シンプルカラーリング</h2>
+      <p>C6(青) → C8(橙) → I8(青) → I5(橙) → H6(青) → H9(橙) と色分けし、矛盾で消せる青の3マスを選びましょう。</p>
+      <p><a class="button" data-reel-play href="/play/sudoku/ja/?puzzle=sudoku-9x9-reel-simple-coloring">この9×9の問題を候補メモ付きで開く</a></p>
+      <div hidden data-xwing-board data-answer="C6 H6 I8"
+           data-right="正解！C6とH6が同じ6列目で衝突するため、青グループのC6・H6・I8から2を消せます。"
+           data-wrong="リンクをたどった青のマス（C6・I8・H6）を3つすべて選んでください。"
+           data-count="青の3マスを選んでから確認しましょう。">
+        <table aria-label="シンプルカラーリングの候補2練習盤面">
+<thead><tr><th scope="col"><span class="sr-only">行</span></th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead>
+<tbody>
+<tr><th scope="row">A</th><td>7</td><td><label><input type="checkbox" value="A2" aria-label="A2, 候補 2"><span aria-hidden="true">2</span></label></td><td class="box-right">6</td><td>1</td><td><label><input type="checkbox" value="A5" aria-label="A5, 候補 2"><span aria-hidden="true">2</span></label></td><td class="box-right">8</td><td><label><input type="checkbox" value="A7" aria-label="A7, 候補 2"><span aria-hidden="true">2</span></label></td><td>3</td><td><label><input type="checkbox" value="A9" aria-label="A9, 候補 2"><span aria-hidden="true">2</span></label></td></tr>
+<tr><th scope="row">B</th><td>4</td><td><label><input type="checkbox" value="B2" aria-label="B2, 候補 2"><span aria-hidden="true">2</span></label></td><td class="box-right">3</td><td>6</td><td><label><input type="checkbox" value="B5" aria-label="B5, 候補 2"><span aria-hidden="true">2</span></label></td><td class="box-right"><label><input type="checkbox" value="B6" aria-label="B6, 候補 2"><span aria-hidden="true">2</span></label></td><td><label><input type="checkbox" value="B7" aria-label="B7, 候補 2"><span aria-hidden="true">2</span></label></td><td>1</td><td><label><input type="checkbox" value="B9" aria-label="B9, 候補 2"><span aria-hidden="true">2</span></label></td></tr>
+<tr><th scope="row">C</th><td class="box-bottom">5</td><td class="box-bottom">1</td><td class="box-right box-bottom">8</td><td class="box-bottom">4</td><td class="box-bottom">3</td><td class="box-right box-bottom"><label><input type="checkbox" value="C6" aria-label="C6, 候補 2"><span aria-hidden="true">2</span></label></td><td class="box-bottom">9</td><td class="box-bottom"><label><input type="checkbox" value="C8" aria-label="C8, 候補 2"><span aria-hidden="true">2</span></label></td><td class="box-bottom">6</td></tr>
+<tr><th scope="row">D</th><td>6</td><td>3</td><td class="box-right">2</td><td>8</td><td><span class="sr-only">空欄</span></td><td class="box-right">1</td><td>5</td><td><span class="sr-only">空欄</span></td><td>9</td></tr>
+<tr><th scope="row">E</th><td>1</td><td>8</td><td class="box-right">5</td><td>2</td><td><span class="sr-only">空欄</span></td><td class="box-right">9</td><td><span class="sr-only">空欄</span></td><td>6</td><td><span class="sr-only">空欄</span></td></tr>
+<tr><th scope="row">F</th><td class="box-bottom">9</td><td class="box-bottom">7</td><td class="box-right box-bottom">4</td><td class="box-bottom">5</td><td class="box-bottom">6</td><td class="box-right box-bottom">3</td><td class="box-bottom"><label><input type="checkbox" value="F7" aria-label="F7, 候補 2"><span aria-hidden="true">2</span></label></td><td class="box-bottom">8</td><td class="box-bottom"><label><input type="checkbox" value="F9" aria-label="F9, 候補 2"><span aria-hidden="true">2</span></label></td></tr>
+<tr><th scope="row">G</th><td>2</td><td>6</td><td class="box-right">1</td><td>9</td><td>8</td><td class="box-right">4</td><td><span class="sr-only">空欄</span></td><td>5</td><td><span class="sr-only">空欄</span></td></tr>
+<tr><th scope="row">H</th><td>8</td><td><span class="sr-only">空欄</span></td><td class="box-right">7</td><td>3</td><td>1</td><td class="box-right"><label><input type="checkbox" value="H6" aria-label="H6, 候補 2"><span aria-hidden="true">2</span></label></td><td>6</td><td>9</td><td><label><input type="checkbox" value="H9" aria-label="H9, 候補 2"><span aria-hidden="true">2</span></label></td></tr>
+<tr><th scope="row">I</th><td>3</td><td><span class="sr-only">空欄</span></td><td class="box-right">9</td><td>7</td><td><label><input type="checkbox" value="I5" aria-label="I5, 候補 2"><span aria-hidden="true">2</span></label></td><td class="box-right">6</td><td><span class="sr-only">空欄</span></td><td><label><input type="checkbox" value="I8" aria-label="I8, 候補 2"><span aria-hidden="true">2</span></label></td><td><span class="sr-only">空欄</span></td></tr>
+</tbody></table>
+        <p class="xwing-actions"><button type="button" data-xwing-check>答えを確認</button>
+          <button type="button" data-xwing-clear>クリア</button></p>
+        <p data-xwing-result role="status" aria-live="polite"></p>
+      </div>
+      <details><summary>解答を見る</summary>
+        <p>C6・H6・I8の候補2を消せます。残るオレンジのC8・I5・H9は2に確定します。</p>
+      </details>
+      <p><a href="/learn/sudoku/ja/candidate-checker/">AIコーチのステップ解説ツールを使う</a> · <a href="/play/sudoku/ja/?daily9=today">今日の9×9ナンプレを解く</a></p>
+    </section>
+    <section aria-labelledby="why-simple-coloring">
+      <h2 id="why-simple-coloring">この手筋が成り立つ理由</h2>
+      <ul>
+        <li>強いリンクの両端は必ず片方だけが2になります。交互に青・オレンジと置くと同色すべてが連動します。</li>
+        <li>C6(青) — C8(橙) — I8(青) — I5(橙) — H6(青) — H9(橙) とつなぐと、C6とH6がどちらも青になります。</li>
+        <li>同じ6列目に2を2つ入れることはできないため、青グループ全体が誤りだとわかります。</li>
+        <li>よってC6・H6・I8すべての候補2を削除できます。</li>
+      </ul>
+    </section>
+    <section class="candidate-faq" aria-labelledby="faq-simple-coloring">
+      <h2 id="faq-simple-coloring">よくある質問</h2>
+      <details><summary>カラーラップとカラートラップの違いは？</summary><p>同じ色同士がぶつかってその色を全部消すのがカラーラップ、青とオレンジの両方を見る未着色マスの候補を1つ消すのがカラートラップです。</p></details>
+      <details><summary>青が全部消えたらオレンジはどうなりますか？</summary><p>強いリンクの反対側であるため、同じ鎖のオレンジのマス（C8・I5・H9）すべてに2が確定します。</p></details>
+      <details><summary>スマホで色分けを練習できますか？</summary><p>Smart Sudokuの盤面ではセルの背景色を塗り分けながら直感的にチェーンを確認できます。</p></details>
+    </section>
+    <aside class="lesson-related">
+      <h2>さらに学ぶ</h2>
+      <p><a href="/learn/sudoku/ja/two-string-kite/">Two String Kite</a> · <a href="/learn/sudoku/ja/">ナンプレの解説</a> · <a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">Smart Sudoku iOSアプリ</a></p>
+      <p>ほかの言語で読む · <a lang="en" hreflang="en" href="/learn/sudoku/simple-coloring/">English</a> · <a lang="zh-Hant" hreflang="zh-Hant" href="/learn/sudoku/zh-Hant/simple-coloring/">繁體中文</a> · <a lang="zh-Hans" hreflang="zh-Hans" href="/learn/sudoku/zh-Hans/simple-coloring/">简体中文</a> · <a lang="ko" hreflang="ko" href="/learn/sudoku/ko/simple-coloring/">한국어</a></p>
+    </aside>
+  </article>
+</main>
+<footer class="shell footer"><span>© 2026 Smart Puzzles</span><nav aria-label="Footer"><a href="/sudoku/ja/">Smart Sudoku App</a><a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">iOS App</a><a href="/privacy/">プライバシー</a><a href="/terms/">利用規約</a></nav></footer>
+</body></html>

@@ -31,11 +31,18 @@ article{background:var(--card);padding:clamp(.6rem,3.5vw,1.2rem);border:1px soli
 table{width:100%;max-width:25rem;table-layout:fixed;border-collapse:collapse;margin:.8rem 0;text-align:center;font-variant-numeric:tabular-nums}
 td{border:1px solid var(--line);font-size:clamp(.95rem,4vw,1.17rem);height:clamp(1.58rem,6vw,2.45rem);font-weight:650}
 th{font-size:.75rem;font-weight:500;color:var(--quiet)}
-td:nth-child(4),td:nth-child(7){border-inline-end:2px solid var(--ink)}
-tbody tr:nth-child(3n):not(:last-child) td{border-block-end:2px solid var(--ink)}
+table:not([data-size="6"]) td:nth-child(4),table:not([data-size="6"]) td:nth-child(7){border-inline-end:2px solid var(--ink)}
+table:not([data-size="6"]) tbody tr:nth-child(3n):not(:last-child) td{border-block-end:2px solid var(--ink)}
+table[data-size="6"] td:nth-child(4){border-inline-end:2px solid var(--ink)}
+table[data-size="6"] tbody tr:nth-child(2n):not(:last-child) td{border-block-end:2px solid var(--ink)}
 .empty{color:var(--quiet);font-weight:400}
 details{margin-top:.7rem;border-top:1px solid var(--line);padding-top:.45rem}
 summary{cursor:pointer;font-weight:600}
+.gen-bar{display:flex;flex-wrap:wrap;gap:.55rem .8rem;align-items:center;margin:1.25rem 0 .4rem;padding:.85rem 1rem;background:var(--card);border:1px solid var(--line);border-radius:.6rem}
+.gen-bar select,.gen-bar button{font:inherit;padding:.45rem .75rem;border-radius:.35rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:2.5rem}
+.gen-bar button.primary{background:var(--link);color:var(--bg);border-color:var(--link);font-weight:700}
+.gen-status{flex:1 0 100%;margin:.2rem 0 0;font-size:.9rem;color:var(--quiet)}
+@media print{header,footer,.no-print,#blank-grids,.download,h1 + p,main > p{display:none!important}body{background:#fff;color:#000}.pack{grid-template-columns:repeat(2,1fr);gap:.6rem;margin:0}article{border:1px solid #999;break-inside:avoid;padding:.55rem;background:#fff}td,th{border-color:#888}td:nth-child(4),td:nth-child(7),tbody tr td{border-color:#000}}
 </style><meta name="google-adsense-account" content="ca-pub-2987859449523053">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "印刷できるナンプレ（数独）9×9｜無料4問・解答付き", "description": "9×9のナンプレ4問をA4で印刷できます。解答は別ページ。スマホやパソコンで同じ問題を解くこともできます。", "url": "https://smartpuzzlesapps.online/learn/sudoku/ja/printable-9x9/", "mainEntityOfPage": "https://smartpuzzlesapps.online/learn/sudoku/ja/printable-9x9/", "inLanguage": "ja", "datePublished": "2026-12-02", "dateModified": "2026-12-04", "author": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/ja/"}, "publisher": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/ja/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Smart Puzzles", "item": "https://smartpuzzlesapps.online/apps/ja/"}, {"@type": "ListItem", "position": 2, "name": "ナンプレの解説", "item": "https://smartpuzzlesapps.online/learn/sudoku/ja/"}, {"@type": "ListItem", "position": 3, "name": "印刷できるナンプレ（数独）9×9｜無料4問・解答付き", "item": "https://smartpuzzlesapps.online/learn/sudoku/ja/printable-9x9/"}]}]}</script>
 </head><body>
@@ -55,6 +62,20 @@ summary{cursor:pointer;font-weight:600}
 <li><a href="/learn/assets/smart-sudoku-blank-6x6-a4.pdf" download>6×6の空白マス2面（A4 PDF）</a></li>
 </ul>
 </section>
+<section class="gen-bar no-print" data-printable-generator data-play-base="/play/sudoku/ja/" aria-label="印刷用ナンプレ作成ツール">
+  <label>難易度：<select data-gen-level aria-label="難易度を選択">
+    <option value="default">標準セット（初級・中級 9×9）</option>
+    <option value="9:easy">9×9 初級（13問）</option>
+    <option value="9:medium">9×9 中級（11問）</option>
+    <option value="9:hard">9×9 上級（4問）</option>
+    <option value="9:expert">9×9 エキスパート（4問）</option>
+    <option value="6:mixed">6×6 入門・中級（20問）</option>
+  </select></label>
+  <button type="button" class="primary" data-gen-refresh>新しい4問を表示</button>
+  <button type="button" data-gen-answers>解答を一括開閉</button>
+  <button type="button" data-gen-print>A4印刷 / PDF保存</button>
+  <p class="gen-status" data-gen-status role="status" aria-live="polite"></p>
+</section>
 <div class="pack"><article aria-labelledby="puzzle-1"><h2 id="puzzle-1">第1問</h2>
 <table aria-label="第1問"><thead><tr><td aria-hidden="true"></td><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead><tbody><tr><th scope="row">A</th><td>4</td><td>3</td><td class="empty">·</td><td class="empty">·</td><td>5</td><td class="empty">·</td><td>8</td><td>7</td><td>2</td></tr><tr><th scope="row">B</th><td>1</td><td>7</td><td>9</td><td>8</td><td class="empty">·</td><td>2</td><td>3</td><td>6</td><td>5</td></tr><tr><th scope="row">C</th><td class="empty">·</td><td>5</td><td>8</td><td class="empty">·</td><td class="empty">·</td><td>3</td><td>4</td><td>9</td><td>1</td></tr><tr><th scope="row">D</th><td class="empty">·</td><td class="empty">·</td><td>4</td><td class="empty">·</td><td>1</td><td class="empty">·</td><td>5</td><td>3</td><td>8</td></tr><tr><th scope="row">E</th><td class="empty">·</td><td>2</td><td>5</td><td>9</td><td class="empty">·</td><td>8</td><td class="empty">·</td><td>4</td><td>7</td></tr><tr><th scope="row">F</th><td>8</td><td class="empty">·</td><td>7</td><td>4</td><td>3</td><td class="empty">·</td><td>9</td><td>2</td><td>6</td></tr><tr><th scope="row">G</th><td>5</td><td class="empty">·</td><td class="empty">·</td><td>3</td><td class="empty">·</td><td class="empty">·</td><td class="empty">·</td><td class="empty">·</td><td class="empty">·</td></tr><tr><th scope="row">H</th><td class="empty">·</td><td class="empty">·</td><td>3</td><td>7</td><td>2</td><td>1</td><td>6</td><td>5</td><td>4</td></tr><tr><th scope="row">I</th><td class="empty">·</td><td class="empty">·</td><td>1</td><td class="empty">·</td><td>9</td><td>6</td><td>2</td><td>8</td><td>3</td></tr></tbody></table><a href="/play/sudoku/ja/?puzzle=sudoku-9x9-AMATEUR-2">この問題をブラウザで解く</a>
 <details><summary>解答を見る</summary><table aria-label="第1問 · 解答を見る"><thead><tr><td aria-hidden="true"></td><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead><tbody><tr><th scope="row">A</th><td>4</td><td>3</td><td>6</td><td>1</td><td>5</td><td>9</td><td>8</td><td>7</td><td>2</td></tr><tr><th scope="row">B</th><td>1</td><td>7</td><td>9</td><td>8</td><td>4</td><td>2</td><td>3</td><td>6</td><td>5</td></tr><tr><th scope="row">C</th><td>2</td><td>5</td><td>8</td><td>6</td><td>7</td><td>3</td><td>4</td><td>9</td><td>1</td></tr><tr><th scope="row">D</th><td>6</td><td>9</td><td>4</td><td>2</td><td>1</td><td>7</td><td>5</td><td>3</td><td>8</td></tr><tr><th scope="row">E</th><td>3</td><td>2</td><td>5</td><td>9</td><td>6</td><td>8</td><td>1</td><td>4</td><td>7</td></tr><tr><th scope="row">F</th><td>8</td><td>1</td><td>7</td><td>4</td><td>3</td><td>5</td><td>9</td><td>2</td><td>6</td></tr><tr><th scope="row">G</th><td>5</td><td>6</td><td>2</td><td>3</td><td>8</td><td>4</td><td>7</td><td>1</td><td>9</td></tr><tr><th scope="row">H</th><td>9</td><td>8</td><td>3</td><td>7</td><td>2</td><td>1</td><td>6</td><td>5</td><td>4</td></tr><tr><th scope="row">I</th><td>7</td><td>4</td><td>1</td><td>5</td><td>9</td><td>6</td><td>2</td><td>8</td><td>3</td></tr></tbody></table></details></article><article aria-labelledby="puzzle-2"><h2 id="puzzle-2">第2問</h2>
@@ -66,4 +87,4 @@ summary{cursor:pointer;font-weight:600}
 <details><summary>解答を見る</summary><table aria-label="第4問 · 解答を見る"><thead><tr><td aria-hidden="true"></td><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead><tbody><tr><th scope="row">A</th><td>5</td><td>4</td><td>8</td><td>1</td><td>9</td><td>3</td><td>6</td><td>7</td><td>2</td></tr><tr><th scope="row">B</th><td>7</td><td>3</td><td>1</td><td>4</td><td>2</td><td>6</td><td>5</td><td>9</td><td>8</td></tr><tr><th scope="row">C</th><td>9</td><td>2</td><td>6</td><td>7</td><td>8</td><td>5</td><td>4</td><td>3</td><td>1</td></tr><tr><th scope="row">D</th><td>6</td><td>9</td><td>3</td><td>5</td><td>4</td><td>8</td><td>1</td><td>2</td><td>7</td></tr><tr><th scope="row">E</th><td>1</td><td>7</td><td>4</td><td>6</td><td>3</td><td>2</td><td>8</td><td>5</td><td>9</td></tr><tr><th scope="row">F</th><td>8</td><td>5</td><td>2</td><td>9</td><td>7</td><td>1</td><td>3</td><td>4</td><td>6</td></tr><tr><th scope="row">G</th><td>3</td><td>6</td><td>5</td><td>2</td><td>1</td><td>7</td><td>9</td><td>8</td><td>4</td></tr><tr><th scope="row">H</th><td>4</td><td>8</td><td>7</td><td>3</td><td>6</td><td>9</td><td>2</td><td>1</td><td>5</td></tr><tr><th scope="row">I</th><td>2</td><td>1</td><td>9</td><td>8</td><td>5</td><td>4</td><td>7</td><td>6</td><td>3</td></tr></tbody></table></details></article></div>
 <a href="/play/sudoku/ja/?daily9=today">今日の9×9ナンプレに挑戦</a>
 </main><footer><nav aria-label="Smart Puzzles"><a href="/privacy/">プライバシー</a><a href="/terms/">利用規約</a></nav></footer>
-</body></html>
+<script type="module" src="/learn/assets/printable-generator.js"></script></body></html>

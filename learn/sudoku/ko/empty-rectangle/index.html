@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>스도쿠 빈 직사각형(Empty Rectangle) 공략｜G4에 9가 들어갈까요? | Smart Sudoku</title>
+  <meta name="description" content="전문가 난이도 9×9 보드로 빈 직사각형 기법을 배워 보세요. 7번 상자(G1, H2, I2)와 A행 강한 링크(A2, A4)를 연결해 G4에서 9를 지우는 이유를 확인합니다.">
+  <link rel="canonical" href="https://smartpuzzlesapps.online/learn/sudoku/ko/empty-rectangle/">
+  <link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/sudoku/empty-rectangle/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/empty-rectangle/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/empty-rectangle/">
+  <link rel="alternate" hreflang="ja" href="https://smartpuzzlesapps.online/learn/sudoku/ja/empty-rectangle/">
+  <link rel="alternate" hreflang="ko" href="https://smartpuzzlesapps.online/learn/sudoku/ko/empty-rectangle/">
+  <link rel="alternate" hreflang="x-default" href="https://smartpuzzlesapps.online/learn/sudoku/empty-rectangle/">
+  <meta name="theme-color" content="#080f1a">
+  <link rel="icon" href="/apps/assets/studio-icon.svg">
+  <script src="/apps/assets/theme.js"></script>
+  <link rel="stylesheet" href="/apps/assets/site.css">
+  <link rel="stylesheet" href="/apps/assets/theme.css">
+  <link rel="stylesheet" href="/learn/assets/lessons.css">
+  <link rel="stylesheet" href="/learn/assets/x-wing-practice.css">
+  <script src="/learn/assets/x-wing-practice.js" defer></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Smart Puzzles">
+  <meta property="og:title" content="빈 직사각형(Empty Rectangle): G4에 9가 들어갈까요?">
+  <meta property="og:description" content="전문가 난이도 9×9 보드로 빈 직사각형 기법을 배워 보세요. 7번 상자(G1, H2, I2)와 A행 강한 링크(A2, A4)를 연결해 G4에서 9를 지우는 이유를 확인합니다.">
+  <meta property="og:url" content="https://smartpuzzlesapps.online/learn/sudoku/ko/empty-rectangle/">
+  <meta property="og:image" content="https://smartpuzzlesapps.online/apps/assets/share-sudoku.png">
+  <meta name="google-adsense-account" content="ca-pub-2987859449523053">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "스도쿠 빈 직사각형(Empty Rectangle) 공략｜G4에 9가 들어갈까요? | Smart Sudoku", "description": "전문가 난이도 9×9 보드로 빈 직사각형 기법을 배워 보세요. 7번 상자(G1, H2, I2)와 A행 강한 링크(A2, A4)를 연결해 G4에서 9를 지우는 이유를 확인합니다.", "url": "https://smartpuzzlesapps.online/learn/sudoku/ko/empty-rectangle/", "mainEntityOfPage": "https://smartpuzzlesapps.online/learn/sudoku/ko/empty-rectangle/", "inLanguage": "ko", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "author": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/ko/"}, "publisher": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/ko/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Smart Puzzles", "item": "https://smartpuzzlesapps.online/apps/ko/"}, {"@type": "ListItem", "position": 2, "name": "스도쿠 풀이", "item": "https://smartpuzzlesapps.online/learn/sudoku/ko/"}, {"@type": "ListItem", "position": 3, "name": "빈 직사각형(Empty Rectangle)", "item": "https://smartpuzzlesapps.online/learn/sudoku/ko/empty-rectangle/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "왜 이름이 ‘빈 직사각형’인가요?", "acceptedAnswer": {"@type": "Answer", "text": "상자 내 후보가 행 하나와 열 하나에만 걸려 나머지 2×2 사각형 구역에 그 후보가 전혀 없기 때문에 붙은 이름입니다."}}, {"@type": "Question", "name": "X-윙이나 투 스트링 카이트보다 먼저 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "보통 X-윙, 스카이스크레이퍼, 투 스트링 카이트가 보이지 않을 때 2후보 줄과 3×3 상자를 짝지어 찾는 고급 기법입니다."}}, {"@type": "Question", "name": "원본 퍼즐을 웹에서 바로 풀 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 아래 버튼을 누르면 후보 메모가 채워진 원본 9×9 보드가 열립니다."}}]}]}</script>
+</head>
+<body>
+<header class="header"><div class="shell nav"><a class="brand" href="/apps/ko/">Smart Puzzles</a><nav class="navlinks" aria-label="Smart Puzzles"><a href="/learn/sudoku/ko/">스도쿠 풀이</a><a href="/play/sudoku/ko/">온라인 플레이</a></nav></div></header>
+<main class="shell lesson-layout">
+  <article class="lesson-article">
+    <p class="breadcrumbs"><a href="/learn/sudoku/ko/">스도쿠 풀이</a> / 빈 직사각형(Empty Rectangle)</p>
+    <h1>빈 직사각형(Empty Rectangle): G4에 9가 들어갈까요?</h1>
+    <p>한 3×3 상자 안에서 특정 숫자의 후보가 ‘하나의 행과 하나의 열’에만 모여 나머지 2×2 구역이 비어 있을 때 이를 빈 직사각형이라고 합니다. 상자 바깥의 강한 링크와 결합하면 교차 칸의 후보를 지울 수 있습니다.</p>
+    <section id="practice-empty-rectangle" class="xwing-practice">
+      <h2>빈 직사각형(Empty Rectangle)</h2>
+      <p>왼쪽 아래 7번 상자(G1, H2, I2)와 A행의 후보 9(A2, A4)를 보고 9를 지울 수 있는 한 칸을 골라 보세요.</p>
+      <p><a class="button" data-reel-play href="/play/sudoku/ko/?puzzle=sudoku-9x9-reel-empty-rectangle">같은 9×9 퍼즐 열기 (후보 메모 포함)</a></p>
+      <div hidden data-xwing-board data-answer="G4"
+           data-right="정답입니다! A2=9이면 G1=9가 되고, A2≠9이면 A4=9가 되므로 어느 경우든 G4는 9가 될 수 없습니다."
+           data-wrong="G1과 같은 G행에 있으면서 A4와 같은 4열에 있는 교차점을 찾으면 됩니다."
+           data-count="지울 수 있는 9 한 칸을 고른 뒤 확인하세요.">
+        <table aria-label="빈 직사각형 후보 9 연습 보드">
+<thead><tr><th scope="col"><span class="sr-only">행</span></th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead>
+<tbody>
+<tr><th scope="row">A</th><td>5</td><td><label><input type="checkbox" value="A2" aria-label="A2, 후보 9"><span aria-hidden="true">9</span></label></td><td class="box-right">7</td><td><label><input type="checkbox" value="A4" aria-label="A4, 후보 9"><span aria-hidden="true">9</span></label></td><td>3</td><td class="box-right"><span class="sr-only">빈칸</span></td><td>6</td><td>4</td><td>2</td></tr>
+<tr><th scope="row">B</th><td><label><input type="checkbox" value="B1" aria-label="B1, 후보 9"><span aria-hidden="true">9</span></label></td><td>2</td><td class="box-right">3</td><td>4</td><td>5</td><td class="box-right"><span class="sr-only">빈칸</span></td><td>8</td><td>1</td><td><label><input type="checkbox" value="B9" aria-label="B9, 후보 9"><span aria-hidden="true">9</span></label></td></tr>
+<tr><th scope="row">C</th><td class="box-bottom"><label><input type="checkbox" value="C1" aria-label="C1, 후보 9"><span aria-hidden="true">9</span></label></td><td class="box-bottom"><label><input type="checkbox" value="C2" aria-label="C2, 후보 9"><span aria-hidden="true">9</span></label></td><td class="box-right box-bottom">4</td><td class="box-bottom"><label><input type="checkbox" value="C4" aria-label="C4, 후보 9"><span aria-hidden="true">9</span></label></td><td class="box-bottom"><label><input type="checkbox" value="C5" aria-label="C5, 후보 9"><span aria-hidden="true">9</span></label></td><td class="box-right box-bottom">2</td><td class="box-bottom">5</td><td class="box-bottom"><label><input type="checkbox" value="C8" aria-label="C8, 후보 9"><span aria-hidden="true">9</span></label></td><td class="box-bottom"><label><input type="checkbox" value="C9" aria-label="C9, 후보 9"><span aria-hidden="true">9</span></label></td></tr>
+<tr><th scope="row">D</th><td><span class="sr-only">빈칸</span></td><td>5</td><td class="box-right"><span class="sr-only">빈칸</span></td><td>8</td><td>7</td><td class="box-right">9</td><td><span class="sr-only">빈칸</span></td><td><span class="sr-only">빈칸</span></td><td>4</td></tr>
+<tr><th scope="row">E</th><td><span class="sr-only">빈칸</span></td><td><span class="sr-only">빈칸</span></td><td class="box-right"><span class="sr-only">빈칸</span></td><td><span class="sr-only">빈칸</span></td><td>4</td><td class="box-right"><span class="sr-only">빈칸</span></td><td>9</td><td>7</td><td>5</td></tr>
+<tr><th scope="row">F</th><td class="box-bottom">7</td><td class="box-bottom">4</td><td class="box-right box-bottom">9</td><td class="box-bottom"><span class="sr-only">빈칸</span></td><td class="box-bottom">2</td><td class="box-right box-bottom">5</td><td class="box-bottom"><span class="sr-only">빈칸</span></td><td class="box-bottom">8</td><td class="box-bottom">6</td></tr>
+<tr><th scope="row">G</th><td><label><input type="checkbox" value="G1" aria-label="G1, 후보 9"><span aria-hidden="true">9</span></label></td><td>7</td><td class="box-right"><span class="sr-only">빈칸</span></td><td><label><input type="checkbox" value="G4" aria-label="G4, 후보 9"><span aria-hidden="true">9</span></label></td><td>1</td><td class="box-right"><span class="sr-only">빈칸</span></td><td>4</td><td>5</td><td><label><input type="checkbox" value="G9" aria-label="G9, 후보 9"><span aria-hidden="true">9</span></label></td></tr>
+<tr><th scope="row">H</th><td><span class="sr-only">빈칸</span></td><td><label><input type="checkbox" value="H2" aria-label="H2, 후보 9"><span aria-hidden="true">9</span></label></td><td class="box-right"><span class="sr-only">빈칸</span></td><td><span class="sr-only">빈칸</span></td><td><label><input type="checkbox" value="H5" aria-label="H5, 후보 9"><span aria-hidden="true">9</span></label></td><td class="box-right">4</td><td>7</td><td><label><input type="checkbox" value="H8" aria-label="H8, 후보 9"><span aria-hidden="true">9</span></label></td><td><label><input type="checkbox" value="H9" aria-label="H9, 후보 9"><span aria-hidden="true">9</span></label></td></tr>
+<tr><th scope="row">I</th><td>4</td><td><label><input type="checkbox" value="I2" aria-label="I2, 후보 9"><span aria-hidden="true">9</span></label></td><td class="box-right"><span class="sr-only">빈칸</span></td><td><label><input type="checkbox" value="I4" aria-label="I4, 후보 9"><span aria-hidden="true">9</span></label></td><td><label><input type="checkbox" value="I5" aria-label="I5, 후보 9"><span aria-hidden="true">9</span></label></td><td class="box-right"><span class="sr-only">빈칸</span></td><td><span class="sr-only">빈칸</span></td><td>6</td><td><label><input type="checkbox" value="I9" aria-label="I9, 후보 9"><span aria-hidden="true">9</span></label></td></tr>
+</tbody></table>
+        <p class="xwing-actions"><button type="button" data-xwing-check>정답 확인</button>
+          <button type="button" data-xwing-clear>지우기</button></p>
+        <p data-xwing-result role="status" aria-live="polite"></p>
+      </div>
+      <details><summary>정답 해설 보기</summary>
+        <p>G4에서 후보 9를 제거합니다.</p>
+      </details>
+      <p><a href="/learn/sudoku/ko/candidate-checker/">무료 AI 코치 단계별 풀이기 쓰기</a> · <a href="/play/sudoku/ko/?daily9=today">오늘의 9×9 스도쿠 풀기</a></p>
+    </section>
+    <section aria-labelledby="why-empty-rectangle">
+      <h2 id="why-empty-rectangle">왜 지울 수 있을까?</h2>
+      <ul>
+        <li>7번 상자(G–I행, 1–3열)에서 후보 9는 G1(G행)과 H2·I2(2열)에만 있습니다.</li>
+        <li>A행에서는 A2와 A4 두 칸에만 후보 9가 남았습니다.</li>
+        <li>만약 A2가 9라면 2열의 H2·I2가 막혀 G1이 9가 되므로 G4의 9가 지워집니다.</li>
+        <li>만약 A2가 9가 아니라면 A4가 9가 되어 같은 4열의 G4에서 9를 지우게 됩니다.</li>
+      </ul>
+    </section>
+    <section class="candidate-faq" aria-labelledby="faq-empty-rectangle">
+      <h2 id="faq-empty-rectangle">자주 묻는 질문</h2>
+      <details><summary>왜 이름이 ‘빈 직사각형’인가요?</summary><p>상자 내 후보가 행 하나와 열 하나에만 걸려 나머지 2×2 사각형 구역에 그 후보가 전혀 없기 때문에 붙은 이름입니다.</p></details>
+      <details><summary>X-윙이나 투 스트링 카이트보다 먼저 쓰나요?</summary><p>보통 X-윙, 스카이스크레이퍼, 투 스트링 카이트가 보이지 않을 때 2후보 줄과 3×3 상자를 짝지어 찾는 고급 기법입니다.</p></details>
+      <details><summary>원본 퍼즐을 웹에서 바로 풀 수 있나요?</summary><p>네, 아래 버튼을 누르면 후보 메모가 채워진 원본 9×9 보드가 열립니다.</p></details>
+    </section>
+    <aside class="lesson-related">
+      <h2>계속 연습하기</h2>
+      <p><a href="/learn/sudoku/ko/two-string-kite/">Two String Kite</a> · <a href="/learn/sudoku/ko/">스도쿠 풀이</a> · <a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">Smart Sudoku iOS 앱</a></p>
+      <p>다른 언어로 읽기 · <a lang="en" hreflang="en" href="/learn/sudoku/empty-rectangle/">English</a> · <a lang="zh-Hant" hreflang="zh-Hant" href="/learn/sudoku/zh-Hant/empty-rectangle/">繁體中文</a> · <a lang="zh-Hans" hreflang="zh-Hans" href="/learn/sudoku/zh-Hans/empty-rectangle/">简体中文</a> · <a lang="ja" hreflang="ja" href="/learn/sudoku/ja/empty-rectangle/">日本語</a></p>
+    </aside>
+  </article>
+</main>
+<footer class="shell footer"><span>© 2026 Smart Puzzles</span><nav aria-label="Footer"><a href="/sudoku/ko/">Smart Sudoku App</a><a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">iOS App</a><a href="/privacy/">개인정보 처리방침</a><a href="/terms/">이용약관</a></nav></footer>
+</body></html>
