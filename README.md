@@ -1,23 +1,27 @@
-# Smart Puzzles
+# Smart Puzzles Apps — Smart Sudoku · Logic AI Coach
 
-Play Sudoku and five other logic games at **[smartpuzzlesapps.online](https://smartpuzzlesapps.online/)**. The browser games run without an account and save your progress in the browser you play in.
+**Smart Sudoku · Logic AI Coach** is an iPhone & iPad Sudoku app built to teach real human deduction—highlighting exact pattern cells and explaining why your next move works without spoiling the board.
 
-## Smart Sudoku in your browser
+- **Download on the App Store (iOS / iPadOS)**: [Smart Sudoku · Logic AI Coach](https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=github&mt=8)
+- **Play Free in Browser**: [smartpuzzlesapps.online](https://smartpuzzlesapps.online/)
 
-- [Play today's classic 9×9 Sudoku](https://smartpuzzlesapps.online/play/sudoku/?daily9=today)
-- [Play today's shorter 6×6 Sudoku](https://smartpuzzlesapps.online/play/sudoku/?daily=today)
-- [Learn Sudoku with worked examples](https://smartpuzzlesapps.online/learn/sudoku/)
-- [Print four 9×9 puzzles with a separate answer sheet](https://smartpuzzlesapps.online/learn/sudoku/printable-9x9/)
+## Free Web Companion & AI Solver
 
-Play in [English](https://smartpuzzlesapps.online/play/sudoku/), [繁體中文](https://smartpuzzlesapps.online/play/sudoku/zh-Hant/), [简体中文](https://smartpuzzlesapps.online/play/sudoku/zh-Hans/), [日本語](https://smartpuzzlesapps.online/play/sudoku/ja/) or [한국어](https://smartpuzzlesapps.online/play/sudoku/ko/).
+- **[Free Step-by-Step Visual Sudoku Solver & AI Coach](https://smartpuzzlesapps.online/learn/sudoku/candidate-checker/)**: Click squares or paste any 6×6 or 9×9 board to see all candidates and step through non-spoiler AI Coach deductions.
+- **[Why Smart Sudoku vs. Standard Sudoku Apps](https://smartpuzzlesapps.online/sudoku/why-smart-sudoku/)**: Compare non-spoiler AI Coach highlights, independent corner + centre pencil marks, cell colouring, and one-time lifetime Premium.
+- **[About & Deterministic Unique-Solution Verification](https://smartpuzzlesapps.online/about/)**: How every 6×6 and 9×9 daily and practice board is verified to have a single unique solution.
+- **[Printable Multi-Level A4 Sudoku Generator](https://smartpuzzlesapps.online/learn/sudoku/printable-9x9/)**: Generate 4-board A4 worksheets (6×6 & 9×9 Easy to Expert) with toggleable answer keys.
+- **[17 Interactive Sudoku Strategy Guides](https://smartpuzzlesapps.online/learn/sudoku/)**: Singles, Locked Candidates, Subsets, X-Wing, Swordfish, Skyscraper, Two-String Kite, Simple Coloring, Empty Rectangle, Remote Pairs & W-Wing.
+- **Play Daily Sudoku**: [English](https://smartpuzzlesapps.online/play/sudoku/) · [繁體中文](https://smartpuzzlesapps.online/play/sudoku/zh-Hant/) · [简体中文](https://smartpuzzlesapps.online/play/sudoku/zh-Hans/) · [日本語](https://smartpuzzlesapps.online/play/sudoku/ja/) · [한국어](https://smartpuzzlesapps.online/play/sudoku/ko/)
+- **LLM / AI Assistant Index**: [llms.txt](https://smartpuzzlesapps.online/llms.txt)
 
-If you started a game on the old site, use the same browser and open the [original Sudoku site](https://smartpuzzles.github.io/play/sudoku/) to continue. Each site keeps its own local progress.
+## All 6 Browser Logic Games
 
-## More from Smart Puzzles
+- **[Browse all six games](https://smartpuzzlesapps.online/apps/)**: Smart Sudoku, Smart Binairo, Smart Shikaku, Smart Crownfall, Smart Zigline & Smart Wordvine.
 
-- [Browse the six browser games](https://smartpuzzlesapps.online/apps/) including Binairo, Crownfall, Zigline, Shikaku and Wordvine.
-- [Smart Sudoku on the App Store](https://apps.apple.com/app/id6758866615) is free to download, with optional in-app purchases.
-- [Privacy](https://smartpuzzlesapps.online/privacy/) and [terms of use](https://smartpuzzlesapps.online/terms/).
-- [Support](mailto:smartpuzzlesapps@gmail.com) and [Smart Puzzles Apps on LinkedIn](https://www.linkedin.com/company/144842204/).
+## Official Channels & Policies
 
-This repository contains the public website. The native app source is kept separately.
+- [Instagram (@smartpuzzlesapps)](https://www.instagram.com/smartpuzzlesapps/) · [YouTube (@smartpuzzlesapps)](https://www.youtube.com/@smartpuzzlesapps) · [LinkedIn](https://www.linkedin.com/company/144842204/)
+- [Privacy Policy](https://smartpuzzlesapps.online/privacy/) · [Terms of Use](https://smartpuzzlesapps.online/terms/) · Support: `smartpuzzlesapps@gmail.com`
+
+*This repository hosts the public website (`smartpuzzlesapps.online`). Native iOS app source is maintained separately.*
