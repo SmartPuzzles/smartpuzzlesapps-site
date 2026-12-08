@@ -30,7 +30,9 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="1200">
   <meta property="og:image:alt" content="A 9×9 Sudoku board with rows A, B and E highlighted. Gold 3s are candidate marks. The challenge is to choose three to cross out.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "数独剑鱼（Swordfish）练习：哪三个 3 可以删掉？ | Smart Sudoku", "description": "用 A、B、E 三行找出剑鱼，在棋盘上核对选择，看看为什么可以删掉 C6、C9 和 F9 的候选 3。", "url": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/swordfish/", "mainEntityOfPage": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/swordfish/", "inLanguage": "zh-Hans", "datePublished": "2026-12-02", "dateModified": "2026-12-04", "author": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/zh-Hans/"}, "publisher": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/zh-Hans/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Smart Puzzles", "item": "https://smartpuzzlesapps.online/apps/zh-Hans/"}, {"@type": "ListItem", "position": 2, "name": "数独教程", "item": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/"}, {"@type": "ListItem", "position": 3, "name": "数独剑鱼（Swordfish）练习：哪三个 3 可以删掉？ | Smart Sudoku", "item": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/swordfish/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "数独剑鱼（Swordfish）练习：哪三个 3 可以删掉？ | Smart Sudoku", "description": "用 A、B、E 三行找出剑鱼，在棋盘上核对选择，看看为什么可以删掉 C6、C9 和 F9 的候选 3。", "url": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/swordfish/", "mainEntityOfPage": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/swordfish/", "inLanguage": "zh-Hans", "datePublished": "2026-12-02", "dateModified": "2026-12-04", "author": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/zh-Hans/"}, "publisher": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/apps/zh-Hans/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Smart Puzzles", "item": "https://smartpuzzlesapps.online/apps/zh-Hans/"}, {"@type": "ListItem", "position": 2, "name": "数独教程", "item": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/"}, {"@type": "ListItem", "position": 3, "name": "数独剑鱼（Swordfish）练习：哪三个 3 可以删掉？ | Smart Sudoku", "item": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/swordfish/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "剑鱼（Swordfish）和 X-Wing 有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "X-Wing 使用两行两列，剑鱼则使用三行三列：三行内某数字的所有候选位置都落入相同的三列之中。"}}, {"@type": "Question", "name": "剑鱼必须三行都有三个候选格吗？", "acceptedAnswer": {"@type": "Answer", "text": "不需要，每行有 2 个或 3 个候选均可，只要这三行该数字的候选全部不出这三列即可。"}}]}]}</script>
+  <meta name="apple-itunes-app" content="app-id=6758866615, app-argument=https://smartpuzzlesapps.online/sudoku/">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <header class="header"><div class="shell nav"><a class="brand" href="/apps/">Smart Puzzles</a><nav class="navlinks" aria-label="主导航"><a href="/learn/sudoku/zh-Hans/">数独教程</a><a href="/play/sudoku/zh-Hans/">玩数独</a></nav></div></header>
@@ -79,6 +81,12 @@
       <p>如果 A6 填 3，另外两个就填在 B2 和 E9；如果 A9 填 3，则填在 B6 和 E2。两种情况都会让 A、B、E 三行占满第 2、6、9 列中 3 的位置。</p>
       <p>因此 C6、C9、F9 的候选 3 可以删掉。C8 不在这三列内，保留它的候选 3。</p>
       <p>剑鱼用到三行和三列。互换行列时，同样的推理也成立。下手删数之前，先检查所选三行的全部候选 3。如果在指定三列之外还有候选 3，这个条件就不成立。</p>
+    </section>
+    
+    <section class="candidate-faq" aria-labelledby="faq-swordfish">
+      <h2 id="faq-swordfish">常见问题</h2>
+      <details><summary>剑鱼（Swordfish）和 X-Wing 有什么区别？</summary><p>X-Wing 使用两行两列，剑鱼则使用三行三列：三行内某数字的所有候选位置都落入相同的三列之中。</p></details>
+      <details><summary>剑鱼必须三行都有三个候选格吗？</summary><p>不需要，每行有 2 个或 3 个候选均可，只要这三行该数字的候选全部不出这三列即可。</p></details>
     </section>
     <aside class="lesson-related">
       <h2>继续练习</h2>

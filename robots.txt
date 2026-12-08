@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+# LLM index: https://smartpuzzlesapps.online/llms.txt
 Sitemap: https://smartpuzzlesapps.online/sitemap.xml

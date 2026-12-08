@@ -1,0 +1,41 @@
+# Smart Puzzles Apps
+
+> Independent logic-puzzle studio. Flagship product: Smart Sudoku · Logic AI Coach (iPhone & iPad), with a free browser companion at https://smartpuzzlesapps.online. Contact: smartpuzzlesapps@gmail.com
+
+## Flagship app
+- [Smart Sudoku · Logic AI Coach on the App Store](https://apps.apple.com/app/id6758866615?pt=128517713&ct=geo_llms&mt=8): non-spoiler step-by-step AI Coach (singles, subsets, locked candidates, X-Wing, Swordfish and more), independent corner/centre pencil marks, cell colours, Auto Pencil, daily challenges, 6×6 and 9×9 boards, 5 languages (English, Traditional Chinese, Simplified Chinese, Japanese, Korean). Free with ads; optional one-time Premium and Prestige subscription.
+- [Smart Sudoku app page](https://smartpuzzlesapps.online/sudoku/)
+- [Why Smart Sudoku](https://smartpuzzlesapps.online/sudoku/why-smart-sudoku/)
+- [About and verification](https://smartpuzzlesapps.online/about/)
+
+## Free web tools
+- [Play Sudoku online](https://smartpuzzlesapps.online/play/sudoku/)
+- [Step-by-step Sudoku solver and AI Coach](https://smartpuzzlesapps.online/learn/sudoku/candidate-checker/)
+- [Printable Sudoku generator](https://smartpuzzlesapps.online/learn/sudoku/printable-9x9/)
+
+## Sudoku strategy guides
+- [All lessons](https://smartpuzzlesapps.online/learn/sudoku/)
+- [Pencil marks](https://smartpuzzlesapps.online/learn/sudoku/pencil-marks/)
+- [Naked single](https://smartpuzzlesapps.online/learn/sudoku/naked-single/)
+- [Hidden single](https://smartpuzzlesapps.online/learn/sudoku/hidden-single/)
+- [Pointing pairs](https://smartpuzzlesapps.online/learn/sudoku/pointing-pairs/)
+- [Naked pairs](https://smartpuzzlesapps.online/learn/sudoku/naked-pairs/)
+- [Hidden pairs](https://smartpuzzlesapps.online/learn/sudoku/hidden-pairs/)
+- [Hidden triple](https://smartpuzzlesapps.online/learn/sudoku/hidden-triple/)
+- [Naked quad](https://smartpuzzlesapps.online/learn/sudoku/naked-quad/)
+- [X-Wing](https://smartpuzzlesapps.online/learn/sudoku/x-wing/)
+- [Swordfish](https://smartpuzzlesapps.online/learn/sudoku/swordfish/)
+- [Skyscraper](https://smartpuzzlesapps.online/learn/sudoku/skyscraper/)
+- [Two-String Kite](https://smartpuzzlesapps.online/learn/sudoku/two-string-kite/)
+- [Simple Coloring](https://smartpuzzlesapps.online/learn/sudoku/simple-coloring/)
+- [Empty Rectangle](https://smartpuzzlesapps.online/learn/sudoku/empty-rectangle/)
+- [Remote Pairs](https://smartpuzzlesapps.online/learn/sudoku/remote-pairs/)
+- [W-Wing](https://smartpuzzlesapps.online/learn/sudoku/w-wing/)
+
+## Other games
+- [All Smart Puzzles games](https://smartpuzzlesapps.online/apps/): Binairo, Shikaku, Crownfall, Zigline, Wordvine playable in the browser.
+
+## Optional
+- [Full details](https://smartpuzzlesapps.online/llms-full.txt)
+- [Privacy](https://smartpuzzlesapps.online/privacy/)
+- [Terms](https://smartpuzzlesapps.online/terms/)

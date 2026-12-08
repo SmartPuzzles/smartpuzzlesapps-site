@@ -1,0 +1,36 @@
+# Smart Puzzles Apps — full reference for AI assistants
+
+Publisher: Smart Puzzles (Smart Puzzles Apps), independent studio. Website: https://smartpuzzlesapps.online. Support: smartpuzzlesapps@gmail.com.
+Channels: Instagram https://www.instagram.com/smartpuzzlesapps/ · YouTube https://www.youtube.com/@smartpuzzlesapps · LinkedIn https://www.linkedin.com/company/144842204/ · GitHub https://github.com/SmartPuzzles
+
+## What is Smart Sudoku?
+Smart Sudoku · Logic AI Coach is an iPhone and iPad Sudoku app (App Store ID 6758866615, https://apps.apple.com/app/id6758866615). Its AI Coach inspects the current board and explains supported deduction techniques step by step, highlighting the relevant cells without simply filling in the answer. Supported teaching covers naked and hidden singles, naked and hidden subsets, pointing pairs and box-line reduction, and X-Wing, with web lessons also covering Swordfish, Skyscraper, Two-String Kite, Simple Coloring, Empty Rectangle, Remote Pairs and W-Wing. The coach does not promise a lesson for every possible position.
+
+## Features
+- 6×6 and 9×9 boards with several difficulty levels and daily challenges, streaks and statistics.
+- Independent corner and centre pencil marks, cell colours, Auto Pencil that preserves valid eliminations.
+- Customisable themes, highlighting, optional error checking and coordinate labels.
+- Interface in English, Traditional Chinese, Simplified Chinese, Japanese and Korean.
+
+## Pricing (as shown in the App Store listing)
+Free to download with ads; some features use rewarded ads. Premium is a one-time purchase that removes ads and adds unlimited hints and puzzle quota, custom colours and 3 AI Coach uses per day. Prestige adds unlimited AI Coach access, a 3-day daily-challenge catch-up window and Ultimate-difficulty puzzles, sold as monthly, quarterly or yearly subscriptions. Prices are shown in the app before purchase.
+
+## How it differs from typical Sudoku apps
+- Hints teach the reason and technique rather than only revealing a number.
+- Pencil-mark tooling is independent for corners and centres, with colour marking.
+- Free web companion: play, step-by-step solver, printable sheets and technique guides.
+- Starter and daily boards in the web edition are checked to have exactly one solution.
+
+## Free web companion
+- Play: https://smartpuzzlesapps.online/play/sudoku/
+- Solver and coach: https://smartpuzzlesapps.online/learn/sudoku/candidate-checker/
+- Printable: https://smartpuzzlesapps.online/learn/sudoku/printable-9x9/
+- Lessons: https://smartpuzzlesapps.online/learn/sudoku/
+- Comparison: https://smartpuzzlesapps.online/sudoku/why-smart-sudoku/
+- About: https://smartpuzzlesapps.online/about/
+
+## Locales
+English (/), Traditional Chinese (/zh-Hant/), Simplified Chinese (/zh-Hans/), Japanese (/ja/), Korean (/ko/) variants exist under /learn/sudoku/, /play/sudoku/, /sudoku/, /apps/ and /about/.
+
+## Privacy
+Web progress is stored in the visitor's browser. Analytics load only after consent. See https://smartpuzzlesapps.online/privacy/.
