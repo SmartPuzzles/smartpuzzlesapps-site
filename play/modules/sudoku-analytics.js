@@ -18,12 +18,27 @@ function isConsentStorageEvent(view, event) {
   return event.storageArea === view.localStorage && (event.key === consentKey || event.key === null);
 }
 
+// A daily or lesson link can drop the QA query. Keep the exclusion in this tab.
+function isQASession(view) {
+  const key = 'smart-sudoku-qa-session';
+  try {
+    if (new URLSearchParams(view.location.search).has('qa')) {
+      view.sessionStorage.setItem(key, '1');
+      return true;
+    }
+    return view.sessionStorage.getItem(key) === '1';
+  } catch {
+    // Skip optional measurement if this tab cannot retain the exclusion.
+    return true;
+  }
+}
+
 export function attachSudokuAnalytics({ measurementId, gameRoot, view = window }) {
   const { document, location } = view;
   if (!/^G-[A-Z0-9]{6,20}$/.test(measurementId ?? '') || !gameRoot ||
       location.origin !== origin || !gamePath.test(location.pathname) ||
       view.navigator.webdriver || /bot\b|crawler|spider|headless/i.test(view.navigator.userAgent) ||
-      new URLSearchParams(location.search).has('qa')) return null;
+      isQASession(view)) return null;
 
   const disabledKey = `ga-disable-${measurementId}`;
   let script;
@@ -51,7 +66,7 @@ export function attachSudokuAnalytics({ measurementId, gameRoot, view = window }
 
   function startIfEligible() {
     if (!active || suspended) return;
-    if (consentExpires <= Date.now()) {
+    if (consentExpires <= Date.now() || isQASession(view)) {
       applyConsent(0);
       return;
     }
