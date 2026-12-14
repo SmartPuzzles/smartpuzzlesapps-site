@@ -19,8 +19,18 @@ if (root && pack) {
     ko: ['{n}번 문제', '이 문제를 브라우저에서 풀기', '정답 보기', '정답', '새 4문제 생성됨:', '정답을 모두 표시했습니다', '정답을 숨겼습니다']
   }[locale] || ['Puzzle', 'Play this exact puzzle', 'Show the answer', 'Answer', 'Showing 4 boards:', 'Answers shown', 'Answers hidden'];
 
+  // The original pack matches the four puzzles in the downloadable worksheet.
+  const original = Array.from(pack.children);
+  const loadError = {
+    en: 'Couldn’t load that set. The previous puzzles are still here. Please try again.',
+    'zh-Hant': '載入唔到新題，之前嗰組仲喺度。請再試一次。',
+    'zh-Hans': '新题加载失败，已保留上一组。请重试。',
+    ja: '問題を読み込めませんでした。前の問題を表示しています。もう一度お試しください。',
+    ko: '문제를 불러오지 못해 이전 문제를 그대로 표시합니다. 다시 시도해 주세요.'
+  };
   let bank = null;
-  let offset = 0;
+  let displayedLevel = 'default';
+  let request = 0;
   let showAll = false;
 
   const titleFor = (n) => (T[0].includes('{n}') ? T[0].replace('{n}', n) : `${T[0]} ${n}`);
@@ -66,9 +76,8 @@ if (root && pack) {
     return table;
   }
 
-  function renderSheet(list, levelLabel) {
-    pack.innerHTML = '';
-    list.forEach((item, idx) => {
+  function renderSheet(list) {
+    const cards = list.map((item, idx) => {
       const num = idx + 1;
       const art = document.createElement('article');
       const heading = titleFor(num);
@@ -89,37 +98,64 @@ if (root && pack) {
       det.appendChild(sum);
       det.appendChild(renderTable(item.solution, item.size, `${heading} · ${T[3]}`));
       art.appendChild(det);
-      pack.appendChild(art);
+      return art;
     });
-    if (statusEl) statusEl.textContent = `${T[4]} ${levelLabel}`;
+    pack.replaceChildren(...cards);
   }
 
   async function loadAndPick(advance = false) {
-    if (!bank) {
-      const res = await fetch('/play/data/numbers/starter.json');
-      const data = await res.json();
-      bank = data.sudoku || [];
-    }
+    const id = ++request;
     const val = select.value;
-    if (val === 'default' && !advance) return;
-    const [sizeStr, diff] = val === 'default' ? ['9', 'mixed'] : val.split(':');
-    const size = Number(sizeStr);
-    const pool = bank.filter((p) => p.size === size && (diff === 'mixed' || p.difficulty === diff));
-    if (!pool.length) return;
-    if (advance) offset = (offset + 4) % pool.length;
-    const chosen = [];
-    for (let i = 0; i < 4; i++) chosen.push(pool[(offset + i) % pool.length]);
     const label = select.options[select.selectedIndex].textContent;
-    renderSheet(chosen, label);
+    refreshBtn.disabled = printBtn.disabled = true;
+    try {
+      let more = true;
+      if (val === 'default' && !advance) {
+        pack.replaceChildren(...original);
+        for (const det of pack.querySelectorAll('details')) det.open = showAll;
+      } else {
+        if (!bank) {
+          const res = await fetch('/play/data/numbers/starter.json');
+          if (!res.ok) throw new Error('Worksheet unavailable');
+          const data = await res.json();
+          if (id !== request) return;
+          bank = data.sudoku;
+        }
+        // Continue after the last visible puzzle in each level, including on wraparound.
+        const previous = advance ? Array.from(pack.querySelectorAll('a[href]'),
+          a => new URL(a.href).searchParams.get('puzzle')).reverse() : [];
+        function take(pool, count) {
+          if (pool.length < count) throw new Error('Incomplete worksheet');
+          const last = previous.find(key => pool.some(p => p.key === key));
+          const start = pool.findIndex(p => p.key === last) + 1;
+          return Array.from({length: count}, (_, i) => pool[(start + i) % pool.length]);
+        }
+        if (val === 'default') {
+          const pair = level => take(bank.filter(p => p.size === 9 && p.difficulty === level), 2);
+          renderSheet([...pair('easy'), ...pair('medium')]);
+        } else {
+          const [size, level] = val.split(':');
+          const pool = bank.filter(p => p.size === Number(size) && (level === 'mixed' || p.difficulty === level));
+          renderSheet(take(pool, 4));
+          more = pool.length > 4;
+        }
+      }
+      displayedLevel = val;
+      refreshBtn.hidden = !more;
+      if (statusEl) statusEl.textContent = `${T[4]} ${label}`;
+    } catch {
+      if (id !== request) return;
+      bank = null;
+      select.value = displayedLevel;
+      if (statusEl) statusEl.textContent = loadError[locale] || loadError.en;
+    } finally {
+      if (id === request) refreshBtn.disabled = printBtn.disabled = false;
+    }
   }
 
-  select?.addEventListener('change', () => {
-    offset = 0;
-    loadAndPick(false).catch(() => {});
-  });
-  refreshBtn?.addEventListener('click', () => {
-    loadAndPick(true).catch(() => {});
-  });
+  select.addEventListener('change', () => loadAndPick());
+  refreshBtn.addEventListener('click', () => loadAndPick(true));
+  if (select.value !== 'default') loadAndPick();
   answersBtn?.addEventListener('click', () => {
     showAll = !showAll;
     for (const det of pack.querySelectorAll('details')) det.open = showAll;
