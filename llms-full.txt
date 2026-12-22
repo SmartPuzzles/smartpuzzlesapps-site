@@ -35,8 +35,11 @@ English (/), Traditional Chinese (/zh-Hant/), Simplified Chinese (/zh-Hans/), Ja
 ## Privacy
 Web progress is stored in the visitor's browser. Analytics load only after consent. See https://smartpuzzlesapps.online/privacy/.
 
-- [All 20 Sudoku techniques](https://smartpuzzlesapps.online/learn/sudoku/techniques/)
+- [All 26 Sudoku techniques](https://smartpuzzlesapps.online/learn/sudoku/techniques/)
 - [Box/Line Reduction](https://smartpuzzlesapps.online/learn/sudoku/box-line-reduction/)
 - [Naked Triple](https://smartpuzzlesapps.online/learn/sudoku/naked-triple/)
 - [Y-Wing](https://smartpuzzlesapps.online/learn/sudoku/y-wing/)
 - [Unique Rectangle](https://smartpuzzlesapps.online/learn/sudoku/unique-rectangle/)
+
+## 72-Technique AI Coach & 26 Strategy Guides
+Both Smart Sudoku iOS and the free browser companion run the 72-technique non-spoiler AI Coach (2 free web explanations/day), paired with 26 dedicated strategy guides including XYZ-Wing, Jellyfish, Finned X-Wing, BUG+1, XY-Chain, and Hidden Quad, plus 5 sibling game guides (Binairo, Shikaku, Crownfall, Zigline, Wordvine).

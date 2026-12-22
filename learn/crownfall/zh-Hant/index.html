@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Crownfall（皇冠邏輯謎題）玩法規則與解題策略</title>
-<meta name="description" content="學識 Crownfall 核心規則：每行、每列、每色塊放一頂皇冠，而且唔可以相鄰或斜角接觸。">
+<title>Crownfall（皇冠邏輯）規則與分區解題教學</title>
+<meta name="description" content="學識 Crownfall 規則：每行、每列、每色區放一個皇冠，且不可斜角相鄰，配合 4 個實戰技巧。">
 <link rel="canonical" href="https://smartpuzzlesapps.online/learn/crownfall/zh-Hant/">
 <link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/crownfall/">
 <link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/crownfall/zh-Hant/">
@@ -19,36 +19,39 @@
 <script src="/apps/assets/theme.js"></script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Smart Puzzles">
-<meta property="og:title" content="Crownfall（皇冠邏輯謎題）玩法規則與解題策略">
-<meta property="og:description" content="學識 Crownfall 核心規則：每行、每列、每色塊放一頂皇冠，而且唔可以相鄰或斜角接觸。">
+<meta property="og:title" content="Crownfall（皇冠邏輯）規則與分區解題教學">
+<meta property="og:description" content="學識 Crownfall 規則：每行、每列、每色區放一個皇冠，且不可斜角相鄰，配合 4 個實戰技巧。">
 <meta property="og:url" content="https://smartpuzzlesapps.online/learn/crownfall/zh-Hant/">
 <meta property="og:image" content="https://smartpuzzlesapps.online/sudoku/assets/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Crownfall（皇冠邏輯謎題）玩法規則與解題策略">
-<meta name="twitter:description" content="學識 Crownfall 核心規則：每行、每列、每色塊放一頂皇冠，而且唔可以相鄰或斜角接觸。">
+<meta name="twitter:title" content="Crownfall（皇冠邏輯）規則與分區解題教學">
+<meta name="twitter:description" content="學識 Crownfall 規則：每行、每列、每色區放一個皇冠，且不可斜角相鄰，配合 4 個實戰技巧。">
 <meta name="twitter:image" content="https://smartpuzzlesapps.online/sudoku/assets/share.png">
 <meta name="google-adsense-account" content="ca-pub-2987859449523053">
 <meta name="apple-itunes-app" content="app-id=6758866615, app-argument=https://smartpuzzlesapps.online/sudoku/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Crownfall（皇冠邏輯謎題）玩法規則與解題策略", "description": "學識 Crownfall 核心規則：每行、每列、每色塊放一頂皇冠，而且唔可以相鄰或斜角接觸。", "url": "https://smartpuzzlesapps.online/learn/crownfall/zh-Hant/", "inLanguage": "zh-Hant", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/"}, "publisher": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/"}}, {"@type": "HowTo", "name": "Crownfall（皇冠邏輯謎題）玩法規則與解題策略", "step": [{"@type": "HowToStep", "text": "學識 Crownfall 核心規則：每行、每列、每色塊放一頂皇冠，而且唔可以相鄰或斜角接觸。"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Smart Puzzles", "item": "https://smartpuzzlesapps.online/"}, {"@type": "ListItem", "position": 2, "name": "Crownfall", "item": "https://smartpuzzlesapps.online/play/crownfall/zh-Hant/"}, {"@type": "ListItem", "position": 3, "name": "Crownfall（皇冠邏輯謎題）玩法規則與解題策略", "item": "https://smartpuzzlesapps.online/learn/crownfall/zh-Hant/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Crownfall free to play in the browser?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, Crownfall is free to play directly in your browser with no sign-in required."}}]}]}</script>
-
-</head>
-<body>
-<a class="skip" href="#content">Skip to content</a>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Crownfall（皇冠邏輯）規則與分區解題教學", "description": "學識 Crownfall 規則：每行、每列、每色區放一個皇冠，且不可斜角相鄰，配合 4 個實戰技巧。", "url": "https://smartpuzzlesapps.online/learn/crownfall/zh-Hant/", "inLanguage": "zh-Hant", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/"}, "publisher": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Smart Puzzles", "item": "https://smartpuzzlesapps.online/apps/"}, {"@type": "ListItem", "position": 2, "name": "Crownfall", "item": "https://smartpuzzlesapps.online/play/crownfall/"}, {"@type": "ListItem", "position": 3, "name": "Crownfall（皇冠邏輯）規則與分區解題教學", "item": "https://smartpuzzlesapps.online/learn/crownfall/zh-Hant/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Crownfall 係咪可以免費喺網頁玩？", "acceptedAnswer": {"@type": "Answer", "text": "係，Crownfall 完全免費，打開瀏覽器免登入即可即玩。"}}]}]}</script>
+</head><body>
+<a class="skip" href="#content">跳至內容</a>
 <header class="header"><div class="shell nav"><a class="brand" href="/apps/zh-Hant/">Smart Puzzles</a>
-<nav class="navlinks" aria-label="Smart Puzzles"><a href="/learn/sudoku/zh-Hant/">數獨教學</a><a href="/learn/sudoku/zh-Hant/candidate-checker/">AI 教練工具</a><a href="/play/sudoku/zh-Hant/">線上試玩</a>
-<button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"><svg class="theme-icon-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/></svg><span data-theme-label>Light</span></button>
-<label class="lang"><span class="sr-only">Language</span><select aria-label="Language" onchange="location.href=this.value"><option value="/learn/crownfall/">English</option><option value="/learn/crownfall/zh-Hant/" selected>繁體中文</option><option value="/learn/crownfall/zh-Hans/">简体中文</option><option value="/learn/crownfall/ja/">日本語</option><option value="/learn/crownfall/ko/">한국어</option></select></label>
-</nav></div></header>
-<main id="content" class="shell lesson-layout">
+<nav class="navlinks" aria-label="Smart Puzzles"><a href="/learn/sudoku/zh-Hant/">數獨教學</a><a href="/learn/sudoku/zh-Hant/candidate-checker/">AI 教練工具</a><a href="/play/sudoku/zh-Hant/">線上練習</a>
+<button type="button" class="theme-toggle" data-theme-toggle aria-label="淺色"><svg class="theme-icon-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/></svg><span data-theme-label>淺色</span></button>
+<label class="lang"><span class="sr-only">語言</span><select aria-label="語言" onchange="location.href=this.value"><option value="/learn/crownfall/">English</option>
+<option value="/learn/crownfall/zh-Hant/" selected>繁體中文</option>
+<option value="/learn/crownfall/zh-Hans/">简体中文</option>
+<option value="/learn/crownfall/ja/">日本語</option>
+<option value="/learn/crownfall/ko/">한국어</option></select></label>
+</nav></div></header><main id="content" class="shell lesson-layout">
 <article class="lesson-article">
-<header><h1>Crownfall（皇冠邏輯謎題）玩法規則與解題策略</h1><p>學識 Crownfall 核心規則：每行、每列、每色塊放一頂皇冠，而且唔可以相鄰或斜角接觸。</p>
-<p><a class="button" href="/play/crownfall/zh-Hant/">Play Crownfall Online ↗</a> <a class="button light" href="/play/sudoku/zh-Hant/">Play Sudoku</a></p></header>
-<section class="lesson-card"><h2>Core Strategy</h2><p>學識 Crownfall 核心規則：每行、每列、每色塊放一頂皇冠，而且唔可以相鄰或斜角接觸。</p></section>
-</article>
-<aside class="lesson-cta">
-  <p><a href="/learn/sudoku/zh-Hant/techniques/">All 26 Techniques</a> · <a href="/learn/sudoku/zh-Hant/glossary/">Glossary</a> · <a href="/learn/sudoku/zh-Hant/candidate-checker/">AI 教練工具</a> · <a href="/play/sudoku/zh-Hant/">線上試玩</a> · <a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">Smart Sudoku iOS ↗</a></p>
+<header><h1>Crownfall（皇冠邏輯）規則與分區解題教學</h1><p>學識 Crownfall 規則：每行、每列、每色區放一個皇冠，且不可斜角相鄰，配合 4 個實戰技巧。</p>
+<p><a class="button" href="/play/crownfall/">線上試玩 Crownfall ↗</a> <a class="button light" href="/play/sudoku/zh-Hant/">線上練習</a></p></header>
+<section class="lesson-card"><h2>官方規則</h2><p>喺每一行、每一列、同埋每一個彩色區域入面放置<strong>剛好一個皇冠</strong>。任何兩個皇冠都唔可以相鄰——包括<strong>斜角（對角線）</strong>，即每個皇冠會封鎖周圍 8 格。</p></section>
+<section class="lesson-card"><h2>4 個必學解題策略</h2><ol><li><strong>由單格或單線色區入手：</strong>如果某個色區完全落喺同一行或同一列，即刻排除該行/列其餘位置。</li><li><strong>放皇冠後即時封鎖周圍 8 格：</strong>記住連斜角 4 格都要一齊標記排除。</li><li><strong>兩區鎖定兩列（類似 X-Wing）：</strong>兩個色區加埋只佔用兩列，就可以排除該兩列其他色區。</li><li><strong>由最少格數嘅色區開始：</strong>每次優先檢查剩餘空間最細嘅色區。</li></ol></section>
+<section class="lesson-card"><h2>線上試玩同更多邏輯遊戲</h2><p>免登入即可免費<a href="/play/crownfall/">喺瀏覽器試玩 Crownfall</a>，亦可以挑戰 <a href="/play/sudoku/zh-Hant/">每日 9×9 數獨</a>同<a href="/apps/zh-Hant/">全部六款 Smart Puzzles 遊戲</a>。</p></section>
+<section class="candidate-faq"><h2>常見問題</h2><details><summary>Crownfall 係咪可以免費喺網頁玩？</summary><p>係，Crownfall 完全免費，打開瀏覽器免登入即可即玩。</p></details></section>
+</article><aside class="lesson-cta">
+  <p><a href="/learn/sudoku/zh-Hant/techniques/">全部 26 種技巧</a> · <a href="/learn/sudoku/zh-Hant/glossary/">術語表</a> · <a href="/learn/sudoku/zh-Hant/candidate-checker/">AI 教練工具</a> · <a href="/play/sudoku/zh-Hant/">線上練習</a> · <a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn_crownfall&mt=8">Smart Sudoku iOS ↗</a></p>
 </aside>
 </main>
-<footer class="shell footer"><span>© 2026 Smart Puzzles</span><nav><a href="/sudoku/zh-Hant/">Smart Sudoku</a><a href="/play/sudoku/zh-Hant/">線上試玩</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></footer>
+<footer class="shell footer"><span>© 2026 Smart Puzzles</span><nav><a href="/sudoku/zh-Hant/">Smart Sudoku</a><a href="/play/sudoku/zh-Hant/">線上練習</a><a href="/about/zh-Hant/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></footer>
 </body>
 </html>

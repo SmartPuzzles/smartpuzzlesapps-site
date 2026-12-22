@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Zigline（一筆連數）玩法規則與解題策略</title>
-<meta name="description" content="學識 Zigline 一筆劃連數規則：按數字順序連成一條穿過全盤每一格嘅不交叉路徑。">
+<title>Zigline（一筆連連線）規則與路徑攻略教學</title>
+<meta name="description" content="學識 Zigline 規則：一筆畫穿過棋盤每一格，並按數字順序經過所有檢查點。">
 <link rel="canonical" href="https://smartpuzzlesapps.online/learn/zigline/zh-Hant/">
 <link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/zigline/">
 <link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/zigline/zh-Hant/">
@@ -19,36 +19,39 @@
 <script src="/apps/assets/theme.js"></script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Smart Puzzles">
-<meta property="og:title" content="Zigline（一筆連數）玩法規則與解題策略">
-<meta property="og:description" content="學識 Zigline 一筆劃連數規則：按數字順序連成一條穿過全盤每一格嘅不交叉路徑。">
+<meta property="og:title" content="Zigline（一筆連連線）規則與路徑攻略教學">
+<meta property="og:description" content="學識 Zigline 規則：一筆畫穿過棋盤每一格，並按數字順序經過所有檢查點。">
 <meta property="og:url" content="https://smartpuzzlesapps.online/learn/zigline/zh-Hant/">
 <meta property="og:image" content="https://smartpuzzlesapps.online/sudoku/assets/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Zigline（一筆連數）玩法規則與解題策略">
-<meta name="twitter:description" content="學識 Zigline 一筆劃連數規則：按數字順序連成一條穿過全盤每一格嘅不交叉路徑。">
+<meta name="twitter:title" content="Zigline（一筆連連線）規則與路徑攻略教學">
+<meta name="twitter:description" content="學識 Zigline 規則：一筆畫穿過棋盤每一格，並按數字順序經過所有檢查點。">
 <meta name="twitter:image" content="https://smartpuzzlesapps.online/sudoku/assets/share.png">
 <meta name="google-adsense-account" content="ca-pub-2987859449523053">
 <meta name="apple-itunes-app" content="app-id=6758866615, app-argument=https://smartpuzzlesapps.online/sudoku/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Zigline（一筆連數）玩法規則與解題策略", "description": "學識 Zigline 一筆劃連數規則：按數字順序連成一條穿過全盤每一格嘅不交叉路徑。", "url": "https://smartpuzzlesapps.online/learn/zigline/zh-Hant/", "inLanguage": "zh-Hant", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/"}, "publisher": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/"}}, {"@type": "HowTo", "name": "Zigline（一筆連數）玩法規則與解題策略", "step": [{"@type": "HowToStep", "text": "學識 Zigline 一筆劃連數規則：按數字順序連成一條穿過全盤每一格嘅不交叉路徑。"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Smart Puzzles", "item": "https://smartpuzzlesapps.online/"}, {"@type": "ListItem", "position": 2, "name": "Zigline", "item": "https://smartpuzzlesapps.online/play/zigline/zh-Hant/"}, {"@type": "ListItem", "position": 3, "name": "Zigline（一筆連數）玩法規則與解題策略", "item": "https://smartpuzzlesapps.online/learn/zigline/zh-Hant/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Zigline free to play in the browser?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, Zigline is free to play directly in your browser with no sign-in required."}}]}]}</script>
-
-</head>
-<body>
-<a class="skip" href="#content">Skip to content</a>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Zigline（一筆連連線）規則與路徑攻略教學", "description": "學識 Zigline 規則：一筆畫穿過棋盤每一格，並按數字順序經過所有檢查點。", "url": "https://smartpuzzlesapps.online/learn/zigline/zh-Hant/", "inLanguage": "zh-Hant", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/"}, "publisher": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Smart Puzzles", "item": "https://smartpuzzlesapps.online/apps/"}, {"@type": "ListItem", "position": 2, "name": "Zigline", "item": "https://smartpuzzlesapps.online/play/zigline/"}, {"@type": "ListItem", "position": 3, "name": "Zigline（一筆連連線）規則與路徑攻略教學", "item": "https://smartpuzzlesapps.online/learn/zigline/zh-Hant/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Zigline 係咪可以免費喺網頁玩？", "acceptedAnswer": {"@type": "Answer", "text": "係，Zigline 完全免費，打開瀏覽器免登入即可即玩。"}}]}]}</script>
+</head><body>
+<a class="skip" href="#content">跳至內容</a>
 <header class="header"><div class="shell nav"><a class="brand" href="/apps/zh-Hant/">Smart Puzzles</a>
-<nav class="navlinks" aria-label="Smart Puzzles"><a href="/learn/sudoku/zh-Hant/">數獨教學</a><a href="/learn/sudoku/zh-Hant/candidate-checker/">AI 教練工具</a><a href="/play/sudoku/zh-Hant/">線上試玩</a>
-<button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"><svg class="theme-icon-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/></svg><span data-theme-label>Light</span></button>
-<label class="lang"><span class="sr-only">Language</span><select aria-label="Language" onchange="location.href=this.value"><option value="/learn/zigline/">English</option><option value="/learn/zigline/zh-Hant/" selected>繁體中文</option><option value="/learn/zigline/zh-Hans/">简体中文</option><option value="/learn/zigline/ja/">日本語</option><option value="/learn/zigline/ko/">한국어</option></select></label>
-</nav></div></header>
-<main id="content" class="shell lesson-layout">
+<nav class="navlinks" aria-label="Smart Puzzles"><a href="/learn/sudoku/zh-Hant/">數獨教學</a><a href="/learn/sudoku/zh-Hant/candidate-checker/">AI 教練工具</a><a href="/play/sudoku/zh-Hant/">線上練習</a>
+<button type="button" class="theme-toggle" data-theme-toggle aria-label="淺色"><svg class="theme-icon-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/></svg><span data-theme-label>淺色</span></button>
+<label class="lang"><span class="sr-only">語言</span><select aria-label="語言" onchange="location.href=this.value"><option value="/learn/zigline/">English</option>
+<option value="/learn/zigline/zh-Hant/" selected>繁體中文</option>
+<option value="/learn/zigline/zh-Hans/">简体中文</option>
+<option value="/learn/zigline/ja/">日本語</option>
+<option value="/learn/zigline/ko/">한국어</option></select></label>
+</nav></div></header><main id="content" class="shell lesson-layout">
 <article class="lesson-article">
-<header><h1>Zigline（一筆連數）玩法規則與解題策略</h1><p>學識 Zigline 一筆劃連數規則：按數字順序連成一條穿過全盤每一格嘅不交叉路徑。</p>
-<p><a class="button" href="/play/zigline/zh-Hant/">Play Zigline Online ↗</a> <a class="button light" href="/play/sudoku/zh-Hant/">Play Sudoku</a></p></header>
-<section class="lesson-card"><h2>Core Strategy</h2><p>學識 Zigline 一筆劃連數規則：按數字順序連成一條穿過全盤每一格嘅不交叉路徑。</p></section>
-</article>
-<aside class="lesson-cta">
-  <p><a href="/learn/sudoku/zh-Hant/techniques/">All 26 Techniques</a> · <a href="/learn/sudoku/zh-Hant/glossary/">Glossary</a> · <a href="/learn/sudoku/zh-Hant/candidate-checker/">AI 教練工具</a> · <a href="/play/sudoku/zh-Hant/">線上試玩</a> · <a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">Smart Sudoku iOS ↗</a></p>
+<header><h1>Zigline（一筆連連線）規則與路徑攻略教學</h1><p>學識 Zigline 規則：一筆畫穿過棋盤每一格，並按數字順序經過所有檢查點。</p>
+<p><a class="button" href="/play/zigline/">線上試玩 Zigline ↗</a> <a class="button light" href="/play/sudoku/zh-Hant/">線上練習</a></p></header>
+<section class="lesson-card"><h2>官方規則</h2><p>畫出一條連續、唔交叉、唔分叉嘅單一路徑，<strong>經過棋盤上每一格</strong>剛好一次，並由細到大順序經過所有數字檢查點（1 → 2 → 3 ...）。</p></section>
+<section class="lesson-card"><h2>4 個必學解題策略</h2><ol><li><strong>先鎖定四隻角嘅轉彎位：</strong>唔係起點或終點嘅角落格只有兩個出口，路徑必定直接穿過。</li><li><strong>處理只有兩條出路嘅窄位：</strong>任何只有兩個相鄰空格嘅位置，連接方向都係唯一確定。</li><li><strong>避免將棋盤切開成孤島：</strong>每一步都要確保未行過嘅格依然全部連通。</li><li><strong>從頭尾兩端同時推進：</strong>同時由 1 同最大數字倒推，會更快喺中間匯合。</li></ol></section>
+<section class="lesson-card"><h2>線上試玩同更多邏輯遊戲</h2><p>免登入即可免費<a href="/play/zigline/">喺瀏覽器試玩 Zigline</a>，亦可以挑戰 <a href="/play/sudoku/zh-Hant/">每日 9×9 數獨</a>同<a href="/apps/zh-Hant/">全部六款 Smart Puzzles 遊戲</a>。</p></section>
+<section class="candidate-faq"><h2>常見問題</h2><details><summary>Zigline 係咪可以免費喺網頁玩？</summary><p>係，Zigline 完全免費，打開瀏覽器免登入即可即玩。</p></details></section>
+</article><aside class="lesson-cta">
+  <p><a href="/learn/sudoku/zh-Hant/techniques/">全部 26 種技巧</a> · <a href="/learn/sudoku/zh-Hant/glossary/">術語表</a> · <a href="/learn/sudoku/zh-Hant/candidate-checker/">AI 教練工具</a> · <a href="/play/sudoku/zh-Hant/">線上練習</a> · <a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn_zigline&mt=8">Smart Sudoku iOS ↗</a></p>
 </aside>
 </main>
-<footer class="shell footer"><span>© 2026 Smart Puzzles</span><nav><a href="/sudoku/zh-Hant/">Smart Sudoku</a><a href="/play/sudoku/zh-Hant/">線上試玩</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></footer>
+<footer class="shell footer"><span>© 2026 Smart Puzzles</span><nav><a href="/sudoku/zh-Hant/">Smart Sudoku</a><a href="/play/sudoku/zh-Hant/">線上練習</a><a href="/about/zh-Hant/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></footer>
 </body>
 </html>

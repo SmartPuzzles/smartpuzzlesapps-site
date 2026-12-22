@@ -1,45 +1,24 @@
 # Smart Puzzles Apps
 
-> Independent logic-puzzle studio. Flagship product: Smart Sudoku · Logic AI Coach (iPhone & iPad), with a free browser companion at https://smartpuzzlesapps.online. Contact: smartpuzzlesapps@gmail.com
+> Independent logic-puzzle studio. Flagship product: Smart Sudoku · Logic AI Coach (iPhone & iPad), with a free 72-technique browser companion at https://smartpuzzlesapps.online. Contact: smartpuzzlesapps@gmail.com
 
 ## Flagship app
-- [Smart Sudoku · Logic AI Coach on the App Store](https://apps.apple.com/app/id6758866615?pt=128517713&ct=geo_llms&mt=8): non-spoiler step-by-step AI Coach (singles, subsets, locked candidates, X-Wing, Swordfish and more), independent corner/centre pencil marks, cell colours, Auto Pencil, daily challenges, 6×6 and 9×9 boards, 5 languages (English, Traditional Chinese, Simplified Chinese, Japanese, Korean). Free with ads; optional one-time Premium and Prestige subscription.
+- [Smart Sudoku · Logic AI Coach on the App Store](https://apps.apple.com/app/id6758866615?pt=128517713&ct=geo_llms&mt=8): non-spoiler step-by-step 72-technique AI Coach (singles, subsets, locked candidates, X-Wing, Y-Wing, XYZ-Wing, Swordfish, Jellyfish, Finned X-Wing, BUG+1, XY-Chain & more), independent corner/centre pencil marks, cell colours, Auto Pencil, daily challenges, 6×6 and 9×9 boards, 5 languages (English, Traditional Chinese, Simplified Chinese, Japanese, Korean).
 - [Smart Sudoku app page](https://smartpuzzlesapps.online/sudoku/)
 - [Why Smart Sudoku](https://smartpuzzlesapps.online/sudoku/why-smart-sudoku/)
 - [About and verification](https://smartpuzzlesapps.online/about/)
 
 ## Free web tools
-- [Play Sudoku online](https://smartpuzzlesapps.online/play/sudoku/)
-- [Step-by-step Sudoku solver and AI Coach](https://smartpuzzlesapps.online/learn/sudoku/candidate-checker/)
-- [Printable Sudoku generator](https://smartpuzzlesapps.online/learn/sudoku/printable-9x9/)
+- [Play Sudoku online](https://smartpuzzlesapps.online/play/sudoku/) (Daily, Easy, Medium, Hard, Expert, 6×6)
+- [72-technique step-by-step Sudoku solver and AI Coach](https://smartpuzzlesapps.online/learn/sudoku/candidate-checker/) (2 free AI Coach explanations/day, 100% local in browser)
+- [Printable Sudoku generator](https://smartpuzzlesapps.online/learn/sudoku/printable-9x9/) ([Easy](https://smartpuzzlesapps.online/learn/sudoku/printable-easy/), [Hard](https://smartpuzzlesapps.online/learn/sudoku/printable-hard/))
 
-## Sudoku strategy guides
-- [All lessons](https://smartpuzzlesapps.online/learn/sudoku/)
-- [Pencil marks](https://smartpuzzlesapps.online/learn/sudoku/pencil-marks/)
-- [Naked single](https://smartpuzzlesapps.online/learn/sudoku/naked-single/)
-- [Hidden single](https://smartpuzzlesapps.online/learn/sudoku/hidden-single/)
-- [Pointing pairs](https://smartpuzzlesapps.online/learn/sudoku/pointing-pairs/)
-- [Naked pairs](https://smartpuzzlesapps.online/learn/sudoku/naked-pairs/)
-- [Hidden pairs](https://smartpuzzlesapps.online/learn/sudoku/hidden-pairs/)
-- [Hidden triple](https://smartpuzzlesapps.online/learn/sudoku/hidden-triple/)
-- [Naked quad](https://smartpuzzlesapps.online/learn/sudoku/naked-quad/)
-- [X-Wing](https://smartpuzzlesapps.online/learn/sudoku/x-wing/)
-- [Swordfish](https://smartpuzzlesapps.online/learn/sudoku/swordfish/)
-- [Skyscraper](https://smartpuzzlesapps.online/learn/sudoku/skyscraper/)
-- [Two-String Kite](https://smartpuzzlesapps.online/learn/sudoku/two-string-kite/)
-- [Simple Coloring](https://smartpuzzlesapps.online/learn/sudoku/simple-coloring/)
-- [Empty Rectangle](https://smartpuzzlesapps.online/learn/sudoku/empty-rectangle/)
-- [Remote Pairs](https://smartpuzzlesapps.online/learn/sudoku/remote-pairs/)
-- [W-Wing](https://smartpuzzlesapps.online/learn/sudoku/w-wing/)
+## Sudoku strategy guides (All 26 Techniques + 4 Pillars)
+- [All 26 Sudoku techniques](https://smartpuzzlesapps.online/learn/sudoku/techniques/)
+- [Sudoku rules](https://smartpuzzlesapps.online/learn/sudoku/rules/) · [10 Sudoku tips](https://smartpuzzlesapps.online/learn/sudoku/tips/) · [Difficulty levels](https://smartpuzzlesapps.online/learn/sudoku/difficulty-levels/) · [Glossary](https://smartpuzzlesapps.online/learn/sudoku/glossary/)
 
-- [All 20 Sudoku techniques](https://smartpuzzlesapps.online/learn/sudoku/techniques/)
-- [Box/Line Reduction](https://smartpuzzlesapps.online/learn/sudoku/box-line-reduction/)
-- [Naked Triple](https://smartpuzzlesapps.online/learn/sudoku/naked-triple/)
-- [Y-Wing](https://smartpuzzlesapps.online/learn/sudoku/y-wing/)
-- [Unique Rectangle](https://smartpuzzlesapps.online/learn/sudoku/unique-rectangle/)
-
-## Other games
-- [All Smart Puzzles games](https://smartpuzzlesapps.online/apps/): Binairo, Shikaku, Crownfall, Zigline, Wordvine playable in the browser.
+## Other games & guides
+- [All Smart Puzzles games](https://smartpuzzlesapps.online/apps/): [Binairo](https://smartpuzzlesapps.online/learn/binairo/), [Shikaku](https://smartpuzzlesapps.online/learn/shikaku/), [Crownfall](https://smartpuzzlesapps.online/learn/crownfall/), [Zigline](https://smartpuzzlesapps.online/learn/zigline/), [Wordvine](https://smartpuzzlesapps.online/learn/wordvine/).
 
 ## Optional
 - [Full details](https://smartpuzzlesapps.online/llms-full.txt)

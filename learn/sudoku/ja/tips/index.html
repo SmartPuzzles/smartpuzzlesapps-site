@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>推測なしで上級ナンプレを解く10のコツ</title>
-<meta name="description" content="クロスハッチングやメモ術から、ネイキッドペア、X-Wing、Y-Wingまで実践的な10のコツを紹介。">
+<title>上級・エキスパート数独を勘なしで解く10のコツ</title>
+<meta name="description" content="隠れたシングルのスキャン、コーナーメモとセンターメモの使い分け、ポインティングペア、X-Wing、AIコーチ活用など実践的な10のコツを解説。">
 <link rel="canonical" href="https://smartpuzzlesapps.online/learn/sudoku/ja/tips/">
 <link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/sudoku/tips/">
 <link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/tips/">
@@ -19,37 +19,48 @@
 <script src="/apps/assets/theme.js"></script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Smart Puzzles">
-<meta property="og:title" content="推測なしで上級ナンプレを解く10のコツ">
-<meta property="og:description" content="クロスハッチングやメモ術から、ネイキッドペア、X-Wing、Y-Wingまで実践的な10のコツを紹介。">
+<meta property="og:title" content="上級・エキスパート数独を勘なしで解く10のコツ">
+<meta property="og:description" content="隠れたシングルのスキャン、コーナーメモとセンターメモの使い分け、ポインティングペア、X-Wing、AIコーチ活用など実践的な10のコツを解説。">
 <meta property="og:url" content="https://smartpuzzlesapps.online/learn/sudoku/ja/tips/">
 <meta property="og:image" content="https://smartpuzzlesapps.online/sudoku/assets/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="推測なしで上級ナンプレを解く10のコツ">
-<meta name="twitter:description" content="クロスハッチングやメモ術から、ネイキッドペア、X-Wing、Y-Wingまで実践的な10のコツを紹介。">
+<meta name="twitter:title" content="上級・エキスパート数独を勘なしで解く10のコツ">
+<meta name="twitter:description" content="隠れたシングルのスキャン、コーナーメモとセンターメモの使い分け、ポインティングペア、X-Wing、AIコーチ活用など実践的な10のコツを解説。">
 <meta name="twitter:image" content="https://smartpuzzlesapps.online/sudoku/assets/share.png">
 <meta name="google-adsense-account" content="ca-pub-2987859449523053">
 <meta name="apple-itunes-app" content="app-id=6758866615, app-argument=https://smartpuzzlesapps.online/sudoku/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "推測なしで上級ナンプレを解く10のコツ", "description": "クロスハッチングやメモ術から、ネイキッドペア、X-Wing、Y-Wingまで実践的な10のコツを紹介。", "url": "https://smartpuzzlesapps.online/learn/sudoku/ja/tips/", "inLanguage": "ja", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/"}, "publisher": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Smart Puzzles", "item": "https://smartpuzzlesapps.online/"}, {"@type": "ListItem", "position": 2, "name": "Sudoku Lessons", "item": "https://smartpuzzlesapps.online/learn/sudoku/ja/"}, {"@type": "ListItem", "position": 3, "name": "推測なしで上級ナンプレを解く10のコツ", "item": "https://smartpuzzlesapps.online/learn/sudoku/ja/tips/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can every Smart Sudoku puzzle be solved without guessing?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every 6×6 and 9×9 board on smartpuzzlesapps.online and in Smart Sudoku iOS is verified for a single unique logical solution."}}, {"@type": "Question", "name": "Where can I practise these techniques?", "acceptedAnswer": {"@type": "Answer", "text": "Open our free online Daily, Easy, Medium, Hard, or Expert boards, or use the 72-technique AI Coach."}}]}]}</script>
-
-</head>
-<body>
-<a class="skip" href="#content">Skip to content</a>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "上級・エキスパート数独を勘なしで解く10のコツ", "description": "隠れたシングルのスキャン、コーナーメモとセンターメモの使い分け、ポインティングペア、X-Wing、AIコーチ活用など実践的な10のコツを解説。", "url": "https://smartpuzzlesapps.online/learn/sudoku/ja/tips/", "inLanguage": "ja", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/"}, "publisher": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Smart Puzzles", "item": "https://smartpuzzlesapps.online/apps/"}, {"@type": "ListItem", "position": 2, "name": "数独レッスン", "item": "https://smartpuzzlesapps.online/learn/sudoku/ja/"}, {"@type": "ListItem", "position": 3, "name": "数独を勘なしで解くための10の実践テクニック", "item": "https://smartpuzzlesapps.online/learn/sudoku/ja/tips/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "上級数独を速く解く一番の近道は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "ポインティングペア、裸のペア、X-Wingの3つを確実に身につけ、オートペンシルで候補を正確に把握することです。"}}, {"@type": "Question", "name": "行き詰まったときになぜ推測してはいけないのですか？", "acceptedAnswer": {"@type": "Answer", "text": "推測はロジックの練習にならずミスも増えます。AIコーチを使えば必ず論理的な次の一手を確認できます。"}}]}]}</script>
+</head><body>
+<a class="skip" href="#content">本文へ移動</a>
 <header class="header"><div class="shell nav"><a class="brand" href="/apps/ja/">Smart Puzzles</a>
-<nav class="navlinks" aria-label="Smart Puzzles"><a href="/learn/sudoku/ja/">ナンプレ解説</a><a href="/learn/sudoku/ja/candidate-checker/">AIコーチツール</a><a href="/play/sudoku/ja/">オンラインで遊ぶ</a>
-<button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"><svg class="theme-icon-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/></svg><span data-theme-label>Light</span></button>
-<label class="lang"><span class="sr-only">Language</span><select aria-label="Language" onchange="location.href=this.value"><option value="/learn/sudoku/tips/">English</option><option value="/learn/sudoku/zh-Hant/tips/">繁體中文</option><option value="/learn/sudoku/zh-Hans/tips/">简体中文</option><option value="/learn/sudoku/ja/tips/" selected>日本語</option><option value="/learn/sudoku/ko/tips/">한국어</option></select></label>
-</nav></div></header>
-<main id="content" class="shell lesson-layout">
+<nav class="navlinks" aria-label="Smart Puzzles"><a href="/learn/sudoku/ja/">数独レッスン</a><a href="/learn/sudoku/ja/candidate-checker/">AIコーチ</a><a href="/play/sudoku/ja/">オンラインで遊ぶ</a>
+<button type="button" class="theme-toggle" data-theme-toggle aria-label="ライト"><svg class="theme-icon-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/></svg><span data-theme-label>ライト</span></button>
+<label class="lang"><span class="sr-only">言語</span><select aria-label="言語" onchange="location.href=this.value"><option value="/learn/sudoku/tips/">English</option>
+<option value="/learn/sudoku/zh-Hant/tips/">繁體中文</option>
+<option value="/learn/sudoku/zh-Hans/tips/">简体中文</option>
+<option value="/learn/sudoku/ja/tips/" selected>日本語</option>
+<option value="/learn/sudoku/ko/tips/">한국어</option></select></label>
+</nav></div></header><main id="content" class="shell lesson-layout">
 <article class="lesson-article">
-<header><h1>推測なしで上級ナンプレを解く10のコツ</h1><p>クロスハッチングやメモ術から、ネイキッドペア、X-Wing、Y-Wingまで実践的な10のコツを紹介。</p>
-<p><a class="button" href="/play/sudoku/ja/daily/">Play Daily 9×9</a> <a class="button light" href="/play/sudoku/ja/hard/">Play Hard 9×9</a> <a class="button light" href="/learn/sudoku/ja/techniques/">All 26 Techniques</a></p></header>
-<section class="lesson-card"><h2>All 26 Technique Guides</h2><ul style="columns:2"><li><a href="/learn/sudoku/ja/pencil-marks/">Pencil Marks</a></li><li><a href="/learn/sudoku/naked-single/">Naked Single</a></li><li><a href="/learn/sudoku/ja/hidden-single/">Hidden Single</a></li><li><a href="/learn/sudoku/ja/pointing-pairs/">Pointing Pairs</a></li><li><a href="/learn/sudoku/ja/box-line-reduction/">Box Line Reduction</a></li><li><a href="/learn/sudoku/ja/naked-pairs/">Naked Pairs</a></li><li><a href="/learn/sudoku/ja/hidden-pairs/">Hidden Pairs</a></li><li><a href="/learn/sudoku/ja/naked-triple/">Naked Triple</a></li><li><a href="/learn/sudoku/ja/hidden-triple/">Hidden Triple</a></li><li><a href="/learn/sudoku/ja/naked-quad/">Naked Quad</a></li><li><a href="/learn/sudoku/ja/hidden-quad/">Hidden Quad</a></li><li><a href="/learn/sudoku/ja/x-wing/">X Wing</a></li><li><a href="/learn/sudoku/ja/y-wing/">Y Wing</a></li><li><a href="/learn/sudoku/ja/xyz-wing/">Xyz Wing</a></li><li><a href="/learn/sudoku/ja/w-wing/">W Wing</a></li><li><a href="/learn/sudoku/ja/swordfish/">Swordfish</a></li><li><a href="/learn/sudoku/ja/jellyfish/">Jellyfish</a></li><li><a href="/learn/sudoku/ja/finned-x-wing/">Finned X Wing</a></li><li><a href="/learn/sudoku/ja/skyscraper/">Skyscraper</a></li><li><a href="/learn/sudoku/ja/two-string-kite/">Two String Kite</a></li><li><a href="/learn/sudoku/ja/simple-coloring/">Simple Coloring</a></li><li><a href="/learn/sudoku/ja/empty-rectangle/">Empty Rectangle</a></li><li><a href="/learn/sudoku/ja/remote-pairs/">Remote Pairs</a></li><li><a href="/learn/sudoku/ja/unique-rectangle/">Unique Rectangle</a></li><li><a href="/learn/sudoku/ja/bug-plus-one/">Bug Plus One</a></li><li><a href="/learn/sudoku/ja/xy-chain/">Xy Chain</a></li></ul></section>
-<section class="candidate-faq"><h2>FAQ</h2><details><summary>Can every Smart Sudoku puzzle be solved without guessing?</summary><p>Yes. Every 6×6 and 9×9 board on smartpuzzlesapps.online and in Smart Sudoku iOS is verified for a single unique logical solution.</p></details><details><summary>Where can I practise these techniques?</summary><p>Open our free online Daily, Easy, Medium, Hard, or Expert boards, or use the 72-technique AI Coach.</p></details></section>
-</article>
-<aside class="lesson-cta">
-  <p><a href="/learn/sudoku/ja/techniques/">All 26 Techniques</a> · <a href="/learn/sudoku/ja/glossary/">Glossary</a> · <a href="/learn/sudoku/ja/candidate-checker/">AIコーチツール</a> · <a href="/play/sudoku/ja/">オンラインで遊ぶ</a> · <a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">Smart Sudoku iOS ↗</a></p>
+<header><h1>数独を勘なしで解くための10の実践テクニック</h1><p>隠れたシングルのスキャン、コーナーメモとセンターメモの使い分け、ポインティングペア、X-Wing、AIコーチ活用など実践的な10のコツを解説。</p>
+<p><a class="button" href="/play/sudoku/ja/daily/">今日の9×9を遊ぶ</a> <a class="button light" href="/learn/sudoku/ja/techniques/">全26テクニック</a></p></header>
+<section class="lesson-card"><h2>上達に直結する10のコツ</h2><ol>
+<li><strong>裸のシングルより先に隠れたシングルを探す：</strong>1つの数字で3ブロックを横串にスキャンすると<a href="/learn/sudoku/ja/hidden-single/">隠れたシングル</a>がすぐ見つかります。</li>
+<li><strong>コーナーメモとセンターメモを使い分ける：</strong>ブロック内で2〜3箇所に絞られた数字はコーナー、マスの全候補はセンターに記録します。</li>
+<li><strong>上級以上ではオートペンシルを活用：</strong>手書きメモの漏れを防ぎ、パターン発見に集中できます。</li>
+<li><strong>ポインティングペアとボックス・ライン削減を優先：</strong>この2つの<a href="/learn/sudoku/ja/pointing-pairs/">ロックされた候補</a>だけで大量のメモを消せます。</li>
+<li><strong>裸のペアで隠れた数字を解放する：</strong>同じ2候補 {A,B} を持つ2マスがあれば同ユニットの他マスから消去できます（<a href="/learn/sudoku/ja/naked-pairs/">裸のペア</a>）。</li>
+<li><strong>2行で2回ずつ現れる数字に注目：</strong>同じ2列に揃っていれば <a href="/learn/sudoku/ja/x-wing/">X-Wing</a> です。</li>
+<li><strong>勘に頼らず Y-Wing やスカイスクレイパーを探す：</strong>2候補マス同士の <a href="/learn/sudoku/ja/y-wing/">Y-Wing</a> や強リンクの<a href="/learn/sudoku/ja/skyscraper/">スカイスクレイパー</a>を確認しましょう。</li>
+<li><strong>数字 1 から 9 まで順番にスキャンする：</strong>盤面をランダムに見るより漏れが激減します。</li>
+<li><strong>チェーン系には色分け機能を使う：</strong><a href="/learn/sudoku/ja/simple-coloring/">シンプルカラーリング</a>の矛盾が一目で分かります。</li>
+<li><strong>答えを見ずにAIコーチで次の1手を学ぶ：</strong><a href="/learn/sudoku/ja/candidate-checker/">72テクニック対応AIコーチ</a>で理由だけを確認しましょう。</li>
+</ol></section>
+<section class="candidate-faq"><h2>よくある質問</h2><details><summary>上級数独を速く解く一番の近道は何ですか？</summary><p>ポインティングペア、裸のペア、X-Wingの3つを確実に身につけ、オートペンシルで候補を正確に把握することです。</p></details><details><summary>行き詰まったときになぜ推測してはいけないのですか？</summary><p>推測はロジックの練習にならずミスも増えます。AIコーチを使えば必ず論理的な次の一手を確認できます。</p></details></section>
+</article><aside class="lesson-cta">
+  <p><a href="/learn/sudoku/ja/techniques/">全26テクニック</a> · <a href="/learn/sudoku/ja/glossary/">用語集</a> · <a href="/learn/sudoku/ja/candidate-checker/">AIコーチ</a> · <a href="/play/sudoku/ja/">オンラインで遊ぶ</a> · <a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn_tips&mt=8">Smart Sudoku iOS ↗</a></p>
 </aside>
 </main>
-<footer class="shell footer"><span>© 2026 Smart Puzzles</span><nav><a href="/sudoku/ja/">Smart Sudoku</a><a href="/play/sudoku/ja/">オンラインで遊ぶ</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></footer>
+<footer class="shell footer"><span>© 2026 Smart Puzzles</span><nav><a href="/sudoku/ja/">Smart Sudoku</a><a href="/play/sudoku/ja/">オンラインで遊ぶ</a><a href="/about/ja/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></footer>
 </body>
 </html>

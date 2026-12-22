@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Crownfall（クラウンフォール）ルールと攻略法</title>
-<meta name="description" content="各行・列・色エリアに1つずつ、斜めも隣接しないように王冠を置くCrownfallの解法を解説。">
+<title>Crownfallのルールと領域ロジック攻略ガイド</title>
+<meta name="description" content="Crownfallのルール（各行・列・色領域に王冠1つ、斜め隣接禁止）と4つの実践テクニックを解説します。">
 <link rel="canonical" href="https://smartpuzzlesapps.online/learn/crownfall/ja/">
 <link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/crownfall/">
 <link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/crownfall/zh-Hant/">
@@ -19,36 +19,39 @@
 <script src="/apps/assets/theme.js"></script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Smart Puzzles">
-<meta property="og:title" content="Crownfall（クラウンフォール）ルールと攻略法">
-<meta property="og:description" content="各行・列・色エリアに1つずつ、斜めも隣接しないように王冠を置くCrownfallの解法を解説。">
+<meta property="og:title" content="Crownfallのルールと領域ロジック攻略ガイド">
+<meta property="og:description" content="Crownfallのルール（各行・列・色領域に王冠1つ、斜め隣接禁止）と4つの実践テクニックを解説します。">
 <meta property="og:url" content="https://smartpuzzlesapps.online/learn/crownfall/ja/">
 <meta property="og:image" content="https://smartpuzzlesapps.online/sudoku/assets/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Crownfall（クラウンフォール）ルールと攻略法">
-<meta name="twitter:description" content="各行・列・色エリアに1つずつ、斜めも隣接しないように王冠を置くCrownfallの解法を解説。">
+<meta name="twitter:title" content="Crownfallのルールと領域ロジック攻略ガイド">
+<meta name="twitter:description" content="Crownfallのルール（各行・列・色領域に王冠1つ、斜め隣接禁止）と4つの実践テクニックを解説します。">
 <meta name="twitter:image" content="https://smartpuzzlesapps.online/sudoku/assets/share.png">
 <meta name="google-adsense-account" content="ca-pub-2987859449523053">
 <meta name="apple-itunes-app" content="app-id=6758866615, app-argument=https://smartpuzzlesapps.online/sudoku/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Crownfall（クラウンフォール）ルールと攻略法", "description": "各行・列・色エリアに1つずつ、斜めも隣接しないように王冠を置くCrownfallの解法を解説。", "url": "https://smartpuzzlesapps.online/learn/crownfall/ja/", "inLanguage": "ja", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/"}, "publisher": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/"}}, {"@type": "HowTo", "name": "Crownfall（クラウンフォール）ルールと攻略法", "step": [{"@type": "HowToStep", "text": "各行・列・色エリアに1つずつ、斜めも隣接しないように王冠を置くCrownfallの解法を解説。"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Smart Puzzles", "item": "https://smartpuzzlesapps.online/"}, {"@type": "ListItem", "position": 2, "name": "Crownfall", "item": "https://smartpuzzlesapps.online/play/crownfall/ja/"}, {"@type": "ListItem", "position": 3, "name": "Crownfall（クラウンフォール）ルールと攻略法", "item": "https://smartpuzzlesapps.online/learn/crownfall/ja/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Crownfall free to play in the browser?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, Crownfall is free to play directly in your browser with no sign-in required."}}]}]}</script>
-
-</head>
-<body>
-<a class="skip" href="#content">Skip to content</a>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Crownfallのルールと領域ロジック攻略ガイド", "description": "Crownfallのルール（各行・列・色領域に王冠1つ、斜め隣接禁止）と4つの実践テクニックを解説します。", "url": "https://smartpuzzlesapps.online/learn/crownfall/ja/", "inLanguage": "ja", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/"}, "publisher": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Smart Puzzles", "item": "https://smartpuzzlesapps.online/apps/"}, {"@type": "ListItem", "position": 2, "name": "Crownfall", "item": "https://smartpuzzlesapps.online/play/crownfall/"}, {"@type": "ListItem", "position": 3, "name": "Crownfallのルールと領域ロジック攻略ガイド", "item": "https://smartpuzzlesapps.online/learn/crownfall/ja/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Crownfall はブラウザで無料プレイできますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、Crownfall は登録不要でブラウザから完全無料で遊べます。"}}]}]}</script>
+</head><body>
+<a class="skip" href="#content">本文へ移動</a>
 <header class="header"><div class="shell nav"><a class="brand" href="/apps/ja/">Smart Puzzles</a>
-<nav class="navlinks" aria-label="Smart Puzzles"><a href="/learn/sudoku/ja/">ナンプレ解説</a><a href="/learn/sudoku/ja/candidate-checker/">AIコーチツール</a><a href="/play/sudoku/ja/">オンラインで遊ぶ</a>
-<button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"><svg class="theme-icon-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/></svg><span data-theme-label>Light</span></button>
-<label class="lang"><span class="sr-only">Language</span><select aria-label="Language" onchange="location.href=this.value"><option value="/learn/crownfall/">English</option><option value="/learn/crownfall/zh-Hant/">繁體中文</option><option value="/learn/crownfall/zh-Hans/">简体中文</option><option value="/learn/crownfall/ja/" selected>日本語</option><option value="/learn/crownfall/ko/">한국어</option></select></label>
-</nav></div></header>
-<main id="content" class="shell lesson-layout">
+<nav class="navlinks" aria-label="Smart Puzzles"><a href="/learn/sudoku/ja/">数独レッスン</a><a href="/learn/sudoku/ja/candidate-checker/">AIコーチ</a><a href="/play/sudoku/ja/">オンラインで遊ぶ</a>
+<button type="button" class="theme-toggle" data-theme-toggle aria-label="ライト"><svg class="theme-icon-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/></svg><span data-theme-label>ライト</span></button>
+<label class="lang"><span class="sr-only">言語</span><select aria-label="言語" onchange="location.href=this.value"><option value="/learn/crownfall/">English</option>
+<option value="/learn/crownfall/zh-Hant/">繁體中文</option>
+<option value="/learn/crownfall/zh-Hans/">简体中文</option>
+<option value="/learn/crownfall/ja/" selected>日本語</option>
+<option value="/learn/crownfall/ko/">한국어</option></select></label>
+</nav></div></header><main id="content" class="shell lesson-layout">
 <article class="lesson-article">
-<header><h1>Crownfall（クラウンフォール）ルールと攻略法</h1><p>各行・列・色エリアに1つずつ、斜めも隣接しないように王冠を置くCrownfallの解法を解説。</p>
-<p><a class="button" href="/play/crownfall/ja/">Play Crownfall Online ↗</a> <a class="button light" href="/play/sudoku/ja/">Play Sudoku</a></p></header>
-<section class="lesson-card"><h2>Core Strategy</h2><p>各行・列・色エリアに1つずつ、斜めも隣接しないように王冠を置くCrownfallの解法を解説。</p></section>
-</article>
-<aside class="lesson-cta">
-  <p><a href="/learn/sudoku/ja/techniques/">All 26 Techniques</a> · <a href="/learn/sudoku/ja/glossary/">Glossary</a> · <a href="/learn/sudoku/ja/candidate-checker/">AIコーチツール</a> · <a href="/play/sudoku/ja/">オンラインで遊ぶ</a> · <a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">Smart Sudoku iOS ↗</a></p>
+<header><h1>Crownfallのルールと領域ロジック攻略ガイド</h1><p>Crownfallのルール（各行・列・色領域に王冠1つ、斜め隣接禁止）と4つの実践テクニックを解説します。</p>
+<p><a class="button" href="/play/crownfall/">Crownfallをオンラインで遊ぶ ↗</a> <a class="button light" href="/play/sudoku/ja/">オンラインで遊ぶ</a></p></header>
+<section class="lesson-card"><h2>公式ルール</h2><p>すべての行・列・色分け領域に<strong>王冠を1つずつ</strong>配置します。王冠同士は上下左右だけでなく<strong>斜めにも隣接できません</strong>（周囲8マスをブロックします）。</p></section>
+<section class="lesson-card"><h2>4つの基本攻略テクニック</h2><ol><li><strong>1マスや1列に収まる領域から確定：</strong>領域が1行・1列に収まっていれば、その行・列の他領域を消去できます。</li><li><strong>王冠を置いたら周囲8マスを即ブロック：</strong>特に斜め4マスを忘れないようにしましょう。</li><li><strong>2領域で2列を独占する形を探す：</strong>X-Wingと同じ理屈で他の領域からその2列を除外できます。</li><li><strong>常に最小の残り領域から見る：</strong>候補が少ない色領域を優先してチェックしましょう。</li></ol></section>
+<section class="lesson-card"><h2>オンラインプレイ＆他のロジックゲーム</h2><p>登録不要で<a href="/play/crownfall/">ブラウザから無料で Crownfall をプレイ</a>できます。<a href="/play/sudoku/ja/">毎日の9×9数独</a>や<a href="/apps/ja/">全6種類のパズル</a>もぜひお試しください。</p></section>
+<section class="candidate-faq"><h2>よくある質問</h2><details><summary>Crownfall はブラウザで無料プレイできますか？</summary><p>はい、Crownfall は登録不要でブラウザから完全無料で遊べます。</p></details></section>
+</article><aside class="lesson-cta">
+  <p><a href="/learn/sudoku/ja/techniques/">全26テクニック</a> · <a href="/learn/sudoku/ja/glossary/">用語集</a> · <a href="/learn/sudoku/ja/candidate-checker/">AIコーチ</a> · <a href="/play/sudoku/ja/">オンラインで遊ぶ</a> · <a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn_crownfall&mt=8">Smart Sudoku iOS ↗</a></p>
 </aside>
 </main>
-<footer class="shell footer"><span>© 2026 Smart Puzzles</span><nav><a href="/sudoku/ja/">Smart Sudoku</a><a href="/play/sudoku/ja/">オンラインで遊ぶ</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></footer>
+<footer class="shell footer"><span>© 2026 Smart Puzzles</span><nav><a href="/sudoku/ja/">Smart Sudoku</a><a href="/play/sudoku/ja/">オンラインで遊ぶ</a><a href="/about/ja/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></footer>
 </body>
 </html>

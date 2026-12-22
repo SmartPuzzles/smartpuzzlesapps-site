@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>시카쿠 (Shikaku) 규칙 및 직사각형 분할 전략</title>
-<meta name="description" content="소수와 모서리 단서를 이용해 보드를 직사각형으로 나누는 시카쿠 퍼즐의 핵심 전략을 알아보세요.">
+<title>Shikaku (시카쿠) 규칙 및 사각형 분할 전략</title>
+<meta name="description" content="Shikaku 규칙—보드를 각 숫자와 넓이가 같은 직사각형으로 나누기—과 4가지 핵심 공략법을 배워보세요.">
 <link rel="canonical" href="https://smartpuzzlesapps.online/learn/shikaku/ko/">
 <link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/shikaku/">
 <link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/shikaku/zh-Hant/">
@@ -19,36 +19,39 @@
 <script src="/apps/assets/theme.js"></script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Smart Puzzles">
-<meta property="og:title" content="시카쿠 (Shikaku) 규칙 및 직사각형 분할 전략">
-<meta property="og:description" content="소수와 모서리 단서를 이용해 보드를 직사각형으로 나누는 시카쿠 퍼즐의 핵심 전략을 알아보세요.">
+<meta property="og:title" content="Shikaku (시카쿠) 규칙 및 사각형 분할 전략">
+<meta property="og:description" content="Shikaku 규칙—보드를 각 숫자와 넓이가 같은 직사각형으로 나누기—과 4가지 핵심 공략법을 배워보세요.">
 <meta property="og:url" content="https://smartpuzzlesapps.online/learn/shikaku/ko/">
 <meta property="og:image" content="https://smartpuzzlesapps.online/sudoku/assets/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="시카쿠 (Shikaku) 규칙 및 직사각형 분할 전략">
-<meta name="twitter:description" content="소수와 모서리 단서를 이용해 보드를 직사각형으로 나누는 시카쿠 퍼즐의 핵심 전략을 알아보세요.">
+<meta name="twitter:title" content="Shikaku (시카쿠) 규칙 및 사각형 분할 전략">
+<meta name="twitter:description" content="Shikaku 규칙—보드를 각 숫자와 넓이가 같은 직사각형으로 나누기—과 4가지 핵심 공략법을 배워보세요.">
 <meta name="twitter:image" content="https://smartpuzzlesapps.online/sudoku/assets/share.png">
 <meta name="google-adsense-account" content="ca-pub-2987859449523053">
 <meta name="apple-itunes-app" content="app-id=6758866615, app-argument=https://smartpuzzlesapps.online/sudoku/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "시카쿠 (Shikaku) 규칙 및 직사각형 분할 전략", "description": "소수와 모서리 단서를 이용해 보드를 직사각형으로 나누는 시카쿠 퍼즐의 핵심 전략을 알아보세요.", "url": "https://smartpuzzlesapps.online/learn/shikaku/ko/", "inLanguage": "ko", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/"}, "publisher": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/"}}, {"@type": "HowTo", "name": "시카쿠 (Shikaku) 규칙 및 직사각형 분할 전략", "step": [{"@type": "HowToStep", "text": "소수와 모서리 단서를 이용해 보드를 직사각형으로 나누는 시카쿠 퍼즐의 핵심 전략을 알아보세요."}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Smart Puzzles", "item": "https://smartpuzzlesapps.online/"}, {"@type": "ListItem", "position": 2, "name": "Shikaku", "item": "https://smartpuzzlesapps.online/play/shikaku/ko/"}, {"@type": "ListItem", "position": 3, "name": "시카쿠 (Shikaku) 규칙 및 직사각형 분할 전략", "item": "https://smartpuzzlesapps.online/learn/shikaku/ko/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Shikaku free to play in the browser?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, Shikaku is free to play directly in your browser with no sign-in required."}}]}]}</script>
-
-</head>
-<body>
-<a class="skip" href="#content">Skip to content</a>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Shikaku (시카쿠) 규칙 및 사각형 분할 전략", "description": "Shikaku 규칙—보드를 각 숫자와 넓이가 같은 직사각형으로 나누기—과 4가지 핵심 공략법을 배워보세요.", "url": "https://smartpuzzlesapps.online/learn/shikaku/ko/", "inLanguage": "ko", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/"}, "publisher": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Smart Puzzles", "item": "https://smartpuzzlesapps.online/apps/"}, {"@type": "ListItem", "position": 2, "name": "Shikaku", "item": "https://smartpuzzlesapps.online/play/shikaku/"}, {"@type": "ListItem", "position": 3, "name": "Shikaku (시카쿠) 규칙 및 사각형 분할 전략", "item": "https://smartpuzzlesapps.online/learn/shikaku/ko/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Shikaku는 브라우저에서 무료로 플레이할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네, Shikaku는 회원가입 없이 브라우저에서 100% 무료로 즐길 수 있습니다."}}]}]}</script>
+</head><body>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
 <header class="header"><div class="shell nav"><a class="brand" href="/apps/ko/">Smart Puzzles</a>
 <nav class="navlinks" aria-label="Smart Puzzles"><a href="/learn/sudoku/ko/">스도쿠 레슨</a><a href="/learn/sudoku/ko/candidate-checker/">AI 코치 도구</a><a href="/play/sudoku/ko/">온라인 플레이</a>
-<button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"><svg class="theme-icon-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/></svg><span data-theme-label>Light</span></button>
-<label class="lang"><span class="sr-only">Language</span><select aria-label="Language" onchange="location.href=this.value"><option value="/learn/shikaku/">English</option><option value="/learn/shikaku/zh-Hant/">繁體中文</option><option value="/learn/shikaku/zh-Hans/">简体中文</option><option value="/learn/shikaku/ja/">日本語</option><option value="/learn/shikaku/ko/" selected>한국어</option></select></label>
-</nav></div></header>
-<main id="content" class="shell lesson-layout">
+<button type="button" class="theme-toggle" data-theme-toggle aria-label="라이트"><svg class="theme-icon-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/></svg><span data-theme-label>라이트</span></button>
+<label class="lang"><span class="sr-only">언어</span><select aria-label="언어" onchange="location.href=this.value"><option value="/learn/shikaku/">English</option>
+<option value="/learn/shikaku/zh-Hant/">繁體中文</option>
+<option value="/learn/shikaku/zh-Hans/">简体中文</option>
+<option value="/learn/shikaku/ja/">日本語</option>
+<option value="/learn/shikaku/ko/" selected>한국어</option></select></label>
+</nav></div></header><main id="content" class="shell lesson-layout">
 <article class="lesson-article">
-<header><h1>시카쿠 (Shikaku) 규칙 및 직사각형 분할 전략</h1><p>소수와 모서리 단서를 이용해 보드를 직사각형으로 나누는 시카쿠 퍼즐의 핵심 전략을 알아보세요.</p>
-<p><a class="button" href="/play/shikaku/ko/">Play Shikaku Online ↗</a> <a class="button light" href="/play/sudoku/ko/">Play Sudoku</a></p></header>
-<section class="lesson-card"><h2>Core Strategy</h2><p>소수와 모서리 단서를 이용해 보드를 직사각형으로 나누는 시카쿠 퍼즐의 핵심 전략을 알아보세요.</p></section>
-</article>
-<aside class="lesson-cta">
-  <p><a href="/learn/sudoku/ko/techniques/">All 26 Techniques</a> · <a href="/learn/sudoku/ko/glossary/">Glossary</a> · <a href="/learn/sudoku/ko/candidate-checker/">AI 코치 도구</a> · <a href="/play/sudoku/ko/">온라인 플레이</a> · <a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">Smart Sudoku iOS ↗</a></p>
+<header><h1>Shikaku (시카쿠) 규칙 및 사각형 분할 전략</h1><p>Shikaku 규칙—보드를 각 숫자와 넓이가 같은 직사각형으로 나누기—과 4가지 핵심 공략법을 배워보세요.</p>
+<p><a class="button" href="/play/shikaku/">Shikaku 온라인 플레이 ↗</a> <a class="button light" href="/play/sudoku/ko/">온라인 플레이</a></p></header>
+<section class="lesson-card"><h2>공식 규칙</h2><p>전체 보드를 겹치지 않는 직사각형(정사각형 포함)으로 나눕니다. 각 직사각형 안에는 <strong>숫자가 딱 1개</strong>만 들어가야 하며, 넓이(가로 × 세로)가 그 숫자와 같아야 합니다.</p></section>
+<section class="lesson-card"><h2>4가지 핵심 풀이 전략</h2><ol><li><strong>소수와 큰 숫자부터 공략하세요:</strong> 5나 7은 1×5 또는 1×7 형태만 가능해 방향이 빠르게 좁혀집니다.</li><li><strong>모서리와 가장자리를 먼저 고정하세요:</strong> 벽에 붙은 숫자는 뻗어나갈 수 있는 방향이 제한됩니다.</li><li><strong>고립된 빈 칸을 남기지 마세요:</strong> 어떤 숫자도 닿을 수 없는 빈 칸이 생기지 않도록 경계를 나눕니다.</li><li><strong>약수 조합을 확인하세요:</strong> 6은 1×6과 2×3 중 주변 숫자와 충돌하지 않는 쪽을 선택합니다.</li></ol></section>
+<section class="lesson-card"><h2>온라인 플레이 & 다른 논리 퍼즐</h2><p>로그인 없이 <a href="/play/shikaku/">브라우저에서 무료로 Shikaku를 플레이</a>하고, <a href="/play/sudoku/ko/">오늘의 9×9 스도쿠</a>와 <a href="/apps/ko/">전체 6가지 퍼즐</a>도 즐겨보세요.</p></section>
+<section class="candidate-faq"><h2>자주 묻는 질문</h2><details><summary>Shikaku는 브라우저에서 무료로 플레이할 수 있나요?</summary><p>네, Shikaku는 회원가입 없이 브라우저에서 100% 무료로 즐길 수 있습니다.</p></details></section>
+</article><aside class="lesson-cta">
+  <p><a href="/learn/sudoku/ko/techniques/">전체 26가지 기법</a> · <a href="/learn/sudoku/ko/glossary/">용어집</a> · <a href="/learn/sudoku/ko/candidate-checker/">AI 코치 도구</a> · <a href="/play/sudoku/ko/">온라인 플레이</a> · <a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn_shikaku&mt=8">Smart Sudoku iOS ↗</a></p>
 </aside>
 </main>
-<footer class="shell footer"><span>© 2026 Smart Puzzles</span><nav><a href="/sudoku/ko/">Smart Sudoku</a><a href="/play/sudoku/ko/">온라인 플레이</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></footer>
+<footer class="shell footer"><span>© 2026 Smart Puzzles</span><nav><a href="/sudoku/ko/">Smart Sudoku</a><a href="/play/sudoku/ko/">온라인 플레이</a><a href="/about/ko/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></footer>
 </body>
 </html>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>免費數獨分步求解器與 AI 教練｜候選數檢查器 6×6・9×9</title>
-<meta name="description" content="直接點擊 9×9 或 6×6 棋盤填數，或者貼上題目，即時列出所有候選數並由 AI 教練逐步講解下一步邏輯（唯一數、數組、鎖定候選數同 X-Wing），唔會直接劇透全盤答案。">
+<title>免費 72 技巧數獨解題器與 AI 教練｜6×6 &amp; 9×9</title>
+<meta name="description" content="點選方格或貼上任何 6×6／9×9 數獨，即時計算所有候選數並獲得 72 技巧無劇透 AI 教練逐步提示（支援 X-Wing、Swordfish、摩天樓與鏈條）。">
 <link rel="canonical" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/candidate-checker/">
 <link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/sudoku/candidate-checker/">
 <link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/candidate-checker/">
@@ -18,8 +18,8 @@
 <link rel="icon" href="/sudoku/assets/icon.webp">
 <script src="/apps/assets/theme.js"></script>
 <meta property="og:type" content="website">
-<meta property="og:title" content="數獨分步教練與候選數檢查器｜6×6、9×9">
-<meta property="og:description" content="貼上 6×6 或 9×9 數獨棋盤，即時計算所有候選數並獲得分步邏輯講解（支援唯一數、數組、鎖定候選數同 X-Wing），唔劇透全盤答案。">
+<meta property="og:title" content="免費 72 技巧數獨解題器與 AI 教練｜6×6 &amp; 9×9">
+<meta property="og:description" content="點選方格或貼上任何 6×6／9×9 數獨，即時計算所有候選數並獲得 72 技巧無劇透 AI 教練逐步提示（支援 X-Wing、Swordfish、摩天樓與鏈條）。">
 <meta property="og:url" content="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/candidate-checker/">
 <meta property="og:image" content="https://smartpuzzlesapps.online/sudoku/assets/share.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "數獨分步教練與候選數檢查器", "url": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/candidate-checker/", "description": "貼上 6×6 或 9×9 數獨棋盤，即時計算所有候選數並獲得分步邏輯講解（支援唯一數、數組、鎖定候選數同 X-Wing）。", "inLanguage": "zh-Hant", "applicationCategory": "EducationalApplication", "operatingSystem": "Web browser", "isAccessibleForFree": true}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "呢個數獨工具支援邊啲解題技巧？", "acceptedAnswer": {"@type": "Answer", "text": "本工具於瀏覽器本地運算，支援唯一候選數、隱性唯一數、裸／隱藏數對至四數組、指向／行列宮排除及 X-Wing，並高亮相關格位講解原因，唔會直接劇透全盤答案。"}}]}]}</script>
@@ -73,8 +73,8 @@
 <section class="candidate-faq" aria-labelledby="candidate-faq-title">
 <h2 id="candidate-faq-title">常見問題（FAQ）</h2>
 <details open><summary>呢個數獨工具同一般直接出全盤答案嘅求解器有咩分別？</summary><p>一般求解器只會一次過列出全部 81 個答案，玩完都唔知點解；Smart Sudoku AI 教練只講解「下一個邏輯步驟」，用藍框標示關鍵格局、橙格標示受影響格位，你可以揀「套用呢一步並繼續」一步步自己完成。</p></details>
-<details><summary>支援邊啲數獨技巧？</summary><p>支援 6×6 及 9×9 棋盤嘅唯一候選數、隱性唯一數、裸／隱藏數對至四數組、指向數對／三格、行列宮鎖定排除同 X-Wing。</p></details>
-<details><summary>想用埋劍魚（Swordfish）、摩天樓（Skyscraper）同 W-Wing 教練？</summary><p>網頁版完全免費即開即用；如果想離線解題並使用進階鍊式邏輯教練與每日連勝統計，可以下載 <a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_coach_tool&mt=8">Smart Sudoku iOS App</a>。</p></details>
+<details><summary>支援邊啲數獨技巧？</summary><p>支援唯一候選數、隱性唯一數、數對/三數組/四數組、指向對、宮線消去、X-Wing、Y-Wing、Swordfish、摩天樓、W-Wing、唯一矩形等共 72 種邏輯技巧。</p></details>
+<details><summary>想用埋劍魚（Swordfish）、摩天樓（Skyscraper）同 W-Wing 教練？</summary><p>唔需要。所有運算完全喺你嘅瀏覽器本地進行，每日免費提供 2 次 AI 教練提示。如需離線遊玩、過千關從入門到煉獄級題目，歡迎下載 <a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_coach_tool&mt=8">Smart Sudoku iPhone／iPad 版</a>。</p></details>
 </section>
 </main>
 <footer class="shell footer"><nav aria-label="語言"><a href="/learn/sudoku/candidate-checker/" hreflang="en" lang="en">English</a> <a href="/learn/sudoku/zh-Hant/candidate-checker/" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">繁體中文</a> <a href="/learn/sudoku/zh-Hans/candidate-checker/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> <a href="/learn/sudoku/ja/candidate-checker/" hreflang="ja" lang="ja">日本語</a> <a href="/learn/sudoku/ko/candidate-checker/" hreflang="ko" lang="ko">한국어</a></nav></footer>

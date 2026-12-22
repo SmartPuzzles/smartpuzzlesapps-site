@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shikaku（数角／矩形分割）玩法规则与策略</title>
-<meta name="description" content="学会 Shikaku 解题技巧：由质数、角落数字和唯一矩形面积入手，快速完成全盘分割。">
+<title>Shikaku（数方 / 切矩形）规则与解题策略教程</title>
+<meta name="description" content="学会 Shikaku 规则：将棋盘分割成互不重叠的矩形，使每个区域面积等于其中的唯一数字。">
 <link rel="canonical" href="https://smartpuzzlesapps.online/learn/shikaku/zh-Hans/">
 <link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/shikaku/">
 <link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/shikaku/zh-Hant/">
@@ -19,36 +19,39 @@
 <script src="/apps/assets/theme.js"></script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Smart Puzzles">
-<meta property="og:title" content="Shikaku（数角／矩形分割）玩法规则与策略">
-<meta property="og:description" content="学会 Shikaku 解题技巧：由质数、角落数字和唯一矩形面积入手，快速完成全盘分割。">
+<meta property="og:title" content="Shikaku（数方 / 切矩形）规则与解题策略教程">
+<meta property="og:description" content="学会 Shikaku 规则：将棋盘分割成互不重叠的矩形，使每个区域面积等于其中的唯一数字。">
 <meta property="og:url" content="https://smartpuzzlesapps.online/learn/shikaku/zh-Hans/">
 <meta property="og:image" content="https://smartpuzzlesapps.online/sudoku/assets/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Shikaku（数角／矩形分割）玩法规则与策略">
-<meta name="twitter:description" content="学会 Shikaku 解题技巧：由质数、角落数字和唯一矩形面积入手，快速完成全盘分割。">
+<meta name="twitter:title" content="Shikaku（数方 / 切矩形）规则与解题策略教程">
+<meta name="twitter:description" content="学会 Shikaku 规则：将棋盘分割成互不重叠的矩形，使每个区域面积等于其中的唯一数字。">
 <meta name="twitter:image" content="https://smartpuzzlesapps.online/sudoku/assets/share.png">
 <meta name="google-adsense-account" content="ca-pub-2987859449523053">
 <meta name="apple-itunes-app" content="app-id=6758866615, app-argument=https://smartpuzzlesapps.online/sudoku/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Shikaku（数角／矩形分割）玩法规则与策略", "description": "学会 Shikaku 解题技巧：由质数、角落数字和唯一矩形面积入手，快速完成全盘分割。", "url": "https://smartpuzzlesapps.online/learn/shikaku/zh-Hans/", "inLanguage": "zh-Hans", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/"}, "publisher": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/"}}, {"@type": "HowTo", "name": "Shikaku（数角／矩形分割）玩法规则与策略", "step": [{"@type": "HowToStep", "text": "学会 Shikaku 解题技巧：由质数、角落数字和唯一矩形面积入手，快速完成全盘分割。"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Smart Puzzles", "item": "https://smartpuzzlesapps.online/"}, {"@type": "ListItem", "position": 2, "name": "Shikaku", "item": "https://smartpuzzlesapps.online/play/shikaku/zh-Hans/"}, {"@type": "ListItem", "position": 3, "name": "Shikaku（数角／矩形分割）玩法规则与策略", "item": "https://smartpuzzlesapps.online/learn/shikaku/zh-Hans/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Shikaku free to play in the browser?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, Shikaku is free to play directly in your browser with no sign-in required."}}]}]}</script>
-
-</head>
-<body>
-<a class="skip" href="#content">Skip to content</a>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Shikaku（数方 / 切矩形）规则与解题策略教程", "description": "学会 Shikaku 规则：将棋盘分割成互不重叠的矩形，使每个区域面积等于其中的唯一数字。", "url": "https://smartpuzzlesapps.online/learn/shikaku/zh-Hans/", "inLanguage": "zh-Hans", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/"}, "publisher": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Smart Puzzles", "item": "https://smartpuzzlesapps.online/apps/"}, {"@type": "ListItem", "position": 2, "name": "Shikaku", "item": "https://smartpuzzlesapps.online/play/shikaku/"}, {"@type": "ListItem", "position": 3, "name": "Shikaku（数方 / 切矩形）规则与解题策略教程", "item": "https://smartpuzzlesapps.online/learn/shikaku/zh-Hans/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Shikaku 可以免费在网页玩吗？", "acceptedAnswer": {"@type": "Answer", "text": "是的，Shikaku 完全免费，打开浏览器免登录即可直接游玩。"}}]}]}</script>
+</head><body>
+<a class="skip" href="#content">跳至内容</a>
 <header class="header"><div class="shell nav"><a class="brand" href="/apps/zh-Hans/">Smart Puzzles</a>
-<nav class="navlinks" aria-label="Smart Puzzles"><a href="/learn/sudoku/zh-Hans/">数独教学</a><a href="/learn/sudoku/zh-Hans/candidate-checker/">AI 教练工具</a><a href="/play/sudoku/zh-Hans/">在线试玩</a>
-<button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"><svg class="theme-icon-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/></svg><span data-theme-label>Light</span></button>
-<label class="lang"><span class="sr-only">Language</span><select aria-label="Language" onchange="location.href=this.value"><option value="/learn/shikaku/">English</option><option value="/learn/shikaku/zh-Hant/">繁體中文</option><option value="/learn/shikaku/zh-Hans/" selected>简体中文</option><option value="/learn/shikaku/ja/">日本語</option><option value="/learn/shikaku/ko/">한국어</option></select></label>
-</nav></div></header>
-<main id="content" class="shell lesson-layout">
+<nav class="navlinks" aria-label="Smart Puzzles"><a href="/learn/sudoku/zh-Hans/">数独教程</a><a href="/learn/sudoku/zh-Hans/candidate-checker/">AI 教练工具</a><a href="/play/sudoku/zh-Hans/">在线练习</a>
+<button type="button" class="theme-toggle" data-theme-toggle aria-label="浅色"><svg class="theme-icon-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/></svg><span data-theme-label>浅色</span></button>
+<label class="lang"><span class="sr-only">语言</span><select aria-label="语言" onchange="location.href=this.value"><option value="/learn/shikaku/">English</option>
+<option value="/learn/shikaku/zh-Hant/">繁體中文</option>
+<option value="/learn/shikaku/zh-Hans/" selected>简体中文</option>
+<option value="/learn/shikaku/ja/">日本語</option>
+<option value="/learn/shikaku/ko/">한국어</option></select></label>
+</nav></div></header><main id="content" class="shell lesson-layout">
 <article class="lesson-article">
-<header><h1>Shikaku（数角／矩形分割）玩法规则与策略</h1><p>学会 Shikaku 解题技巧：由质数、角落数字和唯一矩形面积入手，快速完成全盘分割。</p>
-<p><a class="button" href="/play/shikaku/zh-Hans/">Play Shikaku Online ↗</a> <a class="button light" href="/play/sudoku/zh-Hans/">Play Sudoku</a></p></header>
-<section class="lesson-card"><h2>Core Strategy</h2><p>学会 Shikaku 解题技巧：由质数、角落数字和唯一矩形面积入手，快速完成全盘分割。</p></section>
-</article>
-<aside class="lesson-cta">
-  <p><a href="/learn/sudoku/zh-Hans/techniques/">All 26 Techniques</a> · <a href="/learn/sudoku/zh-Hans/glossary/">Glossary</a> · <a href="/learn/sudoku/zh-Hans/candidate-checker/">AI 教练工具</a> · <a href="/play/sudoku/zh-Hans/">在线试玩</a> · <a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">Smart Sudoku iOS ↗</a></p>
+<header><h1>Shikaku（数方 / 切矩形）规则与解题策略教程</h1><p>学会 Shikaku 规则：将棋盘分割成互不重叠的矩形，使每个区域面积等于其中的唯一数字。</p>
+<p><a class="button" href="/play/shikaku/">在线试玩 Shikaku ↗</a> <a class="button light" href="/play/sudoku/zh-Hans/">在线练习</a></p></header>
+<section class="lesson-card"><h2>官方规则</h2><p>将整个棋盘分割成多个互不重叠的矩形（包括正方形）。每个矩形内必须<strong>刚好只包含一个数字</strong>，且该矩形的面积（宽 × 高）必须等于该数字。</p></section>
+<section class="lesson-card"><h2>4 个必学解题策略</h2><ol><li><strong>从质数和大数字入手：</strong>例如 5 或 7 只能形成 1×5 或 1×7 长条，方向非常有限。</li><li><strong>优先锁定角落与边缘：</strong>靠近边界的数字受墙壁限制，很容易确定唯一形状。</li><li><strong>避免出现孤立空格：</strong>任何时候都不能让某个空格被切断而无法被任何数字覆盖。</li><li><strong>拆解因数组合：</strong>遇到 6 可以测试 1×6 和 2×3 哪种不会撞到邻近数字。</li></ol></section>
+<section class="lesson-card"><h2>在线试玩与更多逻辑游戏</h2><p>免登录即可免费<a href="/play/shikaku/">在浏览器试玩 Shikaku</a>，也可以挑战 <a href="/play/sudoku/zh-Hans/">每日 9×9 数独</a>和<a href="/apps/zh-Hans/">全部六款 Smart Puzzles 游戏</a>。</p></section>
+<section class="candidate-faq"><h2>常见问题</h2><details><summary>Shikaku 可以免费在网页玩吗？</summary><p>是的，Shikaku 完全免费，打开浏览器免登录即可直接游玩。</p></details></section>
+</article><aside class="lesson-cta">
+  <p><a href="/learn/sudoku/zh-Hans/techniques/">全部 26 种技巧</a> · <a href="/learn/sudoku/zh-Hans/glossary/">术语表</a> · <a href="/learn/sudoku/zh-Hans/candidate-checker/">AI 教练工具</a> · <a href="/play/sudoku/zh-Hans/">在线练习</a> · <a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn_shikaku&mt=8">Smart Sudoku iOS ↗</a></p>
 </aside>
 </main>
-<footer class="shell footer"><span>© 2026 Smart Puzzles</span><nav><a href="/sudoku/zh-Hans/">Smart Sudoku</a><a href="/play/sudoku/zh-Hans/">在线试玩</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></footer>
+<footer class="shell footer"><span>© 2026 Smart Puzzles</span><nav><a href="/sudoku/zh-Hans/">Smart Sudoku</a><a href="/play/sudoku/zh-Hans/">在线练习</a><a href="/about/zh-Hans/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></footer>
 </body>
 </html>
