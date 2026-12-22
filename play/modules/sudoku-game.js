@@ -610,7 +610,8 @@ export function mountSudoku(root,options={}){
  root.textContent=t.loading;
  const timeout=setTimeout(()=>abort.abort(),12000);
  const today=localPuzzleDay();
- const dailyRequest=requestedDaily(today);
+ let dailyRequest=requestedDaily(today);
+ if(!dailyRequest&&options.defaultDaily==='9'&&!new URL(location.href).searchParams.has('puzzle')){dailyRequest={day:today,size:9};}
  function openShared(shared){
   isSharedPuzzle=true;
   const saved=read(sharedStorage(shared.key));
@@ -654,7 +655,9 @@ export function mountSudoku(root,options={}){
   if(shared){openShared(shared);return;}
   const saved=read(storageKey)||read('smartpuzzles:web:sudoku:v1');
   const existing=saved&&bank.find(p=>p.key===saved.key);
-  choose(existing?.size||9,existing?.difficulty||'medium',false,existing?saved:null);
+  const wantDiff=['easy','medium','hard','expert'].includes(options.defaultDifficulty)?options.defaultDifficulty:'';
+  if(wantDiff){choose(9,wantDiff,false,existing?.size===9&&existing?.difficulty===wantDiff?saved:null);}
+  else{choose(existing?.size||9,existing?.difficulty||'medium',false,existing?saved:null);}
   if(dailyRequest){message=dailyUnavailable;render()}
   else void loadHomeResume(today);
  }).catch(()=>{

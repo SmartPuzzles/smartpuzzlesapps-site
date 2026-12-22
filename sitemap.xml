@@ -141,6 +141,10 @@
     <lastmod>2026-12-09</lastmod>
   </url>
   <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/ja/printable-hard/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
     <loc>https://smartpuzzlesapps.online/learn/sudoku/ja/remote-pairs/</loc>
     <lastmod>2026-12-09</lastmod>
   </url>
@@ -241,6 +245,10 @@
     <lastmod>2026-12-09</lastmod>
   </url>
   <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/ko/printable-hard/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
     <loc>https://smartpuzzlesapps.online/learn/sudoku/ko/remote-pairs/</loc>
     <lastmod>2026-12-09</lastmod>
   </url>
@@ -307,6 +315,10 @@
   <url>
     <loc>https://smartpuzzlesapps.online/learn/sudoku/printable-9x9/</loc>
     <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/printable-hard/</loc>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://smartpuzzlesapps.online/learn/sudoku/remote-pairs/</loc>
@@ -413,6 +425,10 @@
     <lastmod>2026-12-09</lastmod>
   </url>
   <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/printable-hard/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
     <loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/remote-pairs/</loc>
     <lastmod>2026-12-09</lastmod>
   </url>
@@ -517,6 +533,10 @@
     <lastmod>2026-12-09</lastmod>
   </url>
   <url>
+    <loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/printable-hard/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
     <loc>https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/remote-pairs/</loc>
     <lastmod>2026-12-09</lastmod>
   </url>
@@ -617,7 +637,31 @@
     <lastmod>2026-12-09</lastmod>
   </url>
   <url>
+    <loc>https://smartpuzzlesapps.online/play/sudoku/daily/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/play/sudoku/expert/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/play/sudoku/hard/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
     <loc>https://smartpuzzlesapps.online/play/sudoku/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/play/sudoku/ja/daily/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/play/sudoku/ja/expert/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/play/sudoku/ja/hard/</loc>
     <lastmod>2026-12-22</lastmod>
   </url>
   <url>
@@ -625,11 +669,47 @@
     <lastmod>2026-12-22</lastmod>
   </url>
   <url>
+    <loc>https://smartpuzzlesapps.online/play/sudoku/ko/daily/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/play/sudoku/ko/expert/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/play/sudoku/ko/hard/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
     <loc>https://smartpuzzlesapps.online/play/sudoku/ko/</loc>
     <lastmod>2026-12-22</lastmod>
   </url>
   <url>
+    <loc>https://smartpuzzlesapps.online/play/sudoku/zh-Hans/daily/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/play/sudoku/zh-Hans/expert/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/play/sudoku/zh-Hans/hard/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
     <loc>https://smartpuzzlesapps.online/play/sudoku/zh-Hans/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/play/sudoku/zh-Hant/daily/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/play/sudoku/zh-Hant/expert/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://smartpuzzlesapps.online/play/sudoku/zh-Hant/hard/</loc>
     <lastmod>2026-12-22</lastmod>
   </url>
   <url>

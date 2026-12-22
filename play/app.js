@@ -25,7 +25,7 @@ if (sudokuLanguage) {
  updateSudokuLanguageLinks(entryPuzzle);
 }
 const loaders = {
- sudoku: () => import('./modules/sudoku-game.js?v=20261205-visual-coach').then(m => m.mountSudoku),
+ sudoku: () => import('./modules/sudoku-game.js?v=20261222-app-coach').then(m => m.mountSudoku),
  binairo: () => import('./modules/numbers.js').then(m => m.mountBinairo),
  crownfall: () => import('./modules/regions.js').then(m => m.mountCrownfall),
  shikaku: () => import('./modules/regions.js').then(m => m.mountShikaku),
@@ -44,7 +44,7 @@ async function start() {
  try {
   const mount = await loaders[game]?.();
   if (!mount || !root) throw new Error('Unknown game');
-  instance = mount(root, {locale, onPuzzleChange(sharedUrl, updateAddress) {
+  instance = mount(root, {locale, defaultDifficulty: document.body.dataset.defaultDifficulty || '', defaultDaily: document.body.dataset.defaultDaily || '', onPuzzleChange(sharedUrl, updateAddress) {
    const puzzleParams = sharedUrl ? new URL(sharedUrl).searchParams : undefined;
    if (puzzleParams && updateAddress) {
     const current = new URL(location.href);
