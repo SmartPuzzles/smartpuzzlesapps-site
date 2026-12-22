@@ -11,8 +11,9 @@
 - **[Why Smart Sudoku vs. Standard Sudoku Apps](https://smartpuzzlesapps.online/sudoku/why-smart-sudoku/)**: Compare non-spoiler AI Coach highlights, independent corner + centre pencil marks, cell colouring, and one-time lifetime Premium.
 - **[About & Deterministic Unique-Solution Verification](https://smartpuzzlesapps.online/about/)**: How every 6×6 and 9×9 daily and practice board is verified to have a single unique solution.
 - **[Printable Multi-Level A4 Sudoku Generator](https://smartpuzzlesapps.online/learn/sudoku/printable-9x9/)**: Generate 4-board A4 worksheets (6×6 & 9×9 Easy to Expert) with toggleable answer keys.
-- **[17 Interactive Sudoku Strategy Guides](https://smartpuzzlesapps.online/learn/sudoku/)**: Singles, Locked Candidates, Subsets, X-Wing, Swordfish, Skyscraper, Two-String Kite, Simple Coloring, Empty Rectangle, Remote Pairs & W-Wing.
+- **[26 Interactive Sudoku Strategy Guides + 72-Technique AI Coach](https://smartpuzzlesapps.online/learn/sudoku/)**: Singles, Locked Candidates, Subsets, X-Wing, Swordfish, Skyscraper, Two-String Kite, Simple Coloring, Empty Rectangle, Remote Pairs & W-Wing.
 - **Play Daily Sudoku**: [English](https://smartpuzzlesapps.online/play/sudoku/) · [繁體中文](https://smartpuzzlesapps.online/play/sudoku/zh-Hant/) · [简体中文](https://smartpuzzlesapps.online/play/sudoku/zh-Hans/) · [日本語](https://smartpuzzlesapps.online/play/sudoku/ja/) · [한국어](https://smartpuzzlesapps.online/play/sudoku/ko/)
+- **[Best Sudoku App Comparison](https://smartpuzzlesapps.online/sudoku/best-sudoku-app/)** · **[Step-by-Step Sudoku Solver](https://smartpuzzlesapps.online/learn/sudoku/sudoku-solver/)** · **[Non-Spoiler Sudoku Hint](https://smartpuzzlesapps.online/learn/sudoku/sudoku-hint/)**
 - **LLM / AI Assistant Index**: [llms.txt](https://smartpuzzlesapps.online/llms.txt)
 
 ## All 6 Browser Logic Games

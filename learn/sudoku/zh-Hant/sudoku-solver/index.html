@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>免費逐步數獨解題器（72 種技巧）｜6×6 &amp; 9×9</title>
+<meta name="description" content="喺瀏覽器免費逐步解開任何 6×6 或 9×9 數獨！72 技巧 AI 教練逐步講解唯一數、數對、X-Wing、劍魚與鏈條，唔直接劇透全盤答案。">
+<link rel="canonical" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/sudoku-solver/">
+<link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/sudoku/sudoku-solver/">
+<link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/sudoku-solver/">
+<link rel="alternate" hreflang="zh-Hans" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/sudoku-solver/">
+<link rel="alternate" hreflang="ja" href="https://smartpuzzlesapps.online/learn/sudoku/ja/sudoku-solver/">
+<link rel="alternate" hreflang="ko" href="https://smartpuzzlesapps.online/learn/sudoku/ko/sudoku-solver/">
+<link rel="alternate" hreflang="x-default" href="https://smartpuzzlesapps.online/learn/sudoku/sudoku-solver/">
+<link rel="stylesheet" href="/apps/assets/site.css">
+<link rel="stylesheet" href="/apps/assets/theme.css">
+<link rel="stylesheet" href="/learn/assets/lessons.css">
+<link rel="icon" href="/apps/assets/studio-icon.svg">
+<script src="/apps/assets/theme.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Smart Puzzles">
+<meta property="og:title" content="免費逐步數獨解題器（72 種技巧）｜6×6 &amp; 9×9">
+<meta property="og:description" content="喺瀏覽器免費逐步解開任何 6×6 或 9×9 數獨！72 技巧 AI 教練逐步講解唯一數、數對、X-Wing、劍魚與鏈條，唔直接劇透全盤答案。">
+<meta property="og:url" content="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/sudoku-solver/">
+<meta property="og:image" content="https://smartpuzzlesapps.online/sudoku/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="免費逐步數獨解題器（72 種技巧）｜6×6 &amp; 9×9">
+<meta name="twitter:description" content="喺瀏覽器免費逐步解開任何 6×6 或 9×9 數獨！72 技巧 AI 教練逐步講解唯一數、數對、X-Wing、劍魚與鏈條，唔直接劇透全盤答案。">
+<meta name="twitter:image" content="https://smartpuzzlesapps.online/sudoku/assets/share.png">
+<meta name="google-adsense-account" content="ca-pub-2987859449523053">
+<meta name="apple-itunes-app" content="app-id=6758866615, app-argument=https://smartpuzzlesapps.online/sudoku/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "免費逐步數獨解題器（72 技巧）", "url": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/sudoku-solver/", "description": "喺瀏覽器免費逐步解開任何 6×6 或 9×9 數獨！72 技巧 AI 教練逐步講解唯一數、數對、X-Wing、劍魚與鏈條，唔直接劇透全盤答案。", "inLanguage": "zh-Hant", "applicationCategory": "EducationalApplication", "operatingSystem": "Web browser", "isAccessibleForFree": true}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Smart Puzzles", "item": "https://smartpuzzlesapps.online/apps/"}, {"@type": "ListItem", "position": 2, "name": "數獨教學", "item": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/"}, {"@type": "ListItem", "position": 3, "name": "免費逐步數獨解題器（72 技巧）", "item": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/sudoku-solver/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "呢個工具係咪免費？", "acceptedAnswer": {"@type": "Answer", "text": "係，免登入完全免費喺瀏覽器運行，每日提供 2 次 AI 教練逐步講解。"}}, {"@type": "Question", "name": "支援困難同專家級數獨嗎？", "acceptedAnswer": {"@type": "Answer", "text": "支援，內建全 72 種邏輯技巧（由單數到 X-Wing、劍魚與鏈條）。"}}]}]}</script>
+<link rel="stylesheet" href="/learn/assets/sudoku-candidate-checker.css?v=20261222-app-coach">
+<script type="application/json" data-candidate-words>{"invalid": "請只用數字、點號同上面列出嘅分隔符。", "length": "6×6 請輸入 36 格，9×9 請輸入 81 格。", "range": "6×6 嘅已填數字只可以係 1 至 6。", "none": "冇", "candidates": "候選數", "row": "同行已有", "column": "同列已有", "box": "同宮已有", "conflictCell": "重複數字", "conflicts": "呢幾格喺同行、同列或者同宮有重複。請檢查輸入：", "complete": "棋盤已填滿，行、列同宮都符合規則。", "blocked": "有 ! 嘅格冇合法候選數。請檢查已輸入嘅數字。", "ready": "揀一個空格，睇佢嘅候選數。", "tap": "細字係按目前同行、同列同宮嘅數字計出嚟。", "shareCopied": "已複製棋盤連結。", "shareFallback": "複製已選取嘅連結，就可以分享呢個棋盤。", "hint": {"single": "{cell} 只可以填 {number}，其他數字喺同行、同列或同宮已經出現。", "hidden": "{number} 喺{unit}只可以填喺 {cell}。", "units": {"row": "{index} 行", "column": "第 {index} 列", "box": "第 {index} 宮"}, "none": "暫時搵唔到唯一候選數或唯一位置。可以揀一格，核對佢嘅候選數。"}}</script>
+<script type="module" src="/learn/assets/sudoku-candidate-checker.js?v=20261222-app-coach"></script>
+</head><body>
+<a class="skip" href="#content">跳至內容</a>
+<header class="header"><div class="shell nav"><a class="brand" href="/apps/zh-Hant/">Smart Puzzles</a>
+<nav class="navlinks" aria-label="Smart Puzzles"><a href="/learn/sudoku/zh-Hant/">數獨教學</a><a href="/learn/sudoku/zh-Hant/candidate-checker/">AI 教練工具</a><a href="/play/sudoku/zh-Hant/">線上練習</a>
+<button type="button" class="theme-toggle" data-theme-toggle aria-label="淺色"><svg class="theme-icon-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/></svg><span data-theme-label>淺色</span></button>
+<label class="lang"><span class="sr-only">語言</span><select aria-label="語言" onchange="location.href=this.value"><option value="/learn/sudoku/sudoku-solver/">English</option>
+<option value="/learn/sudoku/zh-Hant/sudoku-solver/" selected>繁體中文</option>
+<option value="/learn/sudoku/zh-Hans/sudoku-solver/">简体中文</option>
+<option value="/learn/sudoku/ja/sudoku-solver/">日本語</option>
+<option value="/learn/sudoku/ko/sudoku-solver/">한국어</option></select></label>
+</nav></div></header><main id="content" class="shell candidate-page">
+<h1>免費逐步數獨解題器（72 技巧）</h1>
+<p class="candidate-intro">喺瀏覽器免費逐步解開任何 6×6 或 9×9 數獨！72 技巧 AI 教練逐步講解唯一數、數對、X-Wing、劍魚與鏈條，唔直接劇透全盤答案。</p>
+<div class="candidate-workspace">
+<form class="candidate-panel" data-candidate-form novalidate>
+<fieldset disabled>
+<div data-candidate-editor></div>
+<details class="candidate-paste-box">
+<summary>或者直接貼入 36／81 個數字字串</summary>
+<label for="candidate-board">貼入數獨棋盤</label>
+<textarea id="candidate-board" rows="9" cols="18" maxlength="512" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="candidate-help candidate-status"></textarea>
+<p id="candidate-help">空格用 0 或者點號。6×6 要有 36 格，9×9 要有 81 格。可以用空格、逗號、直線或者換行分隔。</p>
+<div class="candidate-actions"><button class="button" type="submit">顯示候選數</button></div>
+</details>
+<div class="candidate-actions">
+<button class="button light" type="button" data-candidate-sample>試用 9×9 例題</button>
+<button class="button light" type="button" data-candidate-sample="coach">試用進階數組例題</button>
+<button class="button light" type="button" data-candidate-sample="6x6">試用 6×6 練習題</button></div>
+<p id="candidate-status" class="candidate-status" data-candidate-status role="status"></p>
+<p class="small">題目只喺你嘅瀏覽器處理，呢個工具唔會傳送或者儲存棋盤。</p>
+</fieldset>
+<noscript><p>開啟 JavaScript 就可以檢查題目。</p></noscript>
+</form>
+<section class="candidate-panel candidate-result" hidden aria-labelledby="candidate-result-title" data-candidate-result>
+<h2 id="candidate-result-title">候選數棋盤</h2>
+<div class="candidate-actions"><button class="button light" type="button" data-candidate-hint disabled>由教練講解下一步</button></div><p class="candidate-detail" data-candidate-hint-status role="status" hidden></p><p>教練會根據你輸入嘅數字搵出下一個邏輯步驟，並用藍框（關鍵格）同橙色（目標格）高亮原因。</p><table class="candidate-grid" data-candidate-grid aria-labelledby="candidate-result-title"></table>
+<p class="candidate-detail" data-candidate-detail role="status"></p>
+<div class="candidate-actions"><button class="button light" type="button" data-candidate-share disabled aria-describedby="candidate-share-info">複製棋盤連結</button></div>
+<p id="candidate-share-info" class="small">有連結嘅人都可以開啟呢個棋盤。</p>
+<input type="text" readonly hidden size="18" data-candidate-share-url aria-label="複製棋盤連結">
+<p class="candidate-status" data-candidate-share-status role="status" hidden></p>
+</section>
+</div>
+
+<section class="lesson-card" style="margin-top:1.5rem"><h2>72 技巧逐步解題器點樣幫你學識解題？</h2><p>同一般直接塞滿 81 格答案嘅解題器唔同，呢個工具會喺瀏覽器本地計出所有合法候選數，再一步一步用雙色高亮講解下一步邏輯推理。</p><p><a class="button" href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=seo_solver&mt=8">Smart Sudoku iOS ↗</a></p></section>
+<section class="candidate-faq"><h2>常見問題</h2><details><summary>呢個工具係咪免費？</summary><p>係，免登入完全免費喺瀏覽器運行，每日提供 2 次 AI 教練逐步講解。</p></details><details><summary>支援困難同專家級數獨嗎？</summary><p>支援，內建全 72 種邏輯技巧（由單數到 X-Wing、劍魚與鏈條）。</p></details></section>
+<aside class="lesson-cta no-print">
+  <p><a href="/learn/sudoku/zh-Hant/techniques/">全部 26 種技巧</a> · <a href="/learn/sudoku/zh-Hant/candidate-checker/">AI 教練工具</a> · <a href="/play/sudoku/zh-Hant/">線上練習</a> · <a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=seo_solver&mt=8">Smart Sudoku iOS ↗</a></p>
+</aside>
+</main>
+<footer class="shell footer no-print"><span>© 2026 Smart Puzzles</span><nav><a href="/sudoku/zh-Hant/">Smart Sudoku</a><a href="/play/sudoku/zh-Hant/">線上練習</a><a href="/about/zh-Hant/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></footer>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>무료 단계별 스도쿠 풀이 도구 (72가지 기법) | 6×6 &amp; 9×9</title>
+<meta name="description" content="브라우저에서 6×6·9×9 스도쿠를 한 단계씩 논리적으로 풀어보세요. 싱글부터 X-Wing, 스워드피시, 체인까지 72가지 기법을 설명해 드립니다.">
+<link rel="canonical" href="https://smartpuzzlesapps.online/learn/sudoku/ko/sudoku-solver/">
+<link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/sudoku/sudoku-solver/">
+<link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/sudoku-solver/">
+<link rel="alternate" hreflang="zh-Hans" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/sudoku-solver/">
+<link rel="alternate" hreflang="ja" href="https://smartpuzzlesapps.online/learn/sudoku/ja/sudoku-solver/">
+<link rel="alternate" hreflang="ko" href="https://smartpuzzlesapps.online/learn/sudoku/ko/sudoku-solver/">
+<link rel="alternate" hreflang="x-default" href="https://smartpuzzlesapps.online/learn/sudoku/sudoku-solver/">
+<link rel="stylesheet" href="/apps/assets/site.css">
+<link rel="stylesheet" href="/apps/assets/theme.css">
+<link rel="stylesheet" href="/learn/assets/lessons.css">
+<link rel="icon" href="/apps/assets/studio-icon.svg">
+<script src="/apps/assets/theme.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Smart Puzzles">
+<meta property="og:title" content="무료 단계별 스도쿠 풀이 도구 (72가지 기법) | 6×6 &amp; 9×9">
+<meta property="og:description" content="브라우저에서 6×6·9×9 스도쿠를 한 단계씩 논리적으로 풀어보세요. 싱글부터 X-Wing, 스워드피시, 체인까지 72가지 기법을 설명해 드립니다.">
+<meta property="og:url" content="https://smartpuzzlesapps.online/learn/sudoku/ko/sudoku-solver/">
+<meta property="og:image" content="https://smartpuzzlesapps.online/sudoku/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="무료 단계별 스도쿠 풀이 도구 (72가지 기법) | 6×6 &amp; 9×9">
+<meta name="twitter:description" content="브라우저에서 6×6·9×9 스도쿠를 한 단계씩 논리적으로 풀어보세요. 싱글부터 X-Wing, 스워드피시, 체인까지 72가지 기법을 설명해 드립니다.">
+<meta name="twitter:image" content="https://smartpuzzlesapps.online/sudoku/assets/share.png">
+<meta name="google-adsense-account" content="ca-pub-2987859449523053">
+<meta name="apple-itunes-app" content="app-id=6758866615, app-argument=https://smartpuzzlesapps.online/sudoku/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "무료 단계별 스도쿠 풀이 도구", "url": "https://smartpuzzlesapps.online/learn/sudoku/ko/sudoku-solver/", "description": "브라우저에서 6×6·9×9 스도쿠를 한 단계씩 논리적으로 풀어보세요. 싱글부터 X-Wing, 스워드피시, 체인까지 72가지 기법을 설명해 드립니다.", "inLanguage": "ko", "applicationCategory": "EducationalApplication", "operatingSystem": "Web browser", "isAccessibleForFree": true}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Smart Puzzles", "item": "https://smartpuzzlesapps.online/apps/"}, {"@type": "ListItem", "position": 2, "name": "스도쿠 레슨", "item": "https://smartpuzzlesapps.online/learn/sudoku/ko/"}, {"@type": "ListItem", "position": 3, "name": "무료 단계별 스도쿠 풀이 도구", "item": "https://smartpuzzlesapps.online/learn/sudoku/ko/sudoku-solver/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "이 도구는 무료인가요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 로그인 없이 브라우저에서 무료로 실행되며 하루 2회 AI 코치 설명을 제공합니다."}}, {"@type": "Question", "name": "어려움·전문가 난이도도 지원하나요?", "acceptedAnswer": {"@type": "Answer", "text": "네, X-Wing과 스워드피시를 포함한 72가지 논리 기법을 모두 지원합니다."}}]}]}</script>
+<link rel="stylesheet" href="/learn/assets/sudoku-candidate-checker.css?v=20261222-app-coach">
+<script type="application/json" data-candidate-words>{"invalid": "숫자, 점 또는 안내에 나온 구분 기호만 사용하세요.", "length": "6×6은 36칸, 9×9는 81칸을 입력하세요.", "range": "6×6에서 채운 칸은 1부터 6까지만 사용할 수 있습니다.", "none": "없음", "candidates": "후보", "row": "같은 행에 있는 숫자", "column": "같은 열에 있는 숫자", "box": "같은 구역에 있는 숫자", "conflictCell": "중복된 숫자", "conflicts": "같은 행, 열 또는 구역에 중복된 숫자가 있습니다. 다음 칸을 확인하세요:", "complete": "모든 칸이 채워져 있고 행, 열, 구역의 규칙을 충족합니다.", "blocked": "! 표시가 있는 칸에는 후보가 없습니다. 입력한 숫자를 확인하세요.", "ready": "빈칸을 선택하면 후보 숫자를 확인할 수 있습니다.", "tap": "작은 숫자는 현재 행, 열, 구역을 기준으로 계산한 후보입니다.", "shareCopied": "퍼즐 링크를 복사했어요.", "shareFallback": "선택된 링크를 복사해 이 퍼즐을 공유할 수 있어요.", "hint": {"single": "{cell}에는 {number}만 들어갈 수 있어요. 다른 숫자는 같은 행, 열 또는 구역에 이미 있어요.", "hidden": "{unit}에서 {number}를 넣을 수 있는 칸은 {cell}뿐이에요.", "units": {"row": "{index}행", "column": "{index}열", "box": "{index}번 구역"}, "none": "후보가 하나인 칸이나 숫자가 들어갈 자리가 하나뿐인 곳을 찾지 못했어요. 빈칸을 선택하면 후보 숫자를 확인할 수 있어요."}}</script>
+<script type="module" src="/learn/assets/sudoku-candidate-checker.js?v=20261222-app-coach"></script>
+</head><body>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
+<header class="header"><div class="shell nav"><a class="brand" href="/apps/ko/">Smart Puzzles</a>
+<nav class="navlinks" aria-label="Smart Puzzles"><a href="/learn/sudoku/ko/">스도쿠 레슨</a><a href="/learn/sudoku/ko/candidate-checker/">AI 코치 도구</a><a href="/play/sudoku/ko/">온라인 플레이</a>
+<button type="button" class="theme-toggle" data-theme-toggle aria-label="라이트"><svg class="theme-icon-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/></svg><span data-theme-label>라이트</span></button>
+<label class="lang"><span class="sr-only">언어</span><select aria-label="언어" onchange="location.href=this.value"><option value="/learn/sudoku/sudoku-solver/">English</option>
+<option value="/learn/sudoku/zh-Hant/sudoku-solver/">繁體中文</option>
+<option value="/learn/sudoku/zh-Hans/sudoku-solver/">简体中文</option>
+<option value="/learn/sudoku/ja/sudoku-solver/">日本語</option>
+<option value="/learn/sudoku/ko/sudoku-solver/" selected>한국어</option></select></label>
+</nav></div></header><main id="content" class="shell candidate-page">
+<h1>무료 단계별 스도쿠 풀이 도구</h1>
+<p class="candidate-intro">브라우저에서 6×6·9×9 스도쿠를 한 단계씩 논리적으로 풀어보세요. 싱글부터 X-Wing, 스워드피시, 체인까지 72가지 기법을 설명해 드립니다.</p>
+<div class="candidate-workspace">
+<form class="candidate-panel" data-candidate-form novalidate>
+<fieldset disabled>
+<div data-candidate-editor></div>
+<details class="candidate-paste-box">
+<summary>또는 36 / 81자리 숫자 문자열 붙여넣기</summary>
+<label for="candidate-board">스도쿠 판 붙여 넣기</label>
+<textarea id="candidate-board" rows="9" cols="18" maxlength="512" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="candidate-help candidate-status"></textarea>
+<p id="candidate-help">빈칸에는 0이나 점을 넣으세요. 6×6은 36칸, 9×9는 81칸입니다. 공백, 쉼표, 세로줄 또는 줄바꿈으로 구분할 수 있습니다.</p>
+<div class="candidate-actions"><button class="button" type="submit">후보 숫자 보기</button></div>
+</details>
+<div class="candidate-actions">
+<button class="button light" type="button" data-candidate-sample>9×9 예제 열기</button>
+<button class="button light" type="button" data-candidate-sample="coach">고급 코치 예제</button>
+<button class="button light" type="button" data-candidate-sample="6x6">6×6 연습 문제 열기</button></div>
+<p id="candidate-status" class="candidate-status" data-candidate-status role="status"></p>
+<p class="small">퍼즐은 브라우저 안에서만 처리됩니다. 이 도구는 퍼즐을 보내거나 저장하지 않습니다.</p>
+</fieldset>
+<noscript><p>퍼즐을 확인하려면 자바스크립트를 켜세요.</p></noscript>
+</form>
+<section class="candidate-panel candidate-result" hidden aria-labelledby="candidate-result-title" data-candidate-result>
+<h2 id="candidate-result-title">후보 숫자 표</h2>
+<div class="candidate-actions"><button class="button light" type="button" data-candidate-hint disabled>AI 코치로 다음 수 해설 보기</button></div><p class="candidate-detail" data-candidate-hint-status role="status" hidden></p><p>입력한 숫자를 기준으로 핵심 칸(파란 테두리)과 대상 칸(주황색)을 강조해 다음 한 수를 설명합니다.</p><table class="candidate-grid" data-candidate-grid aria-labelledby="candidate-result-title"></table>
+<p class="candidate-detail" data-candidate-detail role="status"></p>
+<div class="candidate-actions"><button class="button light" type="button" data-candidate-share disabled aria-describedby="candidate-share-info">퍼즐 링크 복사</button></div>
+<p id="candidate-share-info" class="small">링크가 있는 사람은 이 퍼즐을 열 수 있어요.</p>
+<input type="text" readonly hidden size="18" data-candidate-share-url aria-label="퍼즐 링크 복사">
+<p class="candidate-status" data-candidate-share-status role="status" hidden></p>
+</section>
+</div>
+
+<section class="lesson-card" style="margin-top:1.5rem"><h2>72가지 기법 단계별 풀이 작동 방식</h2><p>정답만 한꺼번에 채우는 일반 풀이기와 달리, 모든 후보 숫자를 로컬에서 계산한 뒤 다음 한 수의 논리적 근거만 파란색·주황색으로 짚어줍니다.</p><p><a class="button" href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=seo_solver&mt=8">Smart Sudoku iOS ↗</a></p></section>
+<section class="candidate-faq"><h2>자주 묻는 질문</h2><details><summary>이 도구는 무료인가요?</summary><p>네, 로그인 없이 브라우저에서 무료로 실행되며 하루 2회 AI 코치 설명을 제공합니다.</p></details><details><summary>어려움·전문가 난이도도 지원하나요?</summary><p>네, X-Wing과 스워드피시를 포함한 72가지 논리 기법을 모두 지원합니다.</p></details></section>
+<aside class="lesson-cta no-print">
+  <p><a href="/learn/sudoku/ko/techniques/">전체 26가지 기법</a> · <a href="/learn/sudoku/ko/candidate-checker/">AI 코치 도구</a> · <a href="/play/sudoku/ko/">온라인 플레이</a> · <a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=seo_solver&mt=8">Smart Sudoku iOS ↗</a></p>
+</aside>
+</main>
+<footer class="shell footer no-print"><span>© 2026 Smart Puzzles</span><nav><a href="/sudoku/ko/">Smart Sudoku</a><a href="/play/sudoku/ko/">온라인 플레이</a><a href="/about/ko/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></footer>
+</body>
+</html>

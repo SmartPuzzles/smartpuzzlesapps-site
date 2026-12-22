@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hans" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>免费逐步数独解题器（72 种技巧）｜6×6 &amp; 9×9</title>
+<meta name="description" content="在浏览器免费逐步解开任何 6×6 或 9×9 数独！72 技巧 AI 教练逐步讲解唯一数、数对、X-Wing、剑鱼与链条，不直接剧透全盘答案。">
+<link rel="canonical" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/sudoku-solver/">
+<link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/sudoku/sudoku-solver/">
+<link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/sudoku-solver/">
+<link rel="alternate" hreflang="zh-Hans" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/sudoku-solver/">
+<link rel="alternate" hreflang="ja" href="https://smartpuzzlesapps.online/learn/sudoku/ja/sudoku-solver/">
+<link rel="alternate" hreflang="ko" href="https://smartpuzzlesapps.online/learn/sudoku/ko/sudoku-solver/">
+<link rel="alternate" hreflang="x-default" href="https://smartpuzzlesapps.online/learn/sudoku/sudoku-solver/">
+<link rel="stylesheet" href="/apps/assets/site.css">
+<link rel="stylesheet" href="/apps/assets/theme.css">
+<link rel="stylesheet" href="/learn/assets/lessons.css">
+<link rel="icon" href="/apps/assets/studio-icon.svg">
+<script src="/apps/assets/theme.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Smart Puzzles">
+<meta property="og:title" content="免费逐步数独解题器（72 种技巧）｜6×6 &amp; 9×9">
+<meta property="og:description" content="在浏览器免费逐步解开任何 6×6 或 9×9 数独！72 技巧 AI 教练逐步讲解唯一数、数对、X-Wing、剑鱼与链条，不直接剧透全盘答案。">
+<meta property="og:url" content="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/sudoku-solver/">
+<meta property="og:image" content="https://smartpuzzlesapps.online/sudoku/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="免费逐步数独解题器（72 种技巧）｜6×6 &amp; 9×9">
+<meta name="twitter:description" content="在浏览器免费逐步解开任何 6×6 或 9×9 数独！72 技巧 AI 教练逐步讲解唯一数、数对、X-Wing、剑鱼与链条，不直接剧透全盘答案。">
+<meta name="twitter:image" content="https://smartpuzzlesapps.online/sudoku/assets/share.png">
+<meta name="google-adsense-account" content="ca-pub-2987859449523053">
+<meta name="apple-itunes-app" content="app-id=6758866615, app-argument=https://smartpuzzlesapps.online/sudoku/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "免费逐步数独解题器（72 技巧）", "url": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/sudoku-solver/", "description": "在浏览器免费逐步解开任何 6×6 或 9×9 数独！72 技巧 AI 教练逐步讲解唯一数、数对、X-Wing、剑鱼与链条，不直接剧透全盘答案。", "inLanguage": "zh-Hans", "applicationCategory": "EducationalApplication", "operatingSystem": "Web browser", "isAccessibleForFree": true}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Smart Puzzles", "item": "https://smartpuzzlesapps.online/apps/"}, {"@type": "ListItem", "position": 2, "name": "数独教程", "item": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/"}, {"@type": "ListItem", "position": 3, "name": "免费逐步数独解题器（72 技巧）", "item": "https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/sudoku-solver/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "这个工具免费吗？", "acceptedAnswer": {"@type": "Answer", "text": "是的，免登录在浏览器免费运行，每天提供 2 次 AI 教练逐步讲解。"}}, {"@type": "Question", "name": "支持困难和专家级数独吗？", "acceptedAnswer": {"@type": "Answer", "text": "支持，内置全部 72 种逻辑技巧（从单数到 X-Wing、剑鱼与链条）。"}}]}]}</script>
+<link rel="stylesheet" href="/learn/assets/sudoku-candidate-checker.css?v=20261222-app-coach">
+<script type="application/json" data-candidate-words>{"invalid": "请只用数字、点号和上面列出的分隔符。", "length": "6×6 输入 36 格，9×9 输入 81 格。", "range": "6×6 的已填数字只能是 1 到 6。", "none": "无", "candidates": "候选数", "row": "同行已有", "column": "同列已有", "box": "同宫已有", "conflictCell": "数字重复", "conflicts": "这些格子在同一行、列或宫里出现重复数字，请检查输入：", "complete": "棋盘已填满，行、列和宫都符合规则。", "blocked": "标有 ! 的格子没有合法候选数，请检查已填数字。", "ready": "选择一个空格，查看它的候选数。", "tap": "小数字是根据当前同行、同列和同宫的数字算出的。", "shareCopied": "已复制棋盘链接。", "shareFallback": "复制选中的链接即可分享棋盘。", "hint": {"single": "{cell} 只能填 {number}，因为其他数字已经出现在同行、同列或同宫。", "hidden": "{unit}里的 {number} 只能填在 {cell}。", "units": {"row": "{index} 行", "column": "第 {index} 列", "box": "第 {index} 宫"}, "none": "目前找不到唯一候选数或唯一位置。选中一个空格，可以查看它的候选数。"}}</script>
+<script type="module" src="/learn/assets/sudoku-candidate-checker.js?v=20261222-app-coach"></script>
+</head><body>
+<a class="skip" href="#content">跳至内容</a>
+<header class="header"><div class="shell nav"><a class="brand" href="/apps/zh-Hans/">Smart Puzzles</a>
+<nav class="navlinks" aria-label="Smart Puzzles"><a href="/learn/sudoku/zh-Hans/">数独教程</a><a href="/learn/sudoku/zh-Hans/candidate-checker/">AI 教练工具</a><a href="/play/sudoku/zh-Hans/">在线练习</a>
+<button type="button" class="theme-toggle" data-theme-toggle aria-label="浅色"><svg class="theme-icon-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/></svg><span data-theme-label>浅色</span></button>
+<label class="lang"><span class="sr-only">语言</span><select aria-label="语言" onchange="location.href=this.value"><option value="/learn/sudoku/sudoku-solver/">English</option>
+<option value="/learn/sudoku/zh-Hant/sudoku-solver/">繁體中文</option>
+<option value="/learn/sudoku/zh-Hans/sudoku-solver/" selected>简体中文</option>
+<option value="/learn/sudoku/ja/sudoku-solver/">日本語</option>
+<option value="/learn/sudoku/ko/sudoku-solver/">한국어</option></select></label>
+</nav></div></header><main id="content" class="shell candidate-page">
+<h1>免费逐步数独解题器（72 技巧）</h1>
+<p class="candidate-intro">在浏览器免费逐步解开任何 6×6 或 9×9 数独！72 技巧 AI 教练逐步讲解唯一数、数对、X-Wing、剑鱼与链条，不直接剧透全盘答案。</p>
+<div class="candidate-workspace">
+<form class="candidate-panel" data-candidate-form novalidate>
+<fieldset disabled>
+<div data-candidate-editor></div>
+<details class="candidate-paste-box">
+<summary>或直接粘贴 36 / 81 位数字文本</summary>
+<label for="candidate-board">粘贴数独棋盘</label>
+<textarea id="candidate-board" rows="9" cols="18" maxlength="512" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="candidate-help candidate-status"></textarea>
+<p id="candidate-help">用 0 或点号表示空格。6×6 输入 36 格，9×9 输入 81 格。可用空格、逗号、竖线或换行分隔。</p>
+<div class="candidate-actions"><button class="button" type="submit">显示候选数</button></div>
+</details>
+<div class="candidate-actions">
+<button class="button light" type="button" data-candidate-sample>试用 9×9 示例</button>
+<button class="button light" type="button" data-candidate-sample="coach">试用进阶数组示例</button>
+<button class="button light" type="button" data-candidate-sample="6x6">试用 6×6 练习题</button></div>
+<p id="candidate-status" class="candidate-status" data-candidate-status role="status"></p>
+<p class="small">题目只在你的浏览器里处理。这个工具不会发送或保存棋盘。</p>
+</fieldset>
+<noscript><p>启用 JavaScript 后即可检查题目。</p></noscript>
+</form>
+<section class="candidate-panel candidate-result" hidden aria-labelledby="candidate-result-title" data-candidate-result>
+<h2 id="candidate-result-title">候选数棋盘</h2>
+<div class="candidate-actions"><button class="button light" type="button" data-candidate-hint disabled>请教练讲解下一步</button></div><p class="candidate-detail" data-candidate-hint-status role="status" hidden></p><p>教练会基于你输入的数字找出下一步逻辑推理，并用蓝框（关键格）和橙色（目标格）高亮说明原因。</p><table class="candidate-grid" data-candidate-grid aria-labelledby="candidate-result-title"></table>
+<p class="candidate-detail" data-candidate-detail role="status"></p>
+<div class="candidate-actions"><button class="button light" type="button" data-candidate-share disabled aria-describedby="candidate-share-info">复制棋盘链接</button></div>
+<p id="candidate-share-info" class="small">拿到链接的人都能打开这个棋盘。</p>
+<input type="text" readonly hidden size="18" data-candidate-share-url aria-label="复制棋盘链接">
+<p class="candidate-status" data-candidate-share-status role="status" hidden></p>
+</section>
+</div>
+
+<section class="lesson-card" style="margin-top:1.5rem"><h2>72 技巧逐步解题器如何帮你学会解题？</h2><p>与直接填满 81 格答案的普通解题器不同，本工具会在浏览器本地算出所有合法候选数，再一步步用双色高亮讲解下一步逻辑推理。</p><p><a class="button" href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=seo_solver&mt=8">Smart Sudoku iOS ↗</a></p></section>
+<section class="candidate-faq"><h2>常见问题</h2><details><summary>这个工具免费吗？</summary><p>是的，免登录在浏览器免费运行，每天提供 2 次 AI 教练逐步讲解。</p></details><details><summary>支持困难和专家级数独吗？</summary><p>支持，内置全部 72 种逻辑技巧（从单数到 X-Wing、剑鱼与链条）。</p></details></section>
+<aside class="lesson-cta no-print">
+  <p><a href="/learn/sudoku/zh-Hans/techniques/">全部 26 种技巧</a> · <a href="/learn/sudoku/zh-Hans/candidate-checker/">AI 教练工具</a> · <a href="/play/sudoku/zh-Hans/">在线练习</a> · <a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=seo_solver&mt=8">Smart Sudoku iOS ↗</a></p>
+</aside>
+</main>
+<footer class="shell footer no-print"><span>© 2026 Smart Puzzles</span><nav><a href="/sudoku/zh-Hans/">Smart Sudoku</a><a href="/play/sudoku/zh-Hans/">在线练习</a><a href="/about/zh-Hans/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></footer>
+</body>
+</html>

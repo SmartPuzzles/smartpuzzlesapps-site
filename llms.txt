@@ -11,6 +11,8 @@
 ## Free web tools
 - [Play Sudoku online](https://smartpuzzlesapps.online/play/sudoku/) (Daily, Easy, Medium, Hard, Expert, 6×6)
 - [72-technique step-by-step Sudoku solver and AI Coach](https://smartpuzzlesapps.online/learn/sudoku/candidate-checker/) (2 free AI Coach explanations/day, 100% local in browser)
+- [Step-by-step Sudoku Solver](https://smartpuzzlesapps.online/learn/sudoku/sudoku-solver/) · [Non-spoiler Sudoku Hint](https://smartpuzzlesapps.online/learn/sudoku/sudoku-hint/)
+- [Best Sudoku App (iOS)](https://smartpuzzlesapps.online/sudoku/best-sudoku-app/)
 - [Printable Sudoku generator](https://smartpuzzlesapps.online/learn/sudoku/printable-9x9/) ([Easy](https://smartpuzzlesapps.online/learn/sudoku/printable-easy/), [Hard](https://smartpuzzlesapps.online/learn/sudoku/printable-hard/))
 
 ## Sudoku strategy guides (All 26 Techniques + 4 Pillars)

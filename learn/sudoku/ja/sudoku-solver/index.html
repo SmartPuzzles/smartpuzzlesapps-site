@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>無料ステップ別数独ソルバー（72テクニック対応）｜6×6＆9×9</title>
+<meta name="description" content="6×6・9×9数独をブラウザ上で1手ずつ論理的に解説。シングルからX-Wing、ソードフィッシュ、チェーンまで72テクニック対応の無料AIソルバー。">
+<link rel="canonical" href="https://smartpuzzlesapps.online/learn/sudoku/ja/sudoku-solver/">
+<link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/sudoku/sudoku-solver/">
+<link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/sudoku-solver/">
+<link rel="alternate" hreflang="zh-Hans" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/sudoku-solver/">
+<link rel="alternate" hreflang="ja" href="https://smartpuzzlesapps.online/learn/sudoku/ja/sudoku-solver/">
+<link rel="alternate" hreflang="ko" href="https://smartpuzzlesapps.online/learn/sudoku/ko/sudoku-solver/">
+<link rel="alternate" hreflang="x-default" href="https://smartpuzzlesapps.online/learn/sudoku/sudoku-solver/">
+<link rel="stylesheet" href="/apps/assets/site.css">
+<link rel="stylesheet" href="/apps/assets/theme.css">
+<link rel="stylesheet" href="/learn/assets/lessons.css">
+<link rel="icon" href="/apps/assets/studio-icon.svg">
+<script src="/apps/assets/theme.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Smart Puzzles">
+<meta property="og:title" content="無料ステップ別数独ソルバー（72テクニック対応）｜6×6＆9×9">
+<meta property="og:description" content="6×6・9×9数独をブラウザ上で1手ずつ論理的に解説。シングルからX-Wing、ソードフィッシュ、チェーンまで72テクニック対応の無料AIソルバー。">
+<meta property="og:url" content="https://smartpuzzlesapps.online/learn/sudoku/ja/sudoku-solver/">
+<meta property="og:image" content="https://smartpuzzlesapps.online/sudoku/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="無料ステップ別数独ソルバー（72テクニック対応）｜6×6＆9×9">
+<meta name="twitter:description" content="6×6・9×9数独をブラウザ上で1手ずつ論理的に解説。シングルからX-Wing、ソードフィッシュ、チェーンまで72テクニック対応の無料AIソルバー。">
+<meta name="twitter:image" content="https://smartpuzzlesapps.online/sudoku/assets/share.png">
+<meta name="google-adsense-account" content="ca-pub-2987859449523053">
+<meta name="apple-itunes-app" content="app-id=6758866615, app-argument=https://smartpuzzlesapps.online/sudoku/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "無料ステップ別数独ソルバー", "url": "https://smartpuzzlesapps.online/learn/sudoku/ja/sudoku-solver/", "description": "6×6・9×9数独をブラウザ上で1手ずつ論理的に解説。シングルからX-Wing、ソードフィッシュ、チェーンまで72テクニック対応の無料AIソルバー。", "inLanguage": "ja", "applicationCategory": "EducationalApplication", "operatingSystem": "Web browser", "isAccessibleForFree": true}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Smart Puzzles", "item": "https://smartpuzzlesapps.online/apps/"}, {"@type": "ListItem", "position": 2, "name": "数独レッスン", "item": "https://smartpuzzlesapps.online/learn/sudoku/ja/"}, {"@type": "ListItem", "position": 3, "name": "無料ステップ別数独ソルバー", "item": "https://smartpuzzlesapps.online/learn/sudoku/ja/sudoku-solver/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "このツールは無料ですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、登録不要でブラウザから無料利用でき、AIコーチを1日2回まで使えます。"}}, {"@type": "Question", "name": "上級やエキスパート問題にも対応していますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、X-Wingやソードフィッシュを含む全72テクニックに対応しています。"}}]}]}</script>
+<link rel="stylesheet" href="/learn/assets/sudoku-candidate-checker.css?v=20261222-app-coach">
+<script type="application/json" data-candidate-words>{"invalid": "数字、ピリオドと、上に示した区切り文字だけを使ってください。", "length": "6×6は36マス、9×9は81マスを入力してください。", "range": "6×6のマスに入れられる数字は1から6です。", "none": "なし", "candidates": "候補", "row": "同じ行にある数字", "column": "同じ列にある数字", "box": "同じブロックにある数字", "conflictCell": "数字が重複", "conflicts": "同じ行・列・ブロックで数字が重複しています。入力を確認してください：", "complete": "すべてのマスが埋まり、行・列・ブロックのルールを満たしています。", "blocked": "！のマスに入る候補がありません。入力した数字を確認してください。", "ready": "空欄を選ぶと、候補数字を確認できます。", "tap": "小さな数字は、今の行・列・ブロックから求めた候補です。", "shareCopied": "盤面のリンクをコピーしました。", "shareFallback": "選択したリンクをコピーすると、この盤面を共有できます。", "hint": {"single": "{cell} に入るのは {number} だけです。他の数字は同じ行・列・ブロックにあります。", "hidden": "{unit}で {number} を置けるのは {cell} だけです。", "units": {"row": "{index} 行", "column": "第 {index} 列", "box": "第 {index} ブロック"}, "none": "候補が1つのマスも、数字の置き場所が1つに決まる場所も見つかりませんでした。マスを選ぶと候補を確認できます。"}}</script>
+<script type="module" src="/learn/assets/sudoku-candidate-checker.js?v=20261222-app-coach"></script>
+</head><body>
+<a class="skip" href="#content">本文へ移動</a>
+<header class="header"><div class="shell nav"><a class="brand" href="/apps/ja/">Smart Puzzles</a>
+<nav class="navlinks" aria-label="Smart Puzzles"><a href="/learn/sudoku/ja/">数独レッスン</a><a href="/learn/sudoku/ja/candidate-checker/">AIコーチ</a><a href="/play/sudoku/ja/">オンラインで遊ぶ</a>
+<button type="button" class="theme-toggle" data-theme-toggle aria-label="ライト"><svg class="theme-icon-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/></svg><span data-theme-label>ライト</span></button>
+<label class="lang"><span class="sr-only">言語</span><select aria-label="言語" onchange="location.href=this.value"><option value="/learn/sudoku/sudoku-solver/">English</option>
+<option value="/learn/sudoku/zh-Hant/sudoku-solver/">繁體中文</option>
+<option value="/learn/sudoku/zh-Hans/sudoku-solver/">简体中文</option>
+<option value="/learn/sudoku/ja/sudoku-solver/" selected>日本語</option>
+<option value="/learn/sudoku/ko/sudoku-solver/">한국어</option></select></label>
+</nav></div></header><main id="content" class="shell candidate-page">
+<h1>無料ステップ別数独ソルバー</h1>
+<p class="candidate-intro">6×6・9×9数独をブラウザ上で1手ずつ論理的に解説。シングルからX-Wing、ソードフィッシュ、チェーンまで72テクニック対応の無料AIソルバー。</p>
+<div class="candidate-workspace">
+<form class="candidate-panel" data-candidate-form novalidate>
+<fieldset disabled>
+<div data-candidate-editor></div>
+<details class="candidate-paste-box">
+<summary>または 36 / 81 マスのテキストを貼り付け</summary>
+<label for="candidate-board">ナンプレの盤面を貼り付け</label>
+<textarea id="candidate-board" rows="9" cols="18" maxlength="512" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="candidate-help candidate-status"></textarea>
+<p id="candidate-help">空欄は0かピリオドで表します。6×6なら36マス、9×9なら81マスです。空白、カンマ、縦線、改行で区切れます。</p>
+<div class="candidate-actions"><button class="button" type="submit">候補数字を表示</button></div>
+</details>
+<div class="candidate-actions">
+<button class="button light" type="button" data-candidate-sample>9×9の例題を試す</button>
+<button class="button light" type="button" data-candidate-sample="coach">上級コーチ例題を試す</button>
+<button class="button light" type="button" data-candidate-sample="6x6">6×6の練習問題を試す</button></div>
+<p id="candidate-status" class="candidate-status" data-candidate-status role="status"></p>
+<p class="small">入力した盤面はブラウザの中だけで処理され、このツールから送信・保存されません。</p>
+</fieldset>
+<noscript><p>盤面を確認するにはJavaScriptを有効にしてください。</p></noscript>
+</form>
+<section class="candidate-panel candidate-result" hidden aria-labelledby="candidate-result-title" data-candidate-result>
+<h2 id="candidate-result-title">候補数字の盤面</h2>
+<div class="candidate-actions"><button class="button light" type="button" data-candidate-hint disabled>次の一手をAIコーチで解説</button></div><p class="candidate-detail" data-candidate-hint-status role="status" hidden></p><p>入力された数字をもとに、注目マス（青枠）と対象マス（オレンジ）をハイライトして論理的な一手を示します。</p><table class="candidate-grid" data-candidate-grid aria-labelledby="candidate-result-title"></table>
+<p class="candidate-detail" data-candidate-detail role="status"></p>
+<div class="candidate-actions"><button class="button light" type="button" data-candidate-share disabled aria-describedby="candidate-share-info">盤面のリンクをコピー</button></div>
+<p id="candidate-share-info" class="small">リンクを知っている人は、この盤面を開けます。</p>
+<input type="text" readonly hidden size="18" data-candidate-share-url aria-label="盤面のリンクをコピー">
+<p class="candidate-status" data-candidate-share-status role="status" hidden></p>
+</section>
+</div>
+
+<section class="lesson-card" style="margin-top:1.5rem"><h2>72テクニック対応ソルバーの仕組み</h2><p>答えを一気に埋めるだけのソルバーとは異なり、全候補をローカル計算した上で「次の一手」の理由だけを青とオレンジでハイライト解説します。</p><p><a class="button" href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=seo_solver&mt=8">Smart Sudoku iOS ↗</a></p></section>
+<section class="candidate-faq"><h2>よくある質問</h2><details><summary>このツールは無料ですか？</summary><p>はい、登録不要でブラウザから無料利用でき、AIコーチを1日2回まで使えます。</p></details><details><summary>上級やエキスパート問題にも対応していますか？</summary><p>はい、X-Wingやソードフィッシュを含む全72テクニックに対応しています。</p></details></section>
+<aside class="lesson-cta no-print">
+  <p><a href="/learn/sudoku/ja/techniques/">全26テクニック</a> · <a href="/learn/sudoku/ja/candidate-checker/">AIコーチ</a> · <a href="/play/sudoku/ja/">オンラインで遊ぶ</a> · <a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=seo_solver&mt=8">Smart Sudoku iOS ↗</a></p>
+</aside>
+</main>
+<footer class="shell footer no-print"><span>© 2026 Smart Puzzles</span><nav><a href="/sudoku/ja/">Smart Sudoku</a><a href="/play/sudoku/ja/">オンラインで遊ぶ</a><a href="/about/ja/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></footer>
+</body>
+</html>
