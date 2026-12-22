@@ -34,3 +34,9 @@ English (/), Traditional Chinese (/zh-Hant/), Simplified Chinese (/zh-Hans/), Ja
 
 ## Privacy
 Web progress is stored in the visitor's browser. Analytics load only after consent. See https://smartpuzzlesapps.online/privacy/.
+
+- [All 20 Sudoku techniques](https://smartpuzzlesapps.online/learn/sudoku/techniques/)
+- [Box/Line Reduction](https://smartpuzzlesapps.online/learn/sudoku/box-line-reduction/)
+- [Naked Triple](https://smartpuzzlesapps.online/learn/sudoku/naked-triple/)
+- [Y-Wing](https://smartpuzzlesapps.online/learn/sudoku/y-wing/)
+- [Unique Rectangle](https://smartpuzzlesapps.online/learn/sudoku/unique-rectangle/)

@@ -32,6 +32,12 @@
 - [Remote Pairs](https://smartpuzzlesapps.online/learn/sudoku/remote-pairs/)
 - [W-Wing](https://smartpuzzlesapps.online/learn/sudoku/w-wing/)
 
+- [All 20 Sudoku techniques](https://smartpuzzlesapps.online/learn/sudoku/techniques/)
+- [Box/Line Reduction](https://smartpuzzlesapps.online/learn/sudoku/box-line-reduction/)
+- [Naked Triple](https://smartpuzzlesapps.online/learn/sudoku/naked-triple/)
+- [Y-Wing](https://smartpuzzlesapps.online/learn/sudoku/y-wing/)
+- [Unique Rectangle](https://smartpuzzlesapps.online/learn/sudoku/unique-rectangle/)
+
 ## Other games
 - [All Smart Puzzles games](https://smartpuzzlesapps.online/apps/): Binairo, Shikaku, Crownfall, Zigline, Wordvine playable in the browser.
 
