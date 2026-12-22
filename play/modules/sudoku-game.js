@@ -655,8 +655,10 @@ export function mountSudoku(root,options={}){
   if(shared){openShared(shared);return;}
   const saved=read(storageKey)||read('smartpuzzles:web:sudoku:v1');
   const existing=saved&&bank.find(p=>p.key===saved.key);
+  const wantSize=[6,9].includes(Number(options.defaultSize))?Number(options.defaultSize):0;
   const wantDiff=['easy','medium','hard','expert'].includes(options.defaultDifficulty)?options.defaultDifficulty:'';
-  if(wantDiff){choose(9,wantDiff,false,existing?.size===9&&existing?.difficulty===wantDiff?saved:null);}
+  if(wantSize){choose(wantSize,wantDiff||'easy',false,existing?.size===wantSize?saved:null);}
+  else if(wantDiff){choose(9,wantDiff,false,existing?.size===9&&existing?.difficulty===wantDiff?saved:null);}
   else{choose(existing?.size||9,existing?.difficulty||'medium',false,existing?saved:null);}
   if(dailyRequest){message=dailyUnavailable;render()}
   else void loadHomeResume(today);

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ナンプレ（数独）のルール完全ガイド｜6×6・9×9入門</title>
+<meta name="description" content="6×6と9×9ナンプレの3つの基本ルール、初心者がやりがちなミス、最初の一手の見つけ方を解説。">
+<link rel="canonical" href="https://smartpuzzlesapps.online/learn/sudoku/ja/rules/">
+<link rel="alternate" hreflang="en" href="https://smartpuzzlesapps.online/learn/sudoku/rules/">
+<link rel="alternate" hreflang="zh-Hant" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hant/rules/">
+<link rel="alternate" hreflang="zh-Hans" href="https://smartpuzzlesapps.online/learn/sudoku/zh-Hans/rules/">
+<link rel="alternate" hreflang="ja" href="https://smartpuzzlesapps.online/learn/sudoku/ja/rules/">
+<link rel="alternate" hreflang="ko" href="https://smartpuzzlesapps.online/learn/sudoku/ko/rules/">
+<link rel="alternate" hreflang="x-default" href="https://smartpuzzlesapps.online/learn/sudoku/rules/">
+<link rel="stylesheet" href="/apps/assets/site.css">
+<link rel="stylesheet" href="/apps/assets/theme.css">
+<link rel="stylesheet" href="/learn/assets/lessons.css">
+<link rel="icon" href="/apps/assets/studio-icon.svg">
+<script src="/apps/assets/theme.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Smart Puzzles">
+<meta property="og:title" content="ナンプレ（数独）のルール完全ガイド｜6×6・9×9入門">
+<meta property="og:description" content="6×6と9×9ナンプレの3つの基本ルール、初心者がやりがちなミス、最初の一手の見つけ方を解説。">
+<meta property="og:url" content="https://smartpuzzlesapps.online/learn/sudoku/ja/rules/">
+<meta property="og:image" content="https://smartpuzzlesapps.online/sudoku/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ナンプレ（数独）のルール完全ガイド｜6×6・9×9入門">
+<meta name="twitter:description" content="6×6と9×9ナンプレの3つの基本ルール、初心者がやりがちなミス、最初の一手の見つけ方を解説。">
+<meta name="twitter:image" content="https://smartpuzzlesapps.online/sudoku/assets/share.png">
+<meta name="google-adsense-account" content="ca-pub-2987859449523053">
+<meta name="apple-itunes-app" content="app-id=6758866615, app-argument=https://smartpuzzlesapps.online/sudoku/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "ナンプレ（数独）のルール完全ガイド｜6×6・9×9入門", "description": "6×6と9×9ナンプレの3つの基本ルール、初心者がやりがちなミス、最初の一手の見つけ方を解説。", "url": "https://smartpuzzlesapps.online/learn/sudoku/ja/rules/", "inLanguage": "ja", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/"}, "publisher": {"@type": "Organization", "name": "Smart Puzzles", "url": "https://smartpuzzlesapps.online/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Smart Puzzles", "item": "https://smartpuzzlesapps.online/"}, {"@type": "ListItem", "position": 2, "name": "Sudoku Lessons", "item": "https://smartpuzzlesapps.online/learn/sudoku/ja/"}, {"@type": "ListItem", "position": 3, "name": "ナンプレ（数独）のルール完全ガイド｜6×6・9×9入門", "item": "https://smartpuzzlesapps.online/learn/sudoku/ja/rules/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can every Smart Sudoku puzzle be solved without guessing?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every 6×6 and 9×9 board on smartpuzzlesapps.online and in Smart Sudoku iOS is verified for a single unique logical solution."}}, {"@type": "Question", "name": "Where can I practise these techniques?", "acceptedAnswer": {"@type": "Answer", "text": "Open our free online Daily, Easy, Medium, Hard, or Expert boards, or use the 72-technique AI Coach."}}]}]}</script>
+
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="header"><div class="shell nav"><a class="brand" href="/apps/ja/">Smart Puzzles</a>
+<nav class="navlinks" aria-label="Smart Puzzles"><a href="/learn/sudoku/ja/">ナンプレ解説</a><a href="/learn/sudoku/ja/candidate-checker/">AIコーチツール</a><a href="/play/sudoku/ja/">オンラインで遊ぶ</a>
+<button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme"><svg class="theme-icon-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/></svg><span data-theme-label>Light</span></button>
+<label class="lang"><span class="sr-only">Language</span><select aria-label="Language" onchange="location.href=this.value"><option value="/learn/sudoku/rules/">English</option><option value="/learn/sudoku/zh-Hant/rules/">繁體中文</option><option value="/learn/sudoku/zh-Hans/rules/">简体中文</option><option value="/learn/sudoku/ja/rules/" selected>日本語</option><option value="/learn/sudoku/ko/rules/">한국어</option></select></label>
+</nav></div></header>
+<main id="content" class="shell lesson-layout">
+<article class="lesson-article">
+<header><h1>ナンプレ（数独）のルール完全ガイド｜6×6・9×9入門</h1><p>6×6と9×9ナンプレの3つの基本ルール、初心者がやりがちなミス、最初の一手の見つけ方を解説。</p>
+<p><a class="button" href="/play/sudoku/ja/daily/">Play Daily 9×9</a> <a class="button light" href="/play/sudoku/ja/hard/">Play Hard 9×9</a> <a class="button light" href="/learn/sudoku/ja/techniques/">All 26 Techniques</a></p></header>
+<section class="lesson-card"><h2>All 26 Technique Guides</h2><ul style="columns:2"><li><a href="/learn/sudoku/ja/pencil-marks/">Pencil Marks</a></li><li><a href="/learn/sudoku/naked-single/">Naked Single</a></li><li><a href="/learn/sudoku/ja/hidden-single/">Hidden Single</a></li><li><a href="/learn/sudoku/ja/pointing-pairs/">Pointing Pairs</a></li><li><a href="/learn/sudoku/ja/box-line-reduction/">Box Line Reduction</a></li><li><a href="/learn/sudoku/ja/naked-pairs/">Naked Pairs</a></li><li><a href="/learn/sudoku/ja/hidden-pairs/">Hidden Pairs</a></li><li><a href="/learn/sudoku/ja/naked-triple/">Naked Triple</a></li><li><a href="/learn/sudoku/ja/hidden-triple/">Hidden Triple</a></li><li><a href="/learn/sudoku/ja/naked-quad/">Naked Quad</a></li><li><a href="/learn/sudoku/ja/hidden-quad/">Hidden Quad</a></li><li><a href="/learn/sudoku/ja/x-wing/">X Wing</a></li><li><a href="/learn/sudoku/ja/y-wing/">Y Wing</a></li><li><a href="/learn/sudoku/ja/xyz-wing/">Xyz Wing</a></li><li><a href="/learn/sudoku/ja/w-wing/">W Wing</a></li><li><a href="/learn/sudoku/ja/swordfish/">Swordfish</a></li><li><a href="/learn/sudoku/ja/jellyfish/">Jellyfish</a></li><li><a href="/learn/sudoku/ja/finned-x-wing/">Finned X Wing</a></li><li><a href="/learn/sudoku/ja/skyscraper/">Skyscraper</a></li><li><a href="/learn/sudoku/ja/two-string-kite/">Two String Kite</a></li><li><a href="/learn/sudoku/ja/simple-coloring/">Simple Coloring</a></li><li><a href="/learn/sudoku/ja/empty-rectangle/">Empty Rectangle</a></li><li><a href="/learn/sudoku/ja/remote-pairs/">Remote Pairs</a></li><li><a href="/learn/sudoku/ja/unique-rectangle/">Unique Rectangle</a></li><li><a href="/learn/sudoku/ja/bug-plus-one/">Bug Plus One</a></li><li><a href="/learn/sudoku/ja/xy-chain/">Xy Chain</a></li></ul></section>
+<section class="candidate-faq"><h2>FAQ</h2><details><summary>Can every Smart Sudoku puzzle be solved without guessing?</summary><p>Yes. Every 6×6 and 9×9 board on smartpuzzlesapps.online and in Smart Sudoku iOS is verified for a single unique logical solution.</p></details><details><summary>Where can I practise these techniques?</summary><p>Open our free online Daily, Easy, Medium, Hard, or Expert boards, or use the 72-technique AI Coach.</p></details></section>
+</article>
+<aside class="lesson-cta">
+  <p><a href="/learn/sudoku/ja/techniques/">All 26 Techniques</a> · <a href="/learn/sudoku/ja/glossary/">Glossary</a> · <a href="/learn/sudoku/ja/candidate-checker/">AIコーチツール</a> · <a href="/play/sudoku/ja/">オンラインで遊ぶ</a> · <a href="https://apps.apple.com/app/apple-store/id6758866615?pt=128517713&ct=web_learn&mt=8">Smart Sudoku iOS ↗</a></p>
+</aside>
+</main>
+<footer class="shell footer"><span>© 2026 Smart Puzzles</span><nav><a href="/sudoku/ja/">Smart Sudoku</a><a href="/play/sudoku/ja/">オンラインで遊ぶ</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></footer>
+</body>
+</html>

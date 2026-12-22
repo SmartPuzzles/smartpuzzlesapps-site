@@ -44,7 +44,7 @@ async function start() {
  try {
   const mount = await loaders[game]?.();
   if (!mount || !root) throw new Error('Unknown game');
-  instance = mount(root, {locale, defaultDifficulty: document.body.dataset.defaultDifficulty || '', defaultDaily: document.body.dataset.defaultDaily || '', onPuzzleChange(sharedUrl, updateAddress) {
+  instance = mount(root, {locale, defaultSize: document.body.dataset.defaultSize || '', defaultDifficulty: document.body.dataset.defaultDifficulty || '', defaultDaily: document.body.dataset.defaultDaily || '', onPuzzleChange(sharedUrl, updateAddress) {
    const puzzleParams = sharedUrl ? new URL(sharedUrl).searchParams : undefined;
    if (puzzleParams && updateAddress) {
     const current = new URL(location.href);
