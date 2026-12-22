@@ -7,6 +7,8 @@
  * Candidate notes represent previously reasoned eliminations, as in the native
  * coach. Optional known solution is a safety check, never an explanation source.
  */
+import { getAICoachHint } from './ai-coach-engine.js?v=20261222-app-coach';
+
 const getBoxDims = (size) => size === 6 ? { boxRows: 2, boxCols: 3 } : { boxRows: 3, boxCols: 3 };
 
 const isValidPlacement = (board, row, col, num) => {
@@ -536,7 +538,72 @@ function explainHint(h,board,cm,notes,locale){
  }
  const eliminationText=h.eliminations?.map(e=>`${pos(e)}: ${e.numbers.join(', ')}`).join('; '),action=h.action==='place'?{type:'place',row:h.row,col:h.col,value}:{type:'eliminate',eliminations:h.eliminations.map(e=>({row:e.row,col:e.col,numbers:[...e.numbers]}))};
  const next=h.action==='place'?label(locale,[`Select ${at} and enter ${value}. Then check what this changes in its peers.`,`揀 ${at}，填入 ${value}，再睇下同行、同列同宮有咩變化。`,`选择 ${at} 并填入 ${value}，再观察同行、同列、同宫的变化。`,`${at}に${value}を入力し、同じ行・列・ブロックの変化を確かめましょう。`,`${at}에 ${value}를 입력하고 같은 행·열·구역의 변화를 확인하세요.`]):label(locale,[`Remove only these candidate notes: ${eliminationText}. Do not fill a value yet; inspect the remaining candidates next.`,`只刪走以下候選筆記：${eliminationText}。今步未係填數字，刪完再睇剩低嘅候選數。`,`只删除这些候选笔记：${eliminationText}。此步不是填数字，删除后再观察剩余候选数。`,`次の候補メモだけを削除します：${eliminationText}。まだ数字は入力せず、残った候補を確認しましょう。`,`다음 후보 메모만 제거하세요: ${eliminationText}. 아직 숫자를 채우지 말고 남은 후보를 확인하세요.`]);
- return {status:'hint',technique:h.type,title,boardKey:boardKey(board),notesKey:notesKey(notes,n),steps:[step('locate',where,h.type==='hidden_single'?getUnitsForSize(n).find(u=>u.some(c=>c.row===h.row&&c.col===h.col)&&u.filter(c=>cm[`${c.row},${c.col}`]?.includes(value)).length===1):pattern,locale),step('reason',why,pattern,locale),step('action',next,targets,locale)],action,highlights:{pattern:uniqueCells(pattern),targets:uniqueCells(targets)}};
+ const tierMap={naked_single:'basic',hidden_single:'basic',naked_pair:'basic',naked_triple:'basic',naked_quad:'basic',hidden_pair:'basic',hidden_triple:'basic',hidden_quad:'basic',pointing_pair:'basic',pointing_triple:'basic',box_line_reduction:'basic',x_wing:'tough'};
+ const overviewMap={
+  naked_single:['A cell with only one legal candidate left must hold that digit.','當一格只剩一個合法候選數，呢格必定係該數字。','当一格只剩一个合法候选数时，此格必为该数字。','候補が1つだけ残ったマスはその数字で確定します。','가능한 후보가 하나뿐인 칸은 그 숫자로 확정됩니다.'],
+  hidden_single:['A digit that can only fit in one cell of a row, column, or box belongs there.','當某個數字喺一行、一列或一宮只得一個可填位置，就必須放喺該格。','当某个数字在某行、列或宫中只有一个可填位置时，必须放在该格。','行・列・ブロック内で特定の数字が入る場所が1か所だけなら確定です。','행·열·구역에서 특정 숫자가 들어갈 자리가 한 곳뿐이면 그 자리에 놓습니다.'],
+  x_wing:['Two parallel lines restrict a digit to the same two columns (or rows), clearing all other cells in those cross-lines.','兩條平行線將某數字鎖定喺相同兩條交叉線，從而排除交叉線上其他格嘅該候選數。','两条平行线将某数字锁定在相同的两条交叉线，从而排除交叉线上其他格的该候选数。','2本の平行線で候補が同じ2列（または2行）に揃うと、交差線の他マスから消去できます。','두 평행선에서 후보가 같은 두 교차선에 정렬되면 교차선의 다른 칸에서 지울 수 있습니다.']
+ };
+ const ov=overviewMap[h.type]?label(locale,overviewMap[h.type]):label(locale,['This logical pattern restricts where candidates can go without guessing.','呢個邏輯結構利用候選數限制直接排除不可能嘅位置，完全唔使靠估。','该逻辑结构利用候选数限制直接排除不可能的位置，无需猜测。','この論理パターンは候補の制約を使って推測なしで次の一手を導きます。','이 논리 패턴은 추측 없이 후보 제약을 통해 다음 수를 찾습니다.']);
+ return {status:'hint',technique:h.type,difficultyTier:tierMap[h.type]||'basic',overview:ov,title,boardKey:boardKey(board),notesKey:notesKey(notes,n),steps:[step('locate',where,h.type==='hidden_single'?getUnitsForSize(n).find(u=>u.some(c=>c.row===h.row&&c.col===h.col)&&u.filter(c=>cm[`${c.row},${c.col}`]?.includes(value)).length===1):pattern,locale),step('reason',why,pattern,locale),step('action',next,targets,locale)],action,highlights:{pattern:uniqueCells(pattern),targets:uniqueCells(targets)}};
+}
+
+const APP_TECH_NAMES={
+ swordfish:['Swordfish','劍魚（Swordfish）','剑鱼（Swordfish）','ソードフィッシュ','소드피시'],
+ jellyfish:['Jellyfish','水母（Jellyfish）','水母（Jellyfish）','ジェリーフィッシュ','젤리피시'],
+ y_wing:['Y-Wing (XY-Wing)','Y-Wing（XY 翼）','Y-Wing（XY 翼）','Yウィング','Y-윙'],
+ xyz_wing:['XYZ-Wing','XYZ-Wing','XYZ-Wing','XYZウィング','XYZ-윙'],
+ w_wing:['W-Wing','W-Wing','W-Wing','Wウィング','W-윙'],
+ wxyz_wing:['WXYZ-Wing','WXYZ-Wing','WXYZ-Wing','WXYZウィング','WXYZ-윙'],
+ simple_coloring:['Simple Coloring','數獨染色法','数独染色法','シンプルカラーリング','심플 컬러링'],
+ multi_coloring:['Multi-Coloring','多色染色法','多色染色法','マルチカラーリング','멀티 컬러링'],
+ remote_pairs:['Remote Pairs','遠端數對','远端数对','リモートペア','리모트 페어'],
+ xy_chain:['XY-Chain','XY 鏈','XY 链','XYチェーン','XY 체인'],
+ unique_rectangle:['Unique Rectangle','唯一矩形（UR）','唯一矩形（UR）','ユニークレクタングル','유니크 렉탱글'],
+ avoidable_rectangle:['Avoidable Rectangle','可避免矩形','可避免矩形','アボイダブルレクタングル','어보이더블 렉탱글'],
+ hidden_rectangle:['Hidden Rectangle','隱藏矩形','隐藏矩形','ヒドゥンレクタングル','히든 렉탱글'],
+ extended_rectangle:['Extended Rectangle','擴展矩形','扩展矩形','エクステンデッドレクタングル','확장 렉탱글'],
+ bug_plus_one:['BUG+1','BUG+1','BUG+1','BUG+1','BUG+1'],
+ skyscraper:['Skyscraper','摩天樓（Skyscraper）','摩天楼（Skyscraper）','スカイスクレイパー','스카이스크래퍼'],
+ two_string_kite:['Two-String Kite','雙線風箏','双线风筝','ツーストリングカイト','투 스트링 카이트'],
+ empty_rectangle:['Empty Rectangle','空矩形','空矩形','エンプティレクタングル','엠프티 렉탱글'],
+ finned_x_wing:['Finned X-Wing','帶鰭 X-Wing','带鳍 X-Wing','フィンドXウィング','핀드 X-윙'],
+ finned_swordfish:['Finned Swordfish','帶鰭劍魚','带鳍剑鱼','フィンドソードフィッシュ','핀드 소드피시'],
+ aic:['AIC (Alternating Inference Chain)','交替推理鏈（AIC）','交替推理链（AIC）','AIC（交互推論チェーン）','AIC (교대 추론 체인)'],
+ als_xz:['ALS-XZ','ALS-XZ','ALS-XZ','ALS-XZ','ALS-XZ']
+};
+function normalizeAppCells(raw){
+ if(!Array.isArray(raw))return [];
+ return uniqueCells(raw.filter(c=>c&&Number.isInteger(c.row)&&Number.isInteger(c.col)).map(c=>({row:c.row,col:c.col})));
+}
+function explainAppHint(rawHint,board,cm,notes,locale){
+ let h=rawHint;
+ if((h.type==='naked_single_after_elimination'||h.type==='hidden_single_after_elimination')&&h.originalHint?.eliminations?.length){
+  h=h.originalHint;
+ }
+ const n=board.length;
+ const type=h.type||'advanced_technique';
+ const title=APP_TECH_NAMES[type]?label(locale,APP_TECH_NAMES[type]):type.replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+ const pattern=normalizeAppCells(h.patternCells||h.lockedCells||h.chain||h.wings||h.cells||h.strongLinks?.flat?.()||[]);
+ if(h.action==='place'&&Number.isInteger(h.row)&&Number.isInteger(h.col)&&Number.isInteger(h.number)){
+  const at=pos({row:h.row,col:h.col}),targets=[{row:h.row,col:h.col}];
+  const where=label(locale,[`Inspect ${at}${pattern.length?` and ${positions(pattern)}`:''}.`,`留意 ${at}${pattern.length?` 同 ${positions(pattern)}`:''}。`,`观察 ${at}${pattern.length?` 和 ${positions(pattern)}`:''}。`,`${at}${pattern.length?` と ${positions(pattern)}`:''}に注目します。`,`${at}${pattern.length?` 및 ${positions(pattern)}`:''}를 살펴보세요.`]);
+  const why=h.explanation||label(locale,[`${title} forces ${at} to be ${h.number}.`,`透過 ${title} 推理，${at} 必定係 ${h.number}。`,`通过 ${title} 推理，${at} 必为 ${h.number}。`,`${title}により ${at} は ${h.number} に確定します。`,`${title}에 의해 ${at}는 ${h.number}로 확정됩니다.`]);
+  const next=label(locale,[`Select ${at} and enter ${h.number}.`,`揀 ${at} 並填入 ${h.number}。`,`选择 ${at} 并填入 ${h.number}。`,`${at} に ${h.number} を入力します。`,`${at}에 ${h.number}를 입력하세요.`]);
+  const ov=label(locale,[`${title} eliminates impossible candidates until this digit is forced.`,`${title} 係進階數獨邏輯技巧，唔使靠估即可鎖定唯一答案。`,`${title} 是进阶数独逻辑技巧，无需猜测即可锁定唯一答案。`,`${title}は推測なしで数字を確定させる上級テクニックです。`,`${title}는 추측 없이 숫자를 확정하는 고급 스도쿠 기법입니다.`]);
+  return {status:'hint',technique:type,difficultyTier:h.difficulty||'tough',overview:ov,title,boardKey:boardKey(board),notesKey:notesKey(notes,n),steps:[step('locate',where,pattern.length?pattern:targets,locale),step('reason',why,pattern.length?pattern:targets,locale),step('action',next,targets,locale)],action:{type:'place',row:h.row,col:h.col,value:h.number},highlights:{pattern,targets}};
+ }
+ if(Array.isArray(h.eliminations)&&h.eliminations.length){
+  const elims=h.eliminations.map(e=>({row:e.row,col:e.col,numbers:[...e.numbers]}));
+  const targets=uniqueCells(elims.map(e=>({row:e.row,col:e.col})));
+  const elimText=elims.map(e=>`${pos(e)}: ${e.numbers.join(', ')}`).join('; ');
+  const where=label(locale,[`Look at the highlighted blue ${title} cells${pattern.length?`: ${positions(pattern)}`:''}.`,`留意藍色高亮嘅 ${title} 關鍵格${pattern.length?`：${positions(pattern)}`:''}。`,`观察蓝色高亮的 ${title} 关键格${pattern.length?`：${positions(pattern)}`:''}。`,`青くハイライトされた ${title} のマス${pattern.length?`（${positions(pattern)}）`:''}を見ます。`,`파란색으로 강조된 ${title} 핵심 칸${pattern.length?`(${positions(pattern)})`:''}을 보세요.`]);
+  const why=h.explanation||label(locale,[`The ${title} logic forces these candidates out of ${positions(targets)} without guessing.`,`根據 ${title} 嘅邏輯鏈推導，可以安全排除 ${positions(targets)} 嘅指定候選數。`,`根据 ${title} 的逻辑链推导，可以安全排除 ${positions(targets)} 的指定候选数。`,`${title}の論理により、${positions(targets)} から該当候補を安全に消去できます。`,`${title} 논리에 따라 ${positions(targets)}에서 해당 후보를 안전하게 제거할 수 있습니다.`]);
+  const next=label(locale,[`Remove only these candidate notes: ${elimText}.`,`只刪走以下候選筆記：${elimText}。`,`只删除以下候选笔记：${elimText}。`,`次の候補メモだけを削除します：${elimText}。`,`다음 후보 메모만 제거하세요: ${elimText}.`]);
+  const ov=label(locale,[`${title} uses strong candidate links across rows, columns, or boxes to eliminate impossible digits.`,`${title} 透過行、列或宮之間嘅強鏈關係，一步排除唔可能出現嘅候選數。`,`${title} 通过行、列或宫之间的强链关系，一步排除不可能出现的候选数。`,`${title}は行・列・ブロック間の強いリンクを使って不要な候補を消去します。`,`${title}는 행·열·구역 간의 강한 연결을 이용해 불가능한 후보를 제거합니다.`]);
+  return {status:'hint',technique:type,difficultyTier:h.difficulty||'tough',overview:ov,title,boardKey:boardKey(board),notesKey:notesKey(notes,n),steps:[step('locate',where,pattern,locale),step('reason',why,pattern,locale),step('action',next,targets,locale)],action:{type:'eliminate',eliminations:elims},highlights:{pattern,targets}};
+ }
+ return null;
 }
 /** Return a lesson only; displaying or advancing it never changes the board. */
 export function getSudokuCoach(input,{notes=[],locale='en',solution=null,givens=null}={}){
@@ -567,6 +634,16 @@ export function getSudokuCoach(input,{notes=[],locale='en',solution=null,givens=
   const effective=h.action==='place'&&full[`${h.row},${h.col}`]?.length===1?full:cm;
   const valid= h.action==='place'?(!known||solution[h.row][h.col]===h.number):h.eliminations.every(e=>e.numbers.every(v=>(!known||solution[e.row][e.col]!==v)&&cm[`${e.row},${e.col}`]?.includes(v)));
   if(valid)return explainHint(h,board,effective,notes,locale);
+ }
+ if(n===9&&hasNotes){
+  const appHint=getAICoachHint(board,{puzzle:givens,solution},null,{size:n},cm);
+  if(appHint&&appHint.type!=='no_hint'){
+   const lesson=explainAppHint(appHint,board,cm,notes,locale);
+   if(lesson){
+    const validApp=lesson.action.type==='place'?(!known||solution[lesson.action.row][lesson.action.col]===lesson.action.value):lesson.action.eliminations.every(e=>e.numbers.every(v=>(!known||solution[e.row][e.col]!==v)&&cm[`${e.row},${e.col}`]?.includes(v)));
+    if(validApp)return lesson;
+   }
+  }
  }
  return messageLesson('no-supported-step',board,notes,locale,label(locale,['No supported deduction found','暫未搵到支援嘅推理','暂未找到支持的推理','対応する推論が見つかりません','지원하는 추론을 찾지 못했습니다']),label(locale,['The supported singles, candidate sets, locked candidates and X-Wing checks found no change. This does not prove that guessing is necessary.','唯一候選數、數組、鎖定候選數同 X-Wing 等支援技巧暫時搵唔到可改變嘅一步，唔代表一定要估。','唯一候选数、数组、锁定候选数和 X-Wing 等支持技巧暂未找到可改变的步骤，不代表必须猜测。','対応するシングル・候補集合・ロック候補・Xウィングでは変更を見つけられませんでした。推測が必要と証明されたわけではありません。','지원하는 싱글·후보 집합·잠긴 후보·X-윙 검사에서 변경을 찾지 못했습니다. 추측이 필요하다는 뜻은 아닙니다.']),label(locale,['Review the candidate notes, continue reasoning yourself, or choose another puzzle. No guessed answer will be inserted.','你可以檢查候選筆記、繼續自己推理，或者開另一題；教練唔會猜一個答案填入。','你可以检查候选笔记、继续自行推理，或打开另一题；教练不会猜一个答案填入。','候補メモを見直す、自分で考え続ける、別の問題を選ぶことができます。推測した答えは入力しません。','후보 메모를 검토하거나 직접 계속 추론하거나 다른 퍼즐을 선택하세요. 추측한 정답을 입력하지 않습니다.']));
 }

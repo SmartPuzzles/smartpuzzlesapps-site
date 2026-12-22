@@ -9,19 +9,19 @@ export async function freshWebConnection(signal){
 export function createWebRewards({storage,day=dateKey,online=freshWebConnection,provider={enabled:false},timeoutMs=45000}={}){
  if(!storage){try{storage=globalThis.localStorage}catch{storage=null}}
  const key='smartpuzzles:web:sudoku:daily:v1';let cached=null,active=null;
- function usage(){let read;try{read=JSON.parse(storage?.getItem(key));}catch{}read=read||cached;return read?.day===day()?{day:day(),freeHints:Math.max(0,Math.min(3,Number(read.freeHints)||0)),coach:Math.max(0,Math.min(3,Number(read.coach)||0))}:{day:day(),freeHints:0,coach:0};}
+ function usage(){let read;try{read=JSON.parse(storage?.getItem(key));}catch{}read=read||cached;return read?.day===day()?{day:day(),freeHints:Math.max(0,Math.min(3,Number(read.freeHints)||0)),coach:Math.max(0,Math.min(2,Number(read.coach)||0))}:{day:day(),freeHints:0,coach:0};}
  function save(data){cached=data;try{storage?.setItem(key,JSON.stringify(data));}catch{}}
  function cancel(){if(active){active.abort();active=null;}}
  async function acquire(kind,{onProgress=()=>{},onPrompt=()=>Promise.resolve(false)}={}){
   if(active)return {status:'busy'};
   if(!['hint','coach'].includes(kind))return {status:'invalid'};
-  const initial=usage();if(kind==='coach'&&initial.coach>=3)return {status:'limit'};
+  const initial=usage();if(kind==='coach'&&initial.coach>=2)return {status:'limit'};
   const controller=new AbortController();active=controller;let fallback=false,settled=false;
   const release=()=>{if(active===controller)active=null;};
-  const ticket=()=>({status:'granted',fallback,commit(){if(settled)return false;settled=true;release();if(controller.signal.aborted||day()!==initial.day)return false;const current=usage();if(kind==='coach'){if(current.coach>=3)return false;current.coach++;}else if(initial.freeHints<3)current.freeHints=Math.min(3,current.freeHints+1);save(current);return true;},cancel(){if(!settled){settled=true;controller.abort();release();}}});
+  const ticket=()=>({status:'granted',fallback,commit(){if(settled)return false;settled=true;release();if(controller.signal.aborted||day()!==initial.day)return false;const current=usage();if(kind==='coach'){if(current.coach>=2)return false;current.coach++;}else if(initial.freeHints<3)current.freeHints=Math.min(3,current.freeHints+1);save(current);return true;},cancel(){if(!settled){settled=true;controller.abort();release();}}});
   let timer;
   try{
-   if((kind==='hint'&&initial.freeHints<3)||(kind==='coach'&&initial.coach<3))return ticket();
+   if((kind==='hint'&&initial.freeHints<3)||(kind==='coach'&&initial.coach<2))return ticket();
    timer=setTimeout(()=>controller.abort('timeout'),timeoutMs);
    const aborted=new Promise(resolve=>controller.signal.addEventListener('abort',()=>resolve({status:controller.signal.reason==='timeout'?'retry':'cancelled'}),{once:true}));
    const operation=(async()=>{

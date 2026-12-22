@@ -1,5 +1,5 @@
 import { getSudokuCandidates, validateSudoku } from '/play/modules/numbers.js';
-import { getSudokuCoach, applySudokuCoachAction } from '/play/modules/sudoku-coach.js?v=20261105-reason';
+import { getSudokuCoach, applySudokuCoachAction } from '/play/modules/sudoku-coach.js?v=20261222-app-coach';
 
 const form = document.querySelector('[data-candidate-form]');
 const input = form.querySelector('textarea');
